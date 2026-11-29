@@ -43,7 +43,8 @@ advanced-kids/
     ├── lesson-30/lesson-30.html   What If...? The Friendship Multiverse
     ├── lesson-31/lesson-31.html   My Hobby Went Viral!  (+ media/ — відео учнів)
     ├── lesson-32/lesson-32.html   The Most Pointless Talent Show  (+ audio/ — запис ведучої, необов’язково)
-    └── lesson-33/lesson-33.html   The Ultimate Passion Show
+    ├── lesson-33/lesson-33.html   The Ultimate Passion Show
+    └── lesson-34/lesson-34.html   Game On — The Ultimate Game Night  (+ audio/ — запис, необов’язково)
 ```
 
 Головне правило: **файл уроку ніколи не називається `index.html`**. Так його
@@ -56,9 +57,9 @@ advanced-kids/
 
 ## Як додати наступний урок
 
-1. Папка `lessons/lesson-34/`, усередині `lesson-34.html` та `img/`.
+1. Папка `lessons/lesson-35/`, усередині `lesson-35.html` та `img/`.
 2. На GitHub зайдіть **у папку `lessons`** → **Add file → Upload files** →
-   перетягніть папку `lesson-34` цілком → **Commit changes**.
+   перетягніть папку `lesson-35` цілком → **Commit changes**.
 3. Відкрийте кореневий `index.html` → олівець ✏️ → знайдіть `const LESSONS = [`
    і допишіть блок після останнього уроку. Шаблон лежить там же в коментарі.
    Кома перед `{` обов'язкова.
