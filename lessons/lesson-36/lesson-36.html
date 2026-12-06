@@ -20,9 +20,11 @@
      а Student Live Mode показує «requires configuration».
      Service-role ключ сюди НІКОЛИ не вписуйте.
      ⚠ Ті самі значення впишіть і в join.html (сторінка учня).
-   PHOTOS — фото Leo та Mia (ті самі, що в уроках 31–35).
+   PHOTOS — фото Leo та Mia (ті самі, що в уроках 31–35) і портрет Game Master.
+     Немає файлу Game Master → намальована голограма.
    IMAGES — маніфест картинок. Щоб замінити — покладіть свій файл
      з ТІЄЮ САМОЮ назвою в img/scenes/. Немає файлу → намальований фон.
+     controller-prop — сам контролер (прозорий фон), city-map — карта міста 2.1.
      Промпти для реалістичних версій — img/PROMPTS.md.
    AUDIO — запис Game Master (≈ 1 хв). Немає файлу → голос браузера.
    KAHOOT_URL — посилання на ваш Kahoot (порожньо → вбудована вікторина).
@@ -30,7 +32,7 @@
 window.LESSON_CONFIG = {
   SUPABASE_URL : 'https://yhekszqxheljbxoucalt.supabase.co',
   SUPABASE_KEY : 'sb_publishable_knHTxZLX-Ucg0WtnfP0RTw_ytJ2Dyoa',
-  PHOTOS : { leo: 'img/cast/leo.webp', mia: 'img/cast/mia.webp' },
+  PHOTOS : { leo: 'img/cast/leo.webp', mia: 'img/cast/mia.webp', gm: 'img/cast/game-master.webp' },
   IMAGES : {
     'cover'               : 'img/cover.webp',
     'controller'          : 'img/scenes/controller.webp',
@@ -55,7 +57,9 @@ window.LESSON_CONFIG = {
     'ending-normal'       : 'img/scenes/ending-normal.webp',
     'ending-game'         : 'img/scenes/ending-game.webp',
     'ending-hybrid'       : 'img/scenes/ending-hybrid.webp',
-    'mission-complete'    : 'img/scenes/mission-complete.webp'
+    'mission-complete'    : 'img/scenes/mission-complete.webp',
+    'city-map'            : 'img/scenes/city-map.webp',
+    'controller-prop'     : 'img/pics/controller.webp'
   },
   AUDIO : 'audio/game-master.mp3',
   KAHOOT_URL : ''

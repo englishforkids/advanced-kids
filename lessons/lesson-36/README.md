@@ -23,7 +23,7 @@ lessons/lesson-36/
 │   ├── live-teacher.js Student Live Mode — вчитель
 │   └── live-student.js Student Live Mode — учень
 ├── audio/game-master.mp3   запис Game Master (≈ 60 с, згенерований голос)
-├── img/cover.webp  img/cast/ (leo, mia)  img/scenes/ (23 сцени з маніфесту)  img/PROMPTS.md
+├── img/cover.webp  img/cast/ (leo, mia, game-master)  img/pics/controller.webp  img/scenes/ (24 фони)  img/PROMPTS.md
 └── README.md
 ```
 
@@ -69,7 +69,7 @@ Broadcast Mode: учитель рахує голоси кнопками **＋ vo
 
 ## Картинки
 
-23 сцени + обкладинка з назвами з брифу. Зараз це кадри з бібліотеки ваших уроків, оброблені під Game Mode (HUD-рамки, glitch, кольори); Leo і Mia — ваші фото з `img/cast/`. Щоб замінити — покладіть файл **з тією самою назвою** в `img/scenes/`. Промпти: `img/PROMPTS.md`. Немає файлу → намальований фон, нічого не ламається.
+23 сцени + обкладинка з назвами з брифу. Зараз це кадри з бібліотеки ваших уроків, оброблені під Game Mode (HUD-рамки, glitch, кольори); Leo і Mia — ваші фото з `img/cast/`. Окремі файли-слоти: портрет Game Master `img/cast/game-master.webp`, контролер `img/pics/controller.webp` (прозорий фон), карта міста `img/scenes/city-map.webp` — немає файлу → намальована версія. Щоб замінити — покладіть файл **з тією самою назвою** в ту саму папку. Промпти: `img/PROMPTS.md`. Немає файлу → намальований фон, нічого не ламається.
 
 ## Перевірено (Playwright)
 

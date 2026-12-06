@@ -146,7 +146,20 @@ body.focus #ctrl .mid{visibility:hidden}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.av b{font-family:var(--hd);font-size:1.2rem;color:var(--c)}
 .av.lg{width:118px;height:118px;border-width:3px;border-radius:24px}.av.xl{width:170px;height:170px;border-radius:50%}
 .av.gm{--c:#22D3EE;background:radial-gradient(circle,#0e3a4d 0,#061423 70%);overflow:visible}
-.av.gm b{position:relative;z-index:2;color:#CFFAFE;font-family:var(--mono);font-size:1rem;text-shadow:0 0 10px #22D3EE}
+.av.gm img{border-radius:50%;animation:gmbreath 3.8s ease-in-out infinite}
+.av.gm:has(img) i{display:none}.av.gm:has(img){border-color:transparent;background:#020a12}
+@keyframes gmbreath{0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(34,211,238,0))}50%{filter:brightness(1.18) drop-shadow(0 0 10px rgba(34,211,238,.75))}}
+.line.gm.new .av{animation:gmspeak .5s ease-out 2}
+@keyframes gmspeak{50%{box-shadow:0 0 0 6px rgba(34,211,238,.25),0 0 30px rgba(34,211,238,.8)}}
+.gm-scan{position:absolute;inset:-6%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 78%,rgba(34,211,238,.0) 78%,rgba(34,211,238,.85) 98%,transparent 100%);
+  -webkit-mask:radial-gradient(circle,transparent 60%,#000 61%,#000 64%,transparent 65%);mask:radial-gradient(circle,transparent 60%,#000 61%,#000 64%,transparent 65%);animation:spin 3.2s linear infinite}
+.gm-holo.ringing .gm-scan{animation-duration:1.4s}
+.gm-holo .av.xl{animation:gmfloat 6s ease-in-out infinite}
+@keyframes gmfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pl-gm .av{width:52px;height:52px}
+.pl-gm.talking .av{animation:gmtalk .45s ease-in-out infinite alternate}
+@keyframes gmtalk{from{box-shadow:0 0 0 0 rgba(34,211,238,.6)}to{box-shadow:0 0 0 7px rgba(34,211,238,0),0 0 24px rgba(34,211,238,.9);transform:scale(1.05)}}
+.av.gm b{position:relative;z-index:0;color:#CFFAFE;font-family:var(--mono);font-size:1rem;text-shadow:0 0 10px #22D3EE}
 .av.gm.lg b{font-size:1.8rem}.av.gm.xl b{font-size:2.6rem}
 .av.gm i{position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(34,211,238,.6);animation:spin 9s linear infinite}
 .av.gm i+i{inset:16%;border-style:solid;border-color:rgba(139,92,246,.6);animation-duration:6s;animation-direction:reverse}
@@ -197,6 +210,27 @@ mark.vw{cursor:inherit;color:inherit}
 .ctl-label{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);font-family:var(--mono);font-size:clamp(.55rem,1vw,.75rem);letter-spacing:.14em;color:#DDD6FE;white-space:nowrap;text-shadow:0 0 8px rgba(139,92,246,.8)}
 .controller.live .ctl-btn{animation:pulse .5s ease-in-out infinite;background:radial-gradient(circle at 40% 35%,#fff,#C084FC 40%,#7C3AED)}
 .controller.flash{animation:flashc .4s steps(2) 4}
+.controller{position:relative}
+.controller.hasimg{aspect-ratio:1000/644;width:min(430px,96%)}
+.ctl-float{position:absolute;inset:0;z-index:2;animation:ctlfloat 5.5s ease-in-out infinite}
+.ctl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(0,0,0,.65))}
+.ctl-sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,rgba(196,181,253,.18) 52%,transparent 65%) -150% 0/250% 100% no-repeat;animation:ctlsweep 6s ease-in-out infinite 1.2s;mix-blend-mode:screen}
+.ctl-glow{position:absolute;left:50.1%;top:30.6%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(233,213,255,.75) 0,rgba(167,139,250,.45) 28%,rgba(139,92,246,0) 70%);mix-blend-mode:screen;animation:ctlpulse 2.6s ease-in-out infinite}
+.ctl-wave{position:absolute;left:50.1%;top:30.6%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;border:2px solid rgba(196,181,253,.9);opacity:0;pointer-events:none}
+.controller.live .ctl-glow{animation-duration:.75s}
+.controller.live .ctl-wave{animation:ctlwave 1.6s ease-out infinite}.controller.live .ctl-wave.w2{animation-delay:.8s}
+.controller.live .ctl-float{animation:ctlshake .9s ease-in-out infinite}
+.controller.hasimg .ctl-body{position:absolute;inset:auto 0 0;height:auto;background:none;border:0;box-shadow:none}.controller.hasimg .ctl-grip,.controller.hasimg .ctl-btn{display:none}
+.controller.hasimg .ctl-label{z-index:3;bottom:-26px;padding:.2rem .65rem;border-radius:8px;background:rgba(11,16,32,.8);border:1px solid rgba(139,92,246,.55);box-shadow:0 0 18px -6px var(--pu)}
+.controller.hasimg.flash{animation:none}.controller.hasimg.flash .ctl-img{animation:imgflash .35s steps(2) 6}
+@keyframes ctlfloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-9px) rotate(.6deg)}}
+@keyframes ctlsweep{0%,55%{background-position:-150% 0}85%,100%{background-position:150% 0}}
+@keyframes ctlpulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes ctlwave{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
+@keyframes ctlshake{0%,100%{transform:translate(0,-4px)}25%{transform:translate(-1.5px,-6px) rotate(-.8deg)}75%{transform:translate(1.5px,-3px) rotate(.8deg)}}
+@keyframes imgflash{50%{filter:brightness(1.8) drop-shadow(0 0 40px #C084FC)}}
 @keyframes pulse{50%{box-shadow:0 0 34px #A78BFA,0 0 90px rgba(139,92,246,.85);transform:translate(-50%,-50%) scale(1.06)}}
 @keyframes flashc{50%{filter:drop-shadow(0 0 30px #C084FC) brightness(1.5)}}
 .decide .vote{margin-top:.6rem}
@@ -268,7 +302,7 @@ mark.vw{cursor:inherit;color:inherit}
 .tctl{display:flex;gap:.3rem;flex-wrap:wrap}
 
 /* ── 2.1 карта міста ── */
-.citymap{position:relative;height:clamp(300px,52vh,520px);border-radius:24px;border:1px solid rgba(139,92,246,.35);overflow:hidden;background:linear-gradient(180deg,rgba(11,16,32,.2),rgba(11,16,32,.65));box-shadow:inset 0 0 120px rgba(76,29,149,.35)}
+.citymap{position:relative;height:clamp(300px,52vh,520px);border-radius:24px;border:1px solid rgba(139,92,246,.35);overflow:hidden;background:linear-gradient(180deg,rgba(11,16,32,.15),rgba(11,16,32,.45)),var(--bgimg,linear-gradient(180deg,rgba(11,16,32,.2),rgba(11,16,32,.65))) center/cover;box-shadow:inset 0 0 120px rgba(76,29,149,.35)}
 .grid3d{position:absolute;inset:40% -20% -10%;background-image:linear-gradient(rgba(139,92,246,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.35) 1px,transparent 1px);background-size:60px 60px;transform:perspective(400px) rotateX(60deg);transform-origin:top;mask-image:linear-gradient(transparent,#000 60%)}
 .hot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.2rem;background:none;border:0;cursor:pointer;color:var(--tx);animation:tagin .5s both}
 .hot .hico{display:grid;place-items:center;width:68px;height:68px;border-radius:20px;font-size:2rem;background:rgba(17,24,48,.88);border:2px solid var(--pu);box-shadow:0 0 30px -6px var(--pu);transition:transform .15s}

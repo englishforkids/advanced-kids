@@ -194,7 +194,7 @@ A.act.say = el => { try { const u = new SpeechSynthesisUtterance(el.dataset.t); 
 /* ═════════════ ДІАЛОГ ═════════════ */
 A.av = (who, size) => {
   const c = L.cast[who] || L.cast.sys, ph = A.photo(who);
-  if (who === 'gm') return `<span class="av gm ${size || ''}" aria-hidden="true"><i></i><i></i><b>GM</b></span>`;
+  if (who === 'gm') return `<span class="av gm ${size || ''}" aria-hidden="true"><i></i><i></i><b>GM</b>${ph ? `<img src="${esc(ph)}" alt="" onerror="this.remove()">` : ''}</span>`;
   if (who === 'sys') return `<span class="av sys ${size || ''}" aria-hidden="true">⚙</span>`;
   return `<span class="av ${size || ''}" style="--c:${c.c}" aria-hidden="true">${ph ? `<img src="${esc(ph)}" alt="" onerror="this.remove()">` : ''}<b>${esc(c.name[0])}</b></span>`;
 };

@@ -6,6 +6,37 @@ Leo й Mia — ті самі обличчя, що в `img/cast/` (уроки 31�
 
 Загальний стиль для кожного промпту: *photorealistic, cinematic lighting, shallow depth of field, 16:9, consistent characters, suitable for students aged 11–17, no text, no letters, no logos*.
 
+## Персонажі (`cast/`)
+
+### `cast/leo.webp` · 320×320 · квадрат
+Де: діалоги, обкладинка, старт уроку. ⚠ Те саме фото в уроках 31–36 — якщо заміните, Leo зміниться лише в уроці 36 (інші уроки мають свої копії).
+
+> Portrait of a 14-year-old boy, dark brown wavy hair, blue hoodie, friendly smile, soft purple-blue studio light, head and shoulders, square
+
+### `cast/mia.webp` · 320×320 · квадрат
+Де: діалоги, обкладинка, старт уроку. ⚠ Так само спільне фото з уроками 31–36.
+
+> Portrait of a 14-year-old girl, dark hair in a messy bun, lilac sweater, chin resting on her hand, warm smile, soft purple light, head and shoulders, square
+
+### `cast/game-master.webp` · 512×512 · квадрат ✅ ваша версія (6.12.2026)
+Де: аватар Game Master у всіх діалогах, великий голограмний портрет у 3.1. Показується в колі — тримайте обличчя/фігуру в центрі. Немає файлу → намальована голограма.
+
+> A friendly mysterious holographic guide: a softly glowing cyan humanoid figure made of light and fine lines, calm kind face, inside faint concentric rings, dark navy background, centered, square, no text
+
+## Предмет (`pics/`)
+
+### `pics/controller.webp` · ~1000×644 · ПРОЗОРИЙ фон ✅ ваша версія (6.12.2026; чорний фон прибрано, світіння збережене)
+Де: 1.1 Something Strange — контролер ліворуч під Leo й Mia. Напис «REAL LIFE — GAME MODE» додає урок поверх картинки, тому на самому контролері тексту не має бути. Немає файлу → намальований контролер.
+
+> A futuristic matte-black game controller with a single large glowing purple button in the centre, subtle violet rim light, product shot, isolated on transparent background, no text, no logos
+
+## Фон карти (`scenes/city-map.webp`) · 1600×900 (НОВЕ)
+Де: 2.1 Explore the New World — під п’ятьма значками локацій (Bus stop ліворуч унизу, School вгорі ліворуч, Supermarket по центру внизу, City park вгорі праворуч, Sports arena праворуч). Краще вид згори / ізометрія, без тексту.
+
+> Isometric view of a modern city at dusk turned into a video-game map: glowing paths between a bus stop, a school, a supermarket, a park and a sports arena, subtle holographic grid, purple and blue light, no text
+
+## Обкладинка й сцени
+
 ## `cover.webp` · 1280×720
 Де: Картка уроку на платформі
 

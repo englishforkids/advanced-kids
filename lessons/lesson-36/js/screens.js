@@ -94,7 +94,7 @@ SCR['c1-strange'] = {
     let h = `<div class="split">
       <div class="sc-visual">${castStrip(['leo', 'mia'])}
         <div class="controller ${br ? 'live' : ''} ${br === 'nopress' && st > N1 + 1 ? 'flash' : ''}" role="img" aria-label="A futuristic controller with one glowing purple button. Label: Real Life — Game Mode">
-          <div class="ctl-body"><span class="ctl-grip l"></span><span class="ctl-grip r"></span><span class="ctl-btn"></span><span class="ctl-label">REAL LIFE — GAME MODE</span></div></div></div>
+          ${A.img('controller-prop') ? `<div class="ctl-float" style="--mask:url('${esc(new URL(A.img('controller-prop'), location.href).href)}')"><img class="ctl-img" src="${esc(A.img('controller-prop'))}" alt="" onload="this.closest('.controller').classList.add('hasimg')" onerror="this.parentNode.remove()"><span class="ctl-sweep"></span><span class="ctl-glow"></span><span class="ctl-wave"></span><span class="ctl-wave w2"></span></div>` : ''}<div class="ctl-body"><span class="ctl-grip l"></span><span class="ctl-grip r"></span><span class="ctl-btn"></span><span class="ctl-label">REAL LIFE — GAME MODE</span></div></div></div>
       <div class="sc-text">${head('Chapter 1 · The Mysterious Controller', 'Something Strange')}
         <p class="small tch-soft">🎭 Roleplay: two students read Leo and Mia.</p>${A.dlg(lines, shown)}`;
     if (st >= N1) {
@@ -154,7 +154,7 @@ SCR['c2-map'] = {
   render() {
     const seen = A.wordsSeen();
     return `${head('Chapter 2 · Welcome to Game Mode', 'Explore the New World', L.c2.mapIntro)}
-      <div class="citymap" role="group" aria-label="City map with five locations">
+      <div class="citymap" ${A.bg('city-map')} role="group" aria-label="City map with five locations">
         <div class="grid3d" aria-hidden="true"></div>
         ${L.events.map(ev => { const done = eventState(ev.n); return `<button class="hot ${done}" style="--x:${ev.x}%;--y:${ev.y}%" data-a="openEv" data-n="${ev.n}" aria-label="${esc(ev.loc)} — ${esc(ev.title)}${done === 'done' ? ' (completed)' : ''}">
           <span class="hico">${ev.icon}</span><span class="hl">${esc(ev.loc)}</span><span class="hs">${done === 'done' ? '✓' : done === 'seen' ? '•' : '!'}</span></button>`; }).join('')}
@@ -241,6 +241,7 @@ function player(compact) {
   const tr = S().listen.transcript;
   return `<div class="player ${compact ? 'compact' : ''}" aria-label="Game Master audio">
     <div class="pl-row">
+      <span class="pl-gm ${playing ? 'talking' : ''}" title="Game Master">${A.av('gm')}</span>
       <button class="btn pri pl-main" data-a="plPlay" aria-label="${playing ? 'Pause' : 'Play'}">${playing ? '⏸' : '▶'}</button>
       <button class="btn sm" data-a="plRestart" aria-label="Restart">⏮</button>
       <button class="btn sm" data-a="plReplay" title="Replay from the start">↻ Replay</button>
@@ -264,6 +265,7 @@ function paintPlayer() {
   if (tm) tm.textContent = A.mmss(Math.floor(a.currentTime)) + ' / ' + A.mmss(Math.round(a.duration || 60));
   const pb = document.querySelector('[data-a="plPlay"]'); if (pb) { pb.textContent = a.paused ? '▶' : '⏸'; pb.setAttribute('aria-label', a.paused ? 'Play' : 'Pause'); }
   const eq = document.querySelector('.eq'); if (eq) eq.classList.toggle('on', !a.paused);
+  const pg = document.querySelector('.pl-gm'); if (pg) pg.classList.toggle('talking', !a.paused);
   const cur = curPara(); document.querySelectorAll('.transcript .tp').forEach((b, i) => b.classList.toggle('on', i === cur));
 }
 function ttsSpeak(from) {
@@ -305,7 +307,7 @@ SCR['c3-transmission'] = {
   render() {
     const st = step();
     return `<div class="gmscreen">
-      <div class="gm-holo ${st === 0 ? 'ringing' : ''}" role="img" aria-label="The Game Master: a friendly holographic figure inside glowing rings">${A.av('gm', 'xl')}<span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+      <div class="gm-holo ${st === 0 ? 'ringing' : ''}" role="img" aria-label="The Game Master: a friendly holographic figure inside glowing rings">${A.av('gm', 'xl')}<span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="gm-scan"></span></div>
       <div class="gm-txt"><div class="kick blink">◉ Incoming transmission</div><h1 class="h-l">A Message from the Game Master</h1>
         ${st >= 1 ? `<p class="lead">${esc(L.listening.instruction)}</p>` : '<p class="lead">Signal detected… Decoding…</p>'}</div></div>`;
   }
