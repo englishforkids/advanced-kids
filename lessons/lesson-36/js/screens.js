@@ -52,6 +52,9 @@ SCR.lobby = {
           <p class="tiny">${live ? 'Live room is open — students join on their devices.' : 'Default: share your screen in Zoom; students answer orally. Works without internet services.'}</p>
           <div class="kick mt">Lesson intensity · tasks per student</div>${A.multTable()}
           <div class="${est.fits ? 'info' : 'warn'} mt small">⏱ Estimated core lesson: <b>${Math.round(est.totalSec / 60)} min</b> (target ${L.meta.targetMin}) ${est.fits ? '✓ fits' : '— these settings may exceed the planned lesson duration.'}<br><span class="tiny">Story ≈ ${Math.round(est.fixedSec / 60)} min · tasks ≈ ${Math.round(est.tasksSec / 60)} min · Game Zone +10–15 min separately</span></div>
+          <div class="kick mt">Dialogue readers</div>
+          <div class="row">${[['line', 'Every line in turn'], ['char', 'One reader per character'], ['off', 'Off']].map(([k, n]) => `<button class="btn sm ${(st.readMode || 'line') === k ? 'on' : ''}" data-a="readMode" data-m="${k}">${n}</button>`).join('')}</div>
+          <p class="tiny">Students’ gamer tags appear on story lines in rotation. Click a tag in a line to give it to the next student.</p>
           <div class="kick mt">Breakout teams (Chapter 6)</div>
           <div class="row">${[['teams', 'Teams'], ['pairs', 'Pairs'], ['solo', 'Solo']].map(([k, n]) => `<button class="btn sm ${st.teamMode === k ? 'on' : ''}" data-a="teamMode" data-m="${k}">${n}</button>`).join('')}<span class="tiny">${A.autoTeamCount(act.length, st.teamMode)} team(s) · you can adjust in Chapter 6</span></div>
         </section>
@@ -72,6 +75,7 @@ A.act.start = () => startLesson();
 A.act.cnt = el => { E().setCount(E().active().length + (+el.dataset.d)); A.clampMults(); if (A.syncTeams) A.syncTeams(); A.draw(); };
 A.act.cycAv = el => { const s = E().byId(el.dataset.id); const i = L.avatars.indexOf(s.av); s.av = L.avatars[(i + 1) % L.avatars.length]; A.save(); A.draw(); };
 A.act.rndTag = el => { const s = E().byId(el.dataset.id); const used = new Set(E().all().map(x => x.tag)); const free = L.tags.filter(t => !used.has(t)); s.tag = free.length ? free[Math.floor(Math.random() * free.length)] : s.tag; A.save(); A.draw(); };
+A.act.readMode = el => { S().readMode = el.dataset.m; A.save(); A.draw(); };
 A.act.teamMode = el => { S().teamMode = el.dataset.m; if (A.buildTeams) A.buildTeams(); A.save(); A.draw(); };
 A.act.modeB = () => { if (A.live && A.live.on) A.live.stop(); S().mode = 'broadcast'; A.save(); A.draw(); };
 document.addEventListener('input', e => {
@@ -96,7 +100,7 @@ SCR['c1-strange'] = {
         <div class="controller ${br ? 'live' : ''} ${br === 'nopress' && st > N1 + 1 ? 'flash' : ''}" role="img" aria-label="A futuristic controller with one glowing purple button. Label: Real Life — Game Mode">
           ${A.img('controller-prop') ? `<div class="ctl-float" style="--mask:url('${esc(new URL(A.img('controller-prop'), location.href).href)}')"><img class="ctl-img" src="${esc(A.img('controller-prop'))}" alt="" onload="this.closest('.controller').classList.add('hasimg')" onerror="this.parentNode.remove()"><span class="ctl-sweep"></span><span class="ctl-glow"></span><span class="ctl-wave"></span><span class="ctl-wave w2"></span></div>` : ''}<div class="ctl-body"><span class="ctl-grip l"></span><span class="ctl-grip r"></span><span class="ctl-btn"></span><span class="ctl-label">REAL LIFE — GAME MODE</span></div></div></div>
       <div class="sc-text">${head('Chapter 1 · The Mysterious Controller', 'Something Strange')}
-        <p class="small tch-soft">🎭 Roleplay: two students read Leo and Mia.</p>${A.dlg(lines, shown)}`;
+        <p class="small">🎭 Read the line when you see your gamer tag.</p>${A.dlg(lines, shown)}`;
     if (st >= N1) {
       h += `<div class="decide panel mt"><div class="kick">Class decision</div><h2 class="h-m">${esc(L.c1.decision.q)}</h2>
         ${A.voteBox('c1', L.c1.decision.opts.map(o => ({ id: o.id, l: o.l, t: o.t })))}

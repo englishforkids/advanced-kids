@@ -19,7 +19,7 @@ const KEY = L.meta.storageKey;
 function fresh() {
   return { v: 1, started: false, screen: 'lobby', step: {}, branch: null, eng: {}, votes: {}, feat: {}, ui: {}, evIdx: 0, evSeen: {},
     gramTab: 'F', ccq: {}, teams: [], teamMode: 'teams', teamOrder: 'order', report: { team: 0 }, ending: null, hybrid: null, xpAdj: 0,
-    timers: {}, games: {}, listen: { plays: 0, transcript: false, gistRevealed: false }, mode: 'broadcast', liveRoom: null, created: Date.now(), reflect: {} };
+    timers: {}, games: {}, listen: { plays: 0, transcript: false, gistRevealed: false }, mode: 'broadcast', liveRoom: null, created: Date.now(), reflect: {}, readMode: 'line', readers: {}, readLast: null };
 }
 function load() { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); return o && o.v === 1 ? o : null; } catch (e) { return null; } }
 let S = load() || fresh();
@@ -198,12 +198,44 @@ A.av = (who, size) => {
   if (who === 'sys') return `<span class="av sys ${size || ''}" aria-hidden="true">⚙</span>`;
   return `<span class="av ${size || ''}" style="--c:${c.c}" aria-hidden="true">${ph ? `<img src="${esc(ph)}" alt="" onerror="this.remove()">` : ''}<b>${esc(c.name[0])}</b></span>`;
 };
+/* ── читці реплік: нікнейми учнів по черзі ──
+   S.readMode: 'line' — кожну репліку читає наступний учень (за замовчуванням)
+               'char' — на екрані один учень на персонажа · 'off' — без читців
+   Читця призначаємо, коли репліка з’являється, і запам’ятовуємо (не змінюється від перемальовування). */
+const lineKey = (scr, l) => scr + '|' + l.who + '|' + Math.floor(hash(l.t) * 1e9);
+function nextReader() {
+  const act = E().active(); if (!act.length) return null;
+  const i = act.findIndex(s => s.id === S.readLast);
+  return act[(i + 1) % act.length];
+}
+function readerFor(scr, l, assign) {
+  if (S.readMode === 'off') return null;
+  S.readers = S.readers || {};
+  const k = S.readMode === 'char' ? scr + '|char|' + l.who : lineKey(scr, l);
+  const cur = S.readers[k] && E().byId(S.readers[k]);
+  if (cur) return cur;
+  if (!assign) return null;
+  const n = nextReader(); if (!n) return null;
+  S.readers[k] = n.id; S.readLast = n.id; save();
+  return n;
+}
+A.readerFor = readerFor;
+A.readerPreview = (scr, l) => readerFor(scr, l, false) || (S.readMode === 'off' ? null : nextReader());
+A.act.rdCycle = el => {
+  const act = E().active(); if (!act.length) return;
+  const k = el.dataset.k, i = act.findIndex(s => s.id === S.readers[k]);
+  S.readers[k] = act[(i + 1) % act.length].id; save(); draw();
+};
 A.dlg = (lines, shown, opt) => {
   shown = shown == null ? lines.length : shown;
+  const scr = S.screen;
+  const rd = lines.slice(0, shown).map(l => readerFor(scr, l, true));
+  const nxt = shown < lines.length ? A.readerPreview(scr, lines[shown]) : null;
   return `<div class="dlg ${opt && opt.compact ? 'compact' : ''}">${lines.slice(0, shown).map((l, i) => {
-    const c = L.cast[l.who] || L.cast.sys;
-    return `<div class="line ${l.who} ${i === shown - 1 && !(opt && opt.still) ? 'new' : ''}" style="--c:${c.c}">${A.av(l.who)}<div class="bub"><div class="who">${esc(c.name)}</div><div class="txt">${l.who === 'sys' ? esc(l.t) : A.hl(l.t)}</div></div></div>`;
-  }).join('')}${shown < lines.length ? `<div class="more tch-soft">▸ Next line (${shown}/${lines.length})</div>` : ''}</div>`;
+    const c = L.cast[l.who] || L.cast.sys, r = rd[i];
+    const k = S.readMode === 'char' ? scr + '|char|' + l.who : lineKey(scr, l);
+    return `<div class="line ${l.who} ${i === shown - 1 && !(opt && opt.still) ? 'new' : ''}" style="--c:${c.c}">${A.av(l.who)}<div class="bub"><div class="who">${esc(c.name)}${r ? `<button class="rdr" data-a="rdCycle" data-k="${esc(k)}" title="Reader — click to give this line to the next student" aria-label="Read by ${esc(r.name)}"><span class="ri">📢</span>${esc(r.av)} @${esc(r.tag)}<span class="rn">${esc(r.name)}</span></button>` : ''}</div><div class="txt">${l.who === 'sys' ? esc(l.t) : A.hl(l.t)}</div></div></div>`;
+  }).join('')}${shown < lines.length ? `<div class="more">▸ Next line (${shown}/${lines.length})${nxt ? ` · next reader: <b>${esc(nxt.av)} @${esc(nxt.tag)}</b>` : ''}</div>` : ''}</div>`;
 };
 
 /* ═════════════ КАРТКА ЗАВДАННЯ ═════════════ */

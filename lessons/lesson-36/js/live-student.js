@@ -59,13 +59,14 @@ async function connect() {
   } });
   Net.send({ t: 'hello' }); setInterval(() => Net.send({ t: 'hello' }), 12000); render();
 }
-const line = l => `<div class="sline"><b>${esc(l.who)}:</b> ${esc(l.t)}</div>`;
+const line = l => `<div class="sline ${me && l.rd === me.sid ? 'myline' : ''}"><b>${esc(l.who)}:</b> ${esc(l.t)}${l.rdTag ? ` <span class="tiny">📢 @${esc(l.rdTag)}</span>` : ''}${me && l.rd === me.sid ? '<div class="tiny">🎙 Your line — read it aloud!</div>' : ''}</div>`;
 function render() {
   const ae = document.activeElement; if (ae && box.contains(ae) && /TEXTAREA|INPUT/.test(ae.tagName)) return;
   if (!st) { box.innerHTML = '<div class="panel"><p>Connecting to the teacher…</p><p class="small">If nothing happens, check the room code and the teacher key.</p></div>'; return; }
   let h = `<div class="panel tight shdr"><div class="kick">${esc(st.screen.ch)}</div><b>${esc(st.screen.t)}</b>${me ? `<div class="row0 mt0"><span class="pav">${esc(me.av || '🎮')}</span><span class="small">You are <b>${esc(me.name)}</b> · @${esc(me.tag || '')}</span><span class="grow"></span><span class="chip">LV ${st.lv} · ${st.xp} XP</span></div>` : ''}</div>`;
   if (!me) { h += `<div class="panel"><div class="h-m">Who are you?</div>${msg ? `<p class="warn mt">${esc(msg)}</p>` : ''}<div class="opts mt">${st.cls.map(c => `<button class="opt" data-claim="${c.id}" ${c.claimed ? 'disabled' : ''}>${esc(c.av)} ${esc(c.name)} <span class="tiny">@${esc(c.tag)}</span>${c.claimed ? ' · taken' : ''}</button>`).join('')}</div></div>`; box.innerHTML = h; bind(); return; }
   if (st.lines && st.lines.length) h += `<div class="panel tight slines">${st.lines.slice(-4).map(line).join('')}</div>`;
+  if (st.nextReader && st.nextReader === me.sid) h += `<div class="panel tight nextme">📢 Get ready — <b>you read the next line!</b></div>`;
   if (st.event) h += `<div class="panel"><div class="kick">${esc(st.event.icon)} ${esc(st.event.loc)}</div><div class="h-m">${esc(st.event.title)}</div><p>${esc(st.event.text)}</p></div>`;
   if (st.ending) h += `<div class="panel c"><div class="kick">Ending</div><div class="h-l">${esc(st.ending.title)}</div>${st.ending.feats.length ? `<p>${st.ending.feats.map(esc).join(' · ')}</p>` : ''}</div>`;
   const v = st.view || {};

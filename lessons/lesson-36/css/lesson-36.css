@@ -170,7 +170,12 @@ body.focus #ctrl .mid{visibility:hidden}
 .dlg{display:flex;flex-direction:column;gap:.7rem;margin:.6rem 0}
 .line{display:flex;gap:.75rem;align-items:flex-start}
 .line .bub{position:relative;padding:.6rem 1rem .7rem;border-radius:4px 18px 18px 18px;background:rgba(17,24,48,.9);border:1px solid var(--line2);max-width:min(720px,100%);box-shadow:0 10px 30px -18px #000}
-.line .who{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.line .who{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.rdr{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .55rem .12rem .4rem;border-radius:999px;border:1px solid rgba(250,204,21,.55);background:rgba(250,204,21,.12);color:var(--gold2);font:700 .8rem var(--mono);letter-spacing:0;text-transform:none;cursor:pointer}
+.rdr:hover{background:rgba(250,204,21,.22)}.rdr .ri{font-size:.8rem}.rdr .rn{font-family:var(--bd);font-weight:600;color:var(--tx2);font-size:.74rem}
+.line.new .rdr{animation:rdrpop .6s ease-out}
+@keyframes rdrpop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12);box-shadow:0 0 18px rgba(250,204,21,.7)}100%{transform:none}}
+.dlg .more b{color:var(--gold2);font-family:var(--mono)}
 .line .txt{font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.4}
 .line.sys .bub{background:rgba(40,32,6,.86);border-color:rgba(250,204,21,.5);font-family:var(--mono);letter-spacing:.06em}
 .line.gm .bub{background:rgba(6,34,46,.88);border-color:rgba(34,211,238,.45)}
@@ -515,7 +520,7 @@ body.student{overflow:auto}
 #stuBody{display:flex;flex-direction:column;gap:.7rem}
 #stu .opt{min-height:56px}
 .shdr .pav{width:28px;height:28px}
-.slines .sline{margin:.25rem 0}.panel.mine{border-color:var(--pu);box-shadow:0 0 0 2px rgba(139,92,246,.3)}
+.slines .sline{margin:.25rem 0}.sline.myline{padding:.35rem .5rem;border-radius:10px;background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.5)}.nextme{border-color:var(--gold)!important;color:var(--gold2)}.panel.mine{border-color:var(--pu);box-shadow:0 0 0 2px rgba(139,92,246,.3)}
 .reacts{justify-content:center}
 input[type=text]{width:100%;min-height:48px;font-size:1.1rem;margin-top:.3rem}
 .private{overflow:auto}.privwin{padding:1.5rem;text-align:center}

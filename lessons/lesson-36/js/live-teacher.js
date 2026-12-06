@@ -69,7 +69,8 @@ function publicState() {
   const claimed = new Set(Object.values(T.claims).map(c => c.sid));
   const out = { t: 'state', screen: { id: sc.id, t: sc.t, ch: (L.chapters.find(c => c.id === sc.ch) || {}).name || 'Game Zone' }, tpk: T.keys.dPub,
     cls: E().active().map(s => ({ id: s.id, name: s.name, tag: s.tag, av: s.av, claimed: claimed.has(s.id) })),
-    lines: linesFor(sc, st).map(l => ({ who: (L.cast[l.who] || {}).name || '', t: l.t })), xp: A.totalXP(), lv: A.level(), view: { kind: 'look' } };
+    lines: linesFor(sc, st).map(l => { const r = A.readerFor(sc.id, l, false); return { who: (L.cast[l.who] || {}).name || '', t: l.t, rd: r ? r.id : null, rdTag: r ? r.tag : '' }; }),
+    nextReader: (() => { const all = linesFor(sc, st + 1); const l = all.length > linesFor(sc, st).length ? all[all.length - 1] : null; const r = l ? A.readerPreview(sc.id, l) : null; return r ? r.id : null; })(), xp: A.totalXP(), lv: A.level(), view: { kind: 'look' } };
   const tk = taskKeyFor(sc);
   if (tk) { const tv = taskView(tk[0], tk[1]); if (tv) out.view = { kind: 'task', task: tv }; }
   if (sc.id === 'c2-events' && st < 5) { const ev = L.events[st]; out.event = { title: ev.title, loc: ev.loc, icon: ev.icon, text: ev.text }; }
