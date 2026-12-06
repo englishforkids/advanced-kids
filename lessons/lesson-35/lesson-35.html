@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 35 — The Glitch in Reality: What If...?</title>
+<meta name="description" content="Advanced Kids 2.0 · Lesson 35 · Advanced Conditionals. An interactive sci-fi story with Leo and Mia: four timelines, adaptive practice for 1–8 students, Reality Builder breakout mission, final vote and Game Zone.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lesson-35.css">
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   НАЛАШТУВАННЯ УРОКУ 35 — єдине місце, яке зазвичай треба редагувати
+   ───────────────────────────────────────────────────────────────────
+   SUPABASE_URL / SUPABASE_KEY — той самий проєкт, що й в інших уроках.
+     Лише публічний (publishable) ключ; потрібні тільки Realtime broadcast
+     + presence, таблиці НЕ потрібні. Порожні значення → лише Teacher
+     Screen Mode (Live Classroom показує «Setup required»).
+     Service-role ключ сюди НІКОЛИ не вписуйте.
+   PHOTOS — фото Leo та Mia (ті самі, що в уроках 31–34).
+   IMAGES — маніфест картинок 16:9. Щоб замінити — покладіть свій файл
+     з ТІЄЮ САМОЮ назвою в img/scenes/. Немає файлу → намальований фон.
+     Промпти для реалістичних версій — img/PROMPTS.md.
+   VIDEOS — необов’язкові 8-секундні відео. Порожньо → кнопки немає.
+   KAHOOT_URL — посилання на ваш Kahoot (порожньо → вбудована вікторина).
+   ═══════════════════════════════════════════════════════════════════ */
+window.LESSON_CONFIG = {
+  SUPABASE_URL : 'https://yhekszqxheljbxoucalt.supabase.co',
+  SUPABASE_KEY : 'sb_publishable_knHTxZLX-Ucg0WtnfP0RTw_ytJ2Dyoa',
+  PHOTOS : { leo: 'img/cast/leo.webp', mia: 'img/cast/mia.webp' },
+  IMAGES : {
+    'hero-simulator'          : 'img/scenes/hero-simulator.webp',
+    'leo-mia-gaming'          : 'img/scenes/leo-mia-gaming.webp',
+    'reality-glitch'          : 'img/scenes/reality-glitch.webp',
+    'corrupted-inventory'     : 'img/scenes/corrupted-inventory.webp',
+    'recovered-system-logs'   : 'img/scenes/recovered-system-logs.webp',
+    'timeline-control-center' : 'img/scenes/timeline-control-center.webp',
+    'timeline-future'         : 'img/scenes/timeline-future.webp',
+    'timeline-alternative'    : 'img/scenes/timeline-alternative.webp',
+    'timeline-past'           : 'img/scenes/timeline-past.webp',
+    'timeline-mixed'          : 'img/scenes/timeline-mixed.webp',
+    'mission-locked-portal'   : 'img/scenes/mission-locked-portal.webp',
+    'mission-unlimited-power' : 'img/scenes/mission-unlimited-power.webp',
+    'mission-lost-battle'     : 'img/scenes/mission-lost-battle.webp',
+    'mission-broken-reality'  : 'img/scenes/mission-broken-reality.webp',
+    'mission-final-deal'      : 'img/scenes/mission-final-deal.webp',
+    'last-save-point'         : 'img/scenes/last-save-point.webp',
+    'world-game'              : 'img/scenes/world-game.webp',
+    'world-future'            : 'img/scenes/world-future.webp',
+    'world-school'            : 'img/scenes/world-school.webp',
+    'world-custom'            : 'img/scenes/world-custom.webp',
+    'ending-original'         : 'img/scenes/ending-original.webp',
+    'ending-new-reality'      : 'img/scenes/ending-new-reality.webp',
+    'game-zone'               : 'img/scenes/game-zone.webp'
+  },
+  VIDEOS : { activation: '', timelines: '', savepoint: '' },   /* напр. 'media/activation.mp4' */
+  KAHOOT_URL : ''
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#view">Skip to lesson content</a>
+<div id="app">
+  <header id="top">
+    <button class="ib tch" data-a="rail" title="Story Map (show / hide)" aria-label="Toggle Story Map">☰</button>
+    <a class="ib tch" href="../../" title="Back to the Advanced Kids platform" aria-label="Back to the platform">←</a>
+    <div class="logo"><span class="n">35</span><span class="lbl">The Glitch in Reality</span></div>
+    <div id="stageChip" aria-live="polite"></div>
+    <div id="turnTop" aria-live="polite"></div>
+    <div class="tools">
+      <button class="ib" data-a="vocab" title="Vocabulary Bank (V)">📖<span class="lbl"> Words</span></button>
+      <button class="ib" data-a="cheat" title="Grammar Cheat Sheet (C)">📘<span class="lbl"> Cheat Sheet</span></button>
+      <button class="ib tch" data-a="quick" title="Quick Settings (Q)">⚡<span class="lbl"> Quick</span></button>
+      <button class="ib tch" data-a="tracker" title="Participation Tracker (P)">👥</button>
+      <button class="ib tch" data-a="teacher" title="Teacher Notes &amp; tools (T)">🧑‍🏫<span class="lbl"> Teacher</span></button>
+      <button class="ib tch" id="bLive" data-a="live" title="Live Classroom (optional)">📡</button>
+      <button class="ib tch" data-a="zone" title="Game Zone (G)">🎮</button>
+      <button class="ib tch" id="bSound" data-a="sound" title="Sound on / off (M)" aria-label="Sound on or off">🔊</button>
+      <button class="ib" id="bFocus" data-a="focus" title="Focus Mode for Zoom (F)">📺<span class="lbl"> Focus</span></button>
+      <button class="ib" data-a="full" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+    </div>
+  </header>
+  <nav id="rail" aria-label="Story map"><span class="kick">Story map</span><div id="railBody"></div></nav>
+  <main id="main"><div id="view" tabindex="-1"></div></main>
+  <footer id="ctrl">
+    <button class="btn" id="prevBtn" data-a="prev" aria-label="Previous">◀ <span class="lbl">Previous</span></button>
+    <div class="mid" id="ctrlMid"></div>
+    <button class="btn" id="nextBtn" data-a="next">Next ▶</button>
+  </footer>
+</div>
+<aside id="drawer" aria-label="Teacher panel"><div class="dtabs"></div><div class="dbody"></div></aside>
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="reacts" aria-hidden="true"></div>
+<div id="liveDock"></div>
+<div id="stu"><div class="wrap"><div class="row"><span class="led" id="stuLed"></span><b id="stuRoom" class="grow">Live Classroom</b><span class="tiny" id="stuConn"></span></div><div id="stuBody"></div></div></div>
+<noscript><p style="padding:2rem;color:#fff">This lesson needs JavaScript.</p></noscript>
+
+<!-- контент уроку (окремо від інтерфейсу) -->
+<script src="js/content-story.js"></script>
+<script src="js/content-banks.js"></script>
+<script src="js/content-notes.js"></script>
+<!-- універсальний рушій Smart Task Distribution 2.0 -->
+<script src="js/task-engine.js"></script>
+<!-- інтерфейс -->
+<script src="js/app-core.js"></script>
+<script src="js/app-tasks.js"></script>
+<script src="js/app-screens.js"></script>
+<script src="js/app-breakout.js"></script>
+<script src="js/app-games.js"></script>
+<script src="js/live.js"></script>
+<script>window.APP.boot();</script>
+</body>
+</html>
