@@ -45,7 +45,8 @@ advanced-kids/
     ├── lesson-32/lesson-32.html   The Most Pointless Talent Show  (+ audio/ — запис ведучої, необов’язково)
     ├── lesson-33/lesson-33.html   The Ultimate Passion Show
     ├── lesson-34/lesson-34.html   Game On — The Ultimate Game Night  (+ audio/ — запис, необов’язково)
-    └── lesson-35/lesson-35.html   The Glitch in Reality: What If...?  (+ css/, js/ — урок у кількох файлах)
+    ├── lesson-35/lesson-35.html   The Glitch in Reality: What If...?  (+ css/, js/ — урок у кількох файлах)
+    └── lesson-36/lesson-36.html   The Game That Became Real  (+ join.html — сторінка учня, css/, js/, audio/)
 ```
 
 Головне правило: **файл уроку ніколи не називається `index.html`**. Так його
@@ -58,9 +59,9 @@ advanced-kids/
 
 ## Як додати наступний урок
 
-1. Папка `lessons/lesson-36/`, усередині `lesson-36.html` та `img/`.
+1. Папка `lessons/lesson-37/`, усередині `lesson-37.html` та `img/`.
 2. На GitHub зайдіть **у папку `lessons`** → **Add file → Upload files** →
-   перетягніть папку `lesson-36` цілком → **Commit changes**.
+   перетягніть папку `lesson-37` цілком → **Commit changes**.
 3. Відкрийте кореневий `index.html` → олівець ✏️ → знайдіть `const LESSONS = [`
    і допишіть блок після останнього уроку. Шаблон лежить там же в коментарі.
    Кома перед `{` обов'язкова.
