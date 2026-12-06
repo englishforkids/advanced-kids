@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 36 — The Game That Became Real</title>
+<meta name="description" content="Advanced Kids 2.0 · Lesson 36 · Revision (34–35): gaming vocabulary and advanced conditionals. What if life suddenly became a video game? An interactive story with Leo, Mia and the Game Master.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lesson-36.css">
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   НАЛАШТУВАННЯ УРОКУ 36 — єдине місце, яке зазвичай треба редагувати
+   ───────────────────────────────────────────────────────────────────
+   SUPABASE_URL / SUPABASE_KEY — той самий проєкт, що й в інших уроках.
+     Лише публічний (publishable) ключ; потрібні тільки Realtime broadcast
+     + presence, таблиці НЕ потрібні. Порожні значення → Broadcast Mode,
+     а Student Live Mode показує «requires configuration».
+     Service-role ключ сюди НІКОЛИ не вписуйте.
+     ⚠ Ті самі значення впишіть і в join.html (сторінка учня).
+   PHOTOS — фото Leo та Mia (ті самі, що в уроках 31–35).
+   IMAGES — маніфест картинок. Щоб замінити — покладіть свій файл
+     з ТІЄЮ САМОЮ назвою в img/scenes/. Немає файлу → намальований фон.
+     Промпти для реалістичних версій — img/PROMPTS.md.
+   AUDIO — запис Game Master (≈ 1 хв). Немає файлу → голос браузера.
+   KAHOOT_URL — посилання на ваш Kahoot (порожньо → вбудована вікторина).
+   ═══════════════════════════════════════════════════════════════════ */
+window.LESSON_CONFIG = {
+  SUPABASE_URL : 'https://yhekszqxheljbxoucalt.supabase.co',
+  SUPABASE_KEY : 'sb_publishable_knHTxZLX-Ucg0WtnfP0RTw_ytJ2Dyoa',
+  PHOTOS : { leo: 'img/cast/leo.webp', mia: 'img/cast/mia.webp' },
+  IMAGES : {
+    'cover'               : 'img/cover.webp',
+    'controller'          : 'img/scenes/controller.webp',
+    'reality-activated'   : 'img/scenes/reality-activated.webp',
+    'bus-glitch'          : 'img/scenes/bus-glitch.webp',
+    'school-noob'         : 'img/scenes/school-noob.webp',
+    'shopping-mayhem'     : 'img/scenes/shopping-mayhem.webp',
+    'park-cards'          : 'img/scenes/park-cards.webp',
+    'sports-team'         : 'img/scenes/sports-team.webp',
+    'game-master'         : 'img/scenes/game-master.webp',
+    'repair-console'      : 'img/scenes/repair-console.webp',
+    'world-settings'      : 'img/scenes/world-settings.webp',
+    'final-challenge'     : 'img/scenes/final-challenge.webp',
+    'homework-jackpot'    : 'img/scenes/homework-jackpot.webp',
+    'embarrassing-replay' : 'img/scenes/embarrassing-replay.webp',
+    'mystery-deck'        : 'img/scenes/mystery-deck.webp',
+    'ultimate-shortcut'   : 'img/scenes/ultimate-shortcut.webp',
+    'lost-achievement'    : 'img/scenes/lost-achievement.webp',
+    'skill-swap'          : 'img/scenes/skill-swap.webp',
+    'team-report'         : 'img/scenes/team-report.webp',
+    'final-portals'       : 'img/scenes/final-portals.webp',
+    'ending-normal'       : 'img/scenes/ending-normal.webp',
+    'ending-game'         : 'img/scenes/ending-game.webp',
+    'ending-hybrid'       : 'img/scenes/ending-hybrid.webp',
+    'mission-complete'    : 'img/scenes/mission-complete.webp'
+  },
+  AUDIO : 'audio/game-master.mp3',
+  KAHOOT_URL : ''
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#view">Skip to lesson content</a>
+<div id="bgimg" class="bgimg fallback" aria-hidden="true"></div><div class="bgshade" aria-hidden="true"></div>
+<div id="app">
+  <header id="top">
+    <button class="ib tch" data-a="rail" title="Chapters (show / hide)" aria-label="Toggle chapter navigation">☰</button>
+    <a class="ib tch" href="../../" title="Back to the Advanced Kids platform" aria-label="Back to the platform">←</a>
+    <div class="logo"><span class="n">36</span><span class="lbl">The Game That Became Real</span></div>
+    <div id="chip" aria-live="polite"></div>
+    <div id="hud"></div>
+    <div class="tools">
+      <button class="ib" data-a="vocab" title="Vocabulary Help (V)">📖<span class="lbl"> Words</span></button>
+      <button class="ib" data-a="cheat" title="Grammar Help (C)">📘<span class="lbl"> Grammar</span></button>
+      <button class="ib tch" data-a="goto" data-id="lobby" title="Player Lobby & Setup">👥<span class="lbl"> Lobby</span></button>
+      <button class="ib tch" id="bLive" data-a="live" title="Student Live Mode (optional)">📡</button>
+      <button class="ib tch" data-a="zone" title="Game Zone (G)">🎮</button>
+      <button class="ib tch" id="bSound" data-a="sound" title="Sound effects (M)" aria-label="Sound effects on or off">🔇</button>
+      <button class="ib" id="bFocus" data-a="focus" title="Focus Mode for Zoom (F)">📺<span class="lbl"> Focus</span></button>
+      <button class="ib" data-a="full" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      <button class="ib tch" data-a="teacher" title="Teacher Tools (T)">🧑‍🏫<span class="lbl"> Teacher</span></button>
+    </div>
+  </header>
+  <nav id="rail" aria-label="Lesson chapters"><span class="kick">Lesson map</span><div id="railBody"></div></nav>
+  <main id="main"><div id="stage" class="stage"><div id="view" tabindex="-1"></div></div></main>
+  <aside id="drawer" aria-label="Teacher tools"><div class="dtabs"></div><div class="dbody"></div></aside>
+  <footer id="ctrl">
+    <button class="btn" id="prevBtn" data-a="prev" aria-label="Previous">◀ <span class="lbl">Previous</span></button>
+    <div class="mid" id="ctrlMid"></div>
+    <button class="btn pri" id="nextBtn" data-a="next">Next ▶</button>
+  </footer>
+</div>
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="reacts" aria-hidden="true"></div>
+<div id="liveDock"></div>
+<noscript><p style="padding:2rem;color:#fff">This lesson needs JavaScript.</p></noscript>
+
+<!-- зміст уроку (окремо від інтерфейсу) -->
+<script src="js/content.js"></script>
+<script src="js/banks.js"></script>
+<script src="js/notes.js"></script>
+<!-- універсальний рушій Smart Task Distribution 2.0 -->
+<script src="js/task-engine.js"></script>
+<!-- інтерфейс -->
+<script src="js/app.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/breakout.js"></script>
+<script src="js/games.js"></script>
+<script src="js/live-common.js"></script>
+<script src="js/live-teacher.js"></script>
+<script>window.APP.boot();</script>
+</body>
+</html>
