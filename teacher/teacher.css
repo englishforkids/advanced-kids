@@ -1,0 +1,154 @@
+/* Teacher Dashboard — макет. Кольори та компоненти: core/ak-ui.css */
+.auth{position:relative; z-index:1; min-height:100vh; display:grid; place-items:center; padding:24px}
+.auth-card{width:min(460px,100%); padding:30px}
+.auth-card h1{font-size:54px; margin:10px 0 18px}
+.auth-card form{display:flex; flex-direction:column; gap:14px}
+
+#shell{position:relative; z-index:1; display:grid; grid-template-columns:236px minmax(0,1fr); min-height:100vh}
+#side{position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:14px; padding:18px 12px 14px; border-right:1px solid var(--line);
+  background:rgba(7,11,28,.72); backdrop-filter:blur(10px); z-index:20}
+.brand{display:flex; flex-direction:column; text-decoration:none; padding:2px 10px 8px}
+.brand b{font-family:"Anton",sans-serif; font-weight:400; font-size:21px; letter-spacing:.03em}
+.brand span{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+#nav{display:flex; flex-direction:column; gap:2px; overflow:auto}
+#nav a{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14.5px; color:var(--muted); transition:.15s}
+#nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+#nav a.on{background:rgba(167,139,250,.14); color:var(--text); box-shadow:inset 0 0 0 1px var(--line2)}
+#nav a .ic{width:19px; height:19px}
+.side-foot{margin-top:auto; display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:0 6px}
+#presentBtn[aria-pressed="true"]{background:rgba(255,201,74,.14); color:var(--amber); border-color:rgba(255,201,74,.45)}
+#col{min-width:0; display:flex; flex-direction:column}
+#bar{position:sticky; top:0; z-index:15; display:flex; align-items:center; gap:12px; padding:12px 26px; background:rgba(7,11,28,.8); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+#menuBtn{display:none}
+#crumbs{font-size:14px; color:var(--muted); display:flex; gap:8px; align-items:center; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+#crumbs a{text-decoration:none} #crumbs a:hover{color:var(--text)}
+#crumbs b{color:var(--text)}
+#main{padding:24px 26px 70px; max-width:1240px; width:100%; outline:none}
+.vhead{display:flex; align-items:flex-end; gap:12px 16px; flex-wrap:wrap; margin-bottom:20px}
+.vhead h1{font-size:clamp(28px,3.4vw,40px)}
+.vhead .sub{color:var(--muted); font-size:14.5px}
+.vhead .tools{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin:0 0 18px; overflow-x:auto}
+.tabs a{padding:10px 14px; text-decoration:none; font-weight:800; font-size:14px; color:var(--muted); border-bottom:2px solid transparent; white-space:nowrap}
+.tabs a.on{color:var(--text); border-bottom-color:var(--accent)}
+
+/* ───────── Dashboard ───────── */
+.hello{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; margin-bottom:18px}
+.hello h1{font-size:clamp(30px,4vw,46px)}
+.upcoming{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:18px; padding:24px; border-color:color-mix(in srgb, var(--accent) 55%, transparent);
+  background:radial-gradient(500px 220px at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), linear-gradient(180deg,var(--panel),var(--deep))}
+.upcoming .gnum{font-family:"Anton",sans-serif; font-size:52px; line-height:1; letter-spacing:.01em}
+.upcoming .when{font-size:18px; font-weight:800}
+.upcoming .next{border-left:1px solid var(--line); padding-left:18px}
+.upcoming .next h3{font-size:22px; margin:6px 0 12px}
+.mini-list{display:flex; flex-direction:column; gap:8px}
+.mini-list .it{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:13px; background:rgba(255,255,255,.03); text-decoration:none}
+.mini-list .it:hover{border-color:var(--line2)}
+.mini-list .it .t{flex:1; min-width:0}
+.mini-list .it .t b{display:block; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mini-list .it .t span{font-size:12.5px; color:var(--muted)}
+
+/* ───────── Group cards ───────── */
+.gcard{display:flex; flex-direction:column; gap:12px; border-top:4px solid var(--gc, var(--lilac)); padding-top:18px}
+.gcard .top{display:flex; align-items:flex-start; gap:12px}
+.gcard .gn{font-family:"Anton",sans-serif; font-size:40px; line-height:1}
+.gcard .meta{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; font-size:13.5px}
+.gcard .meta span{color:var(--muted); display:block; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase}
+.gcard .acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:auto}
+.gcard.archived{opacity:.65}
+.menu{position:relative}
+.menu-pop{position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:220px; padding:6px; border-radius:14px; background:var(--panel2); border:1px solid var(--line2); box-shadow:var(--shadow)}
+.menu-pop button{display:flex; width:100%; gap:10px; align-items:center; padding:9px 11px; border-radius:9px; font-weight:700; font-size:14px; text-align:left}
+.menu-pop button:hover{background:rgba(255,255,255,.07)}
+.menu-pop hr{border:0; border-top:1px solid var(--line); margin:5px 0}
+
+/* ───────── Students ───────── */
+.av{width:34px; height:34px; border-radius:11px; display:inline-grid; place-items:center; font-size:19px; background:rgba(255,255,255,.07); border:1px solid var(--line); flex:none}
+.av.lg{width:64px; height:64px; font-size:36px; border-radius:18px}
+.avatars{display:flex; flex-wrap:wrap; gap:6px}
+.avatars button{width:42px; height:42px; font-size:22px; border-radius:12px; border:1px solid var(--line)}
+.avatars button[aria-pressed="true"]{border-color:var(--mint); background:rgba(95,227,179,.14)}
+.bulk-prev{max-height:280px; overflow:auto}
+.bulk-prev .r{display:flex; gap:8px; align-items:center; padding:5px 0}
+.linkbox{display:flex; gap:8px; align-items:center; padding:10px; border:1px dashed var(--line2); border-radius:12px; background:rgba(7,11,28,.5); word-break:break-all; font-family:"Space Mono",monospace; font-size:12.5px}
+.qr{background:#fff; padding:12px; border-radius:14px; display:inline-block}
+.qr img,.qr svg{display:block; width:220px; height:220px}
+
+/* ───────── Course progress ───────── */
+.prog-head{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center}
+.prog-head .big{font-family:"Anton",sans-serif; font-size:44px; line-height:1}
+.counts{display:flex; gap:8px; flex-wrap:wrap}
+.unit-block{border:1px solid var(--line); border-radius:var(--r); margin-bottom:12px; overflow:hidden; background:rgba(21,30,69,.4)}
+.unit-h{display:flex; align-items:center; gap:12px; width:100%; padding:13px 16px; text-align:left; background:rgba(167,139,250,.06)}
+.unit-h b{flex:1; font-size:15.5px}
+.unit-h .ic{transition:transform .2s} .unit-h[aria-expanded="true"] .ic.chev{transform:rotate(90deg)}
+.lrow{display:grid; grid-template-columns:34px 52px minmax(0,1fr) auto auto auto; gap:10px; align-items:center; padding:9px 14px; border-top:1px solid var(--line)}
+.lrow.is-next{background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.lrow input[type=checkbox]{width:22px; height:22px; accent-color:var(--mint); cursor:pointer}
+.lrow .no{font-family:"Space Mono",monospace; font-size:13px; color:var(--muted)}
+.lrow .ti{min-width:0} .lrow .ti b{display:block; font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .lrow .ti span{font-size:12px; color:var(--dim)}
+.gap-warn{border:1px solid rgba(255,159,67,.5); background:rgba(255,159,67,.08); border-radius:14px; padding:12px 14px; margin-bottom:14px}
+.cmp td.c{text-align:center}
+.cmp th.lesson, .cmp td.lesson{position:sticky; left:0; z-index:1; background:var(--deep); min-width:240px}
+.cmp th.lesson{z-index:3}
+.cmp input[type=checkbox]{width:20px; height:20px; accent-color:var(--mint); cursor:pointer}
+.cmp tr.unit td{background:rgba(167,139,250,.08); font-weight:800; cursor:pointer}
+.cmp tr.next-any td.lesson{box-shadow:inset 3px 0 0 var(--amber)}
+.cmp .cdate{display:block; font-size:10.5px; color:var(--dim)}
+.cmp .nx{display:block; font-size:10px; color:var(--amber); font-weight:800; letter-spacing:.06em}
+
+/* ───────── Attendance journal ───────── */
+.att td.c{text-align:center; min-width:46px}
+.att .mark{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; font-weight:800; font-size:12.5px; border:1px solid var(--line)}
+.att .m-present{color:var(--mint); border-color:rgba(95,227,179,.5)} .att .m-absent{color:#FFB3A3; border-color:rgba(255,107,74,.5)}
+.att .m-late{color:var(--amber); border-color:rgba(255,201,74,.5)} .att .m-excused{color:#C9CEE6} .att .m-none{color:var(--dim); border-style:dashed}
+.att th.student, .att td.student{position:sticky; left:0; background:var(--deep); z-index:1; min-width:170px}
+
+/* ───────── Analytics ───────── */
+.chart{display:flex; align-items:flex-end; gap:6px; height:140px; padding-top:10px}
+.chart .b{flex:1; min-width:10px; border-radius:7px 7px 2px 2px; background:linear-gradient(180deg,var(--lilac),var(--blue)); position:relative}
+.chart .b span{position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); font-size:10.5px; color:var(--dim); white-space:nowrap}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0; font-weight:700}
+.report{white-space:pre-wrap; line-height:1.55}
+
+/* ───────── Launch / Teacher Setup ───────── */
+.steps{display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap}
+.steps span{padding:6px 12px; border-radius:99px; font-size:12.5px; font-weight:800; border:1px solid var(--line); color:var(--dim)}
+.steps span.on{color:var(--text); border-color:var(--accent); background:color-mix(in srgb, var(--accent) 18%, transparent)}
+.steps span.done{color:var(--mint); border-color:rgba(95,227,179,.4)}
+.gpick{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px}
+.gpick button{padding:18px; border-radius:18px; border:1px solid var(--line2); background:rgba(255,255,255,.04); text-align:left; border-top:4px solid var(--gc, var(--lilac)); min-height:110px}
+.gpick button:hover,.gpick button.on{background:rgba(255,255,255,.09); box-shadow:0 0 0 2px var(--gc, var(--lilac))}
+.gpick b{font-family:"Anton",sans-serif; font-weight:400; font-size:30px; display:block}
+.roster{display:flex; flex-direction:column; gap:6px}
+.rrow{display:grid; grid-template-columns:28px 26px 38px minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 10px; border:1px solid var(--line); border-radius:13px; background:rgba(255,255,255,.03)}
+.rrow.off{opacity:.55}
+.rrow input[type=checkbox]{width:22px; height:22px; accent-color:var(--mint)}
+.rrow .drag{cursor:grab; color:var(--dim); text-align:center; user-select:none}
+.rrow .nm{background:transparent; border:1px solid transparent; border-radius:9px; padding:6px 8px; font-weight:700; width:100%; color:var(--text)}
+.rrow .nm:hover,.rrow .nm:focus{border-color:var(--line2); background:rgba(7,11,28,.5)}
+.rrow select{min-height:36px; padding:4px 8px; width:auto}
+.rrow.dragover{box-shadow:0 -2px 0 var(--amber)}
+.mult{display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line)}
+.stepper{display:inline-flex; align-items:center; border:1px solid var(--line2); border-radius:11px; overflow:hidden}
+.stepper button{width:34px; height:34px; font-weight:800; font-size:18px} .stepper button:hover{background:rgba(255,255,255,.08)}
+.stepper output{min-width:38px; text-align:center; font-weight:800}
+.total{font-family:"Anton",sans-serif; font-size:34px}
+.resume{border-color:rgba(255,201,74,.55); background:radial-gradient(420px 200px at 0 0, rgba(255,201,74,.14), transparent 70%), linear-gradient(180deg,var(--panel),var(--deep))}
+
+@media (max-width:980px){
+  #shell{grid-template-columns:1fr}
+  #side{position:fixed; left:0; top:0; bottom:0; width:260px; transform:translateX(-102%); transition:transform .2s; box-shadow:var(--shadow)}
+  body.nav-open #side{transform:none}
+  #menuBtn{display:inline-grid}
+  .upcoming{grid-template-columns:1fr} .upcoming .next{border-left:0; border-top:1px solid var(--line); padding:14px 0 0}
+}
+@media (max-width:640px){
+  #main{padding:16px 14px 60px} #bar{padding:10px 14px}
+  .lrow{grid-template-columns:30px 40px minmax(0,1fr) auto; } .lrow .hide-sm{display:none}
+  .rrow{grid-template-columns:26px 34px minmax(0,1fr); } .rrow .drag{display:none} .rrow select{grid-column:2 / -1}
+  .gcard .meta{grid-template-columns:1fr 1fr}
+  .auth-card h1{font-size:42px}
+}
+section.card > label.chk{display:flex}

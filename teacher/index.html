@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teacher Dashboard — Advanced Kids 2.0</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core/ak-ui.css">
+<link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<!-- ═════════ ВХІД ═════════ -->
+<section id="auth" class="auth" hidden>
+  <div class="auth-card card">
+    <span class="kicker">Advanced Kids 2.0</span>
+    <h1 class="dsp">Teacher<br><span style="color:var(--lilac)">Dashboard</span></h1>
+    <div id="authBody"></div>
+  </div>
+</section>
+
+<!-- ═════════ ПАНЕЛЬ ВИКЛАДАЧА ═════════ -->
+<div id="shell" hidden>
+  <aside id="side" aria-label="Main navigation">
+    <a class="brand" href="../" title="Back to the lessons hub"><b>ADVANCED KIDS</b><span>Teacher</span></a>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button class="btn sm ghost" id="presentBtn" type="button" title="Presentation Mode (P): hide private data while screen sharing">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Presentation</span></button>
+      <span class="savechip" id="saveChip" data-s="idle">Ready</span>
+    </div>
+  </aside>
+  <div id="col">
+    <header id="bar">
+      <button class="ib" id="menuBtn" aria-label="Menu" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div id="crumbs" class="grow"></div>
+      <span class="pill present-flag" title="Presentation Mode is on">● Presentation</span>
+      <div class="row private" id="who"></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="boot" class="loading" style="justify-content:center; min-height:60vh"><span class="spin"></span> Loading…</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="../core/ak-config.js"></script>
+<script src="../core/ak-db.js"></script>
+<script src="../core/ak-core.js"></script>
+<script src="../core/lesson-registry.js"></script>
+<script src="../study/data/course.js"></script>
+<script src="js/app.js"></script>
+<script src="js/view-dashboard.js"></script>
+<script src="js/view-groups.js"></script>
+<script src="js/view-students.js"></script>
+<script src="js/view-progress.js"></script>
+<script src="js/view-attendance.js"></script>
+<script src="js/view-analytics.js"></script>
+<script src="js/view-settings.js"></script>
+<script src="js/view-launch.js"></script>
+<script>TA.boot();</script>
+</body>
+</html>
