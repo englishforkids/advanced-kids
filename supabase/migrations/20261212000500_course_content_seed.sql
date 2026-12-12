@@ -3,7 +3,7 @@
 --  Джерело: study/data/*.js + LESSONS з index.html. НЕ редагуйте вручну —
 --  запустіть node tools/build-seed.mjs і виконайте файл знову (ідемпотентно).
 --  Прогрес груп, учнів і налаштування викладача цей файл НЕ змінює.
---  Згенеровано: 2026-12-12T16:13:50.571Z
+--  Згенеровано: 2026-12-12T19:42:52.476Z
 -- ═══════════════════════════════════════════════════════════════════════════
 begin;
 insert into public.ak_courses(code, title) values ('advanced-kids-2', 'Advanced Kids 2.0')
@@ -239,8 +239,8 @@ select c.id, u.id, 36, 'L36', 'The Game That Became Real', 'revision', 'lessons/
 on conflict (course_id, number) do update set title = excluded.title, unit_id = excluded.unit_id, lesson_type = excluded.lesson_type,
   page_url = excluded.page_url, sections = excluded.sections, meta = public.ak_lessons.meta || excluded.meta;
 insert into public.ak_lessons(course_id, unit_id, number, code, title, lesson_type, page_url, sections, meta)
-select c.id, u.id, 37, 'L37', 'Flow State / Passion Pulse', 'vocab', null, array['warmup','vocab','reading','speaking']::text[],
-       jsonb_build_object('reviews', null, 'map_title', 'Flow State / Passion Pulse')
+select c.id, u.id, 37, 'L37', 'The Boring Saturday Challenge', 'vocab', 'lessons/lesson-37/lesson-37.html', array['warmup','vocab','reading','speaking']::text[],
+       jsonb_build_object('reviews', null, 'map_title', 'Flow & Fun')
   from public.ak_courses c join public.ak_units u on u.course_id = c.id and u.number = 4 where c.code = 'advanced-kids-2'
 on conflict (course_id, number) do update set title = excluded.title, unit_id = excluded.unit_id, lesson_type = excluded.lesson_type,
   page_url = excluded.page_url, sections = excluded.sections, meta = public.ak_lessons.meta || excluded.meta;
@@ -1141,61 +1141,61 @@ select c.id, 'u4-l34-deck', 'deck', 'word', 'колода (карт)', 'a full s
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-time-flies', 'time flies', 'idiom', 'час летить', 'time passes very quickly', 'Time flies when you’re drawing.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-time-flies', 'time flies', 'idiom', 'час летить; час швидко минає', 'time passes very quickly', 'Time flies when I’m playing football with my friends.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-in-the-zone', 'in the zone', 'idiom', 'у потоці; повністю зосереджений', 'fully focused and doing something really well', 'Don’t talk to me now — I’m in the zone.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-fully-locked-in', 'fully locked in', 'slang', 'максимально зосереджений, повністю сконцентрований', 'completely focused on what you’re doing', 'I was fully locked in during the final round of the game.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-lost-track-of-time', 'lost track of time', 'phrase', 'забув(-ла) про час', 'didn’t notice how much time had passed', 'I lost track of time playing guitar and missed dinner.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-fully-present', 'fully present', 'phrase', 'повністю присутній у моменті', 'giving all your attention to what is happening right now', 'I put my phone away so I could be fully present with my friends.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-fully-present', 'fully present', 'phrase', 'повністю тут і зараз', 'giving all your attention to what is happening now', 'When I dance, I’m fully present.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-in-the-zone', 'in the zone', 'idiom', 'бути в потоці; на хвилі; у своїй стихії', 'feeling focused and doing something really well', 'I was in the zone and scored three goals in ten minutes.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-get-in-your-creative-bag', 'get in your creative bag', 'slang', 'увійти в творчий раж', 'to start being very creative and productive', 'Once I get in my creative bag, I can write for hours.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-lost-track-of-time', 'lost track of time', 'phrase', 'втратив(-ла) відчуття часу', 'forgot how much time had passed', 'I lost track of time while reading my favourite book.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-ideas-just-poured-out', 'ideas just poured out', 'phrase', 'ідеї просто полилися', 'lots of ideas came very quickly and easily', 'At the workshop, the ideas just poured out.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-ideas-just-poured-out', 'ideas just poured out', 'phrase', 'ідеї просто лилися потоком', 'lots of ideas came very easily and quickly', 'I started writing a story, and the ideas just poured out.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-hands-on', 'hands-on', 'word', 'практичний; «своїми руками»', 'learning by doing things yourself, not just reading', 'I love hands-on projects like building robots.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-hands-on', 'hands-on', 'word', 'практичний, із безпосередньою участю', 'involving real practice and doing something yourself', 'We had a hands-on cooking lesson and made our own pizzas.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-mentally-recharged', 'mentally recharged', 'phrase', '«перезаряджений» морально', 'feeling fresh and full of energy again', 'After the weekend camp, I felt mentally recharged.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-get-in-your-creative-bag', 'get in your creative bag', 'slang', 'дати волю своїй творчості, увімкнути фантазію', 'start using your imagination and creative skills (informal)', 'Put on some music and get in your creative bag!', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-fully-locked-in', 'fully locked in', 'slang', 'повністю зосереджений', 'completely focused (informal)', 'He was fully locked in for the final match.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-mentally-recharged', 'mentally recharged', 'phrase', 'ментально відпочилий, відновив сили та енергію', 'feeling fresh, relaxed and ready to think again', 'After a walk in the park, I felt mentally recharged.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
   example = excluded.example, lesson_id = excluded.lesson_id, unit_id = excluded.unit_id, pronunciation = excluded.pronunciation, accepted_answers = excluded.accepted_answers;
 insert into public.ak_vocabulary_items(course_id, code, word, word_type, translation, definition, example, lesson_id, unit_id, pronunciation, accepted_answers)
-select c.id, 'u4-l37-pushed-to-your-limit', 'pushed to your limit', 'idiom', 'на межі можливостей', 'doing as much as you possibly can', 'The race pushed me to my limit.', l.id, u.id, null, array[]::text[]
+select c.id, 'u4-l37-pushed-to-your-limit', 'pushed to your limit', 'idiom', 'доведений до межі своїх можливостей', 'challenged as much as you can handle', 'I was pushed to my limit during basketball training.', l.id, u.id, null, array[]::text[]
   from public.ak_courses c join public.ak_lessons l on l.course_id = c.id and l.number = 37 left join public.ak_units u on u.id = l.unit_id
  where c.code = 'advanced-kids-2'
 on conflict (code) do update set word = excluded.word, word_type = excluded.word_type, translation = excluded.translation, definition = excluded.definition,
