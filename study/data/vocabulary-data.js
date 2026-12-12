@@ -203,17 +203,17 @@ window.AK_VOCAB = [
   { word: 'deck', type: 'word', translation: 'колода (карт)', meaning: 'a full set of playing cards', example: 'Shuffle the deck before you deal.' }
 ]},
 
-{ unit: 4, lesson: 37, title: 'Flow State / Passion Pulse', practisedIn: [38], revisedIn: [39, 40], words: [
-  { word: 'time flies', type: 'idiom', translation: 'час летить', meaning: 'time passes very quickly', example: 'Time flies when you’re drawing.' },
-  { word: 'in the zone', type: 'idiom', translation: 'у потоці; повністю зосереджений', meaning: 'fully focused and doing something really well', example: 'Don’t talk to me now — I’m in the zone.' },
-  { word: 'lost track of time', type: 'phrase', translation: 'забув(-ла) про час', meaning: 'didn’t notice how much time had passed', example: 'I lost track of time playing guitar and missed dinner.' },
-  { word: 'fully present', type: 'phrase', translation: 'повністю тут і зараз', meaning: 'giving all your attention to what is happening now', example: 'When I dance, I’m fully present.' },
-  { word: 'get in your creative bag', type: 'slang', translation: 'увійти в творчий раж', meaning: 'to start being very creative and productive', example: 'Once I get in my creative bag, I can write for hours.' },
-  { word: 'ideas just poured out', type: 'phrase', translation: 'ідеї просто полилися', meaning: 'lots of ideas came very quickly and easily', example: 'At the workshop, the ideas just poured out.' },
-  { word: 'hands-on', type: 'word', translation: 'практичний; «своїми руками»', meaning: 'learning by doing things yourself, not just reading', example: 'I love hands-on projects like building robots.' },
-  { word: 'mentally recharged', type: 'phrase', translation: '«перезаряджений» морально', meaning: 'feeling fresh and full of energy again', example: 'After the weekend camp, I felt mentally recharged.' },
-  { word: 'fully locked in', type: 'slang', translation: 'повністю зосереджений', meaning: 'completely focused (informal)', example: 'He was fully locked in for the final match.' },
-  { word: 'pushed to your limit', type: 'idiom', translation: 'на межі можливостей', meaning: 'doing as much as you possibly can', example: 'The race pushed me to my limit.' }
+{ unit: 4, lesson: 37, title: 'Flow & Fun', practisedIn: [38], revisedIn: [39, 40], words: [
+  { word: 'time flies', type: 'idiom', translation: 'час летить; час швидко минає', meaning: 'time passes very quickly', example: 'Time flies when I’m playing football with my friends.' },
+  { word: 'fully locked in', type: 'slang', translation: 'максимально зосереджений, повністю сконцентрований', meaning: 'completely focused on what you’re doing', example: 'I was fully locked in during the final round of the game.' },
+  { word: 'fully present', type: 'phrase', translation: 'повністю присутній у моменті', meaning: 'giving all your attention to what is happening right now', example: 'I put my phone away so I could be fully present with my friends.' },
+  { word: 'in the zone', type: 'idiom', translation: 'бути в потоці; на хвилі; у своїй стихії', meaning: 'feeling focused and doing something really well', example: 'I was in the zone and scored three goals in ten minutes.' },
+  { word: 'lost track of time', type: 'phrase', translation: 'втратив(-ла) відчуття часу', meaning: 'forgot how much time had passed', example: 'I lost track of time while reading my favourite book.' },
+  { word: 'ideas just poured out', type: 'phrase', translation: 'ідеї просто лилися потоком', meaning: 'lots of ideas came very easily and quickly', example: 'I started writing a story, and the ideas just poured out.' },
+  { word: 'hands-on', type: 'word', translation: 'практичний, із безпосередньою участю', meaning: 'involving real practice and doing something yourself', example: 'We had a hands-on cooking lesson and made our own pizzas.' },
+  { word: 'get in your creative bag', type: 'slang', translation: 'дати волю своїй творчості, увімкнути фантазію', meaning: 'start using your imagination and creative skills (informal)', example: 'Put on some music and get in your creative bag!' },
+  { word: 'mentally recharged', type: 'phrase', translation: 'ментально відпочилий, відновив сили та енергію', meaning: 'feeling fresh, relaxed and ready to think again', example: 'After a walk in the park, I felt mentally recharged.' },
+  { word: 'pushed to your limit', type: 'idiom', translation: 'доведений до межі своїх можливостей', meaning: 'challenged as much as you can handle', example: 'I was pushed to my limit during basketball training.', note: 'pushed to my / your / his / her limit · we — pushed to our limits' }
 ]},
 
 /* ─────────────── UNIT 5 · Future, Identity, Growth & Resilience ─────────────── */

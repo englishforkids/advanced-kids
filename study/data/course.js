@@ -60,7 +60,7 @@ window.AK_COURSE = {
       { n: 34, kind: 'vocab',         title: 'Game On' },
       { n: 35, kind: 'grammar',       title: 'Advanced Conditionals' },
       { n: 36, kind: 'revision',      title: 'Revision', reviews: [34, 35] },
-      { n: 37, kind: 'vocab',         title: 'Flow State / Passion Pulse' },
+      { n: 37, kind: 'vocab',         title: 'Flow & Fun' },
       { n: 38, kind: 'grammar',       title: 'Reduced Relative Clauses' },
       { n: 39, kind: 'revision',      title: 'Revision', reviews: [37, 38] },
       { n: 40, kind: 'unit-revision', title: 'Unit 4 Revision', reviews: [31, 39] }
