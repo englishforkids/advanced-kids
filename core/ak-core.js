@@ -131,4 +131,24 @@
         return { number: l.n, unit: u.n, title: pg ? pg.title : l.title, type: l.kind, page_url: pg ? pg.dir + pg.home : null, reviews: l.reviews || null }; }))
     };
   };
+
+  /* ───────── лексика з сайту (study/data/vocabulary-data.js) — та сама логіка, що в tools/build-seed.mjs ───────── */
+  Core.vocabPayload = () => {
+    const V = window.AK_VOCAB; if (!Array.isArray(V)) return null;
+    const slug = s => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const seen = new Set(), out = [];
+    for (const block of V) for (const w of block.words || []) {
+      if (w.repeat) continue;
+      const code = w.id || `u${block.unit}-l${block.lesson}-${slug(w.word)}`;
+      if (seen.has(code)) continue; seen.add(code);
+      const alt = new Set();
+      const plain = w.word.replace(/\b(sb|sth|someone|something)\b/gi, '').replace(/\s+/g, ' ').trim();
+      if (plain && plain !== w.word) alt.add(plain);
+      if (/[’']/.test(w.word)) { alt.add(w.word.replace(/’/g, "'")); alt.add(w.word.replace(/'/g, '’')); }
+      (w.accept || []).forEach(a => alt.add(a));
+      out.push({ code, lesson: +block.lesson, word: w.word, word_type: w.type || (w.word.trim().includes(' ') ? 'phrase' : 'word'),
+        translation: w.translation || '', definition: w.meaning || '', example: w.example || '', pronunciation: w.pron || null, accepted_answers: [...alt] });
+    }
+    return out;
+  };
 })();
