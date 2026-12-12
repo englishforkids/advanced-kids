@@ -17,11 +17,13 @@
 * **Missing Structured Practice Data:** уроки без структурованих слів/граматики в `study/data` (2, 3 ще не опубліковані;
   у revision-уроках практика бере слова й граматику з уроків, які вони повторюють). **Listening** — немає даних
   для жодного уроку (аудіо без завдань з відповідями) → у Practice Zone чесний стан «Practice materials are coming soon».
-* Уроки **37–51** ще не опубліковані на сайті: вони вже є в Course Progress (галочки працюють), а кнопка
-  Start Lesson з'явиться, щойно сторінку додадуть у `LESSONS`. Lesson 37 «The Boring Saturday Challenge»
-  у репозиторії поки відсутній — після завантаження запустіть `tools/integrate-lessons.mjs` і `tools/scan-lessons.mjs --write`.
+* Lesson 37 «The Boring Saturday Challenge» опубліковано (Fully Compatible, engine). У базі сторінку вмикає
+  `supabase/sql-editor/14_lesson37_publish.sql` (згенеровано `node tools/build-lesson-sql.mjs 37`).
+* Уроки **38–51** ще не опубліковані на сайті: вони вже є в Course Progress (галочки працюють), а кнопка
+  Start Lesson з'явиться, щойно сторінку додадуть у `LESSONS`. Для нового уроку: `tools/integrate-lessons.mjs`,
+  `tools/scan-lessons.mjs --write`, потім `node tools/build-lesson-sql.mjs NN` → виконати SQL у Supabase.
 
-Усі 33 уроки відкриваються напряму без нових JS-помилок (порівняння «з мостом / без мосту»).
+Усі 34 уроки відкриваються напряму без нових JS-помилок (порівняння «з мостом / без мосту»).
 
 | # | Урок | Інтеграція | Імена / відсутні | Множники групи | Хмарне автозбереження | Дані для практики |
 |---|---|---|---|---|---|---|
@@ -61,7 +63,7 @@
 | 34 | Game On — The Ultimate Game Night | **Requires Manual Integration (compatible mode works)** | — (lesson has no student list) | — | ✓ lesson34-v1 | vocab; listening — missing |
 | 35 | The Glitch in Reality: What If...? | **Fully Compatible** | ✓ | ✓ warmup, vocab, reading, grammar, speaking, listening | ✓ ak2-lesson35-v1 | grammar; listening — missing |
 | 36 | The Game That Became Real | **Fully Compatible** | ✓ | ✓ warmup, vocab, listening, grammar, speaking | ✓ lesson36-v1 | vocab + grammar; listening — missing |
-| 37 | Flow State / Passion Pulse | page not published yet | — | — | — | vocab |
+| 37 | The Boring Saturday Challenge | **Fully Compatible** | ✓ | ✓ warmup, vocab, listening, speaking | ✓ lesson37-v1 | vocab; listening — missing |
 | 38 | Reduced Relative Clauses | page not published yet | — | — | — | grammar |
 | 39 | Revision | page not published yet | — | — | — | vocab + grammar |
 | 40 | Unit 4 Revision | page not published yet | — | — | — | vocab + grammar |
