@@ -542,12 +542,16 @@ A.setChoice = (who, id) => {
   E().reconcile('listening'); save();
   if (S.listenStarted) toast(`${L.cast[who].name}: ${L.branchOf(who, id).short} — audio and questions updated`);
 };
-A.act.restart = () => A.confirm('Restart Lesson 37 for a new group?', () => newLesson(false), { sub: 'All progress, votes and team plans of Lesson 37 will be cleared. Other lessons are not affected.', yes: 'Restart' });
+A.act.restart = () => A.confirm(window.AK_BRIDGE_ACTIVE ? 'Restart Lesson 37 from the beginning?' : 'Restart Lesson 37 for a new group?', () => newLesson(false), { sub: window.AK_BRIDGE_ACTIVE ? 'Progress, votes and team plans of this lesson are cleared; the group’s students stay.' : 'All progress, votes and team plans of Lesson 37 will be cleared. Other lessons are not affected.', yes: 'Restart' });
 function newLesson(keepNames) {
-  const names = keepNames ? E().all().map(s => s.name) : null;
+  /* запуск з Teacher Dashboard (ADVANCED KIDS CORE): склад групи і зв’язок з учнями платформи зберігаємо завжди */
+  const bridged = !!window.AK_BRIDGE_ACTIVE;
+  const keep = bridged ? E().all().map(s => ({ name: s.name, akId: s.akId, active: s.active })) : null;
+  const names = keepNames && !bridged ? E().all().map(s => s.name) : null;
   try { localStorage.removeItem(KEY); } catch (e) { /* */ }
   S = fresh(); makeEngine();
   if (names) { E().setCount(names.length); E().all().forEach((s, i) => { if (names[i]) E().rename(s.id, names[i]); }); }
+  if (keep && keep.length) { E().setCount(Math.max(1, keep.filter(k => k.active).length)); const act = E().active(); keep.filter(k => k.active).forEach((k, i) => { if (act[i]) { E().rename(act[i].id, k.name); act[i].akId = k.akId; } }); E().reconcileAll(); }
   lastLv = null; bgKey = null; save(); closeModal(); applyFocus(); go('setup'); paintDrawer(); paintTimer();
 }
 A.newLesson = newLesson;
@@ -620,7 +624,8 @@ A.boot = () => {
   if (S.ui.focus == null) S.ui.focus = false;
   applyFocus(); paintTimer();
   draw(true);
-  if (A.hadSave && S.screen !== 'setup') {
+  /* з Teacher Dashboard продовження/новий урок вирішує платформа (Start / Continue Lesson) — власне вікно не показуємо */
+  if (A.hadSave && S.screen !== 'setup' && !window.AK_BRIDGE_ACTIVE) {
     const when = new Date(S.touched || S.created), old = Date.now() - (S.touched || 0) > 6 * 3600 * 1000;
     modal(`<div class="kick">Lesson 37 · saved progress</div><h2 class="h-1" style="color:var(--navy)">Continue where you stopped?</h2>
       <p class="sup">Saved ${esc(when.toLocaleString())} · ${esc(A.cur().t)} · ${E().active().length} students · boredom ${A.boredom()}%</p>

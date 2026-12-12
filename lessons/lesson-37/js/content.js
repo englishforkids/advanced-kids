@@ -10,7 +10,8 @@
 
 const L = window.L37 = {};
 
-L.meta = {
+L.meta = {   /* стандарт ADVANCED KIDS CORE: course · unit · number · title · type · storageKey · targetMin */
+  course: 'advanced-kids-2', unit: 4, number: 37, type: 'vocab', targetMin: 29,
   n: 37, title: 'The Boring Saturday Challenge', topic: 'Flow & Fun',
   course: 'Advanced Kids 2.0', storageKey: 'lesson37-v1', liveChannel: 'ak-l37',
   coreMin: 29, zoneMin: '10–15'
