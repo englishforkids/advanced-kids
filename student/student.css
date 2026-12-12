@@ -1,0 +1,78 @@
+/* Student Mode — мобільний, прості великі елементи. Базові компоненти: core/ak-ui.css */
+body{font-size:16.5px}
+#top{position:sticky; top:0; z-index:20; background:rgba(7,11,28,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+#top .in{display:flex; align-items:center; gap:10px; max-width:980px; margin:0 auto; padding:10px 16px}
+.brand{text-decoration:none; font-family:"Anton",sans-serif; font-size:19px; letter-spacing:.03em; margin-right:auto}
+.brand b{font-weight:400}
+.hud{display:flex; gap:6px; font-weight:800; font-size:13px}
+.hud span{padding:4px 9px; border-radius:99px; background:rgba(255,255,255,.06); border:1px solid var(--line); white-space:nowrap}
+.me{width:40px; height:40px; border-radius:13px; font-size:22px; background:rgba(255,255,255,.07); border:1px solid var(--line2)}
+#nav{display:flex; gap:4px; overflow-x:auto; max-width:980px; margin:0 auto; padding:0 12px 8px; scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+#nav a{flex:none; padding:8px 13px; border-radius:12px; text-decoration:none; font-weight:800; font-size:14px; color:var(--muted); white-space:nowrap}
+#nav a.on{background:rgba(167,139,250,.16); color:var(--text); box-shadow:inset 0 0 0 1px var(--line2)}
+#main{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:18px 16px 90px; outline:none}
+.hey{font-size:clamp(40px,9vw,64px); margin:6px 0 2px}
+.sub{color:var(--muted); font-weight:700}
+.big-card{padding:22px; border-radius:24px}
+.big-card h2{font-size:22px; margin:6px 0 12px}
+.chiprow{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0}
+.chiprow .pill{font-size:14px; padding:7px 13px}
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px}
+.tile{display:flex; flex-direction:column; gap:6px; padding:18px; border-radius:20px; border:1px solid var(--line2); background:rgba(255,255,255,.04); text-align:left; text-decoration:none; min-height:110px; transition:.15s}
+.tile:hover:not(:disabled){background:rgba(255,255,255,.09); transform:translateY(-1px)}
+.tile b{font-size:16.5px} .tile span{color:var(--muted); font-size:13.5px}
+.tile .em{font-size:28px}
+.tile.on{box-shadow:0 0 0 2px var(--mint)}
+.lesson{display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:16px; margin-bottom:8px; background:rgba(21,30,69,.45)}
+.lesson.locked{opacity:.55}
+.lesson .no{font-family:"Anton",sans-serif; font-size:26px; text-align:center}
+.lesson b{display:block}
+.wcard{padding:14px; border:1px solid var(--line); border-radius:16px; background:rgba(21,30,69,.45)}
+.wcard b{font-size:17px} .wcard .tr{color:var(--amber); font-weight:700} .wcard p{margin:6px 0 0; color:var(--muted); font-size:14px}
+.words{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px}
+
+/* ───────── тренування ───────── */
+.run{max-width:680px; margin:0 auto}
+.runhead{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+.runhead .bar{flex:1}
+.q{padding:24px; border-radius:24px; text-align:center}
+.q .prompt{font-size:clamp(24px,5vw,34px); font-weight:800; line-height:1.25; margin:10px 0 6px; word-break:break-word}
+.q .hint{color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:18px}
+.opt{padding:16px 18px; border-radius:16px; border:1px solid var(--line2); background:rgba(255,255,255,.05); font-weight:700; font-size:16.5px; text-align:left; min-height:56px; transition:.12s}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.opt.right{border-color:var(--mint); background:rgba(95,227,179,.16); color:#CFFBEA}
+.opt.wrong{border-color:var(--alert); background:rgba(255,107,74,.14); color:#FFD3C9}
+.answer{display:flex; gap:8px; margin-top:18px}
+.answer .in{font-size:19px; min-height:54px; text-align:center}
+.fb{margin-top:16px; padding:14px 16px; border-radius:16px; text-align:left; font-size:15px}
+.fb.ok{background:rgba(95,227,179,.12); border:1px solid rgba(95,227,179,.5)}
+.fb.bad{background:rgba(255,107,74,.1); border:1px solid rgba(255,107,74,.45)}
+.fb b{display:block; font-size:17px; margin-bottom:4px}
+.flash{perspective:1000px; margin-top:12px}
+.flash .face{min-height:180px; display:grid; place-items:center; padding:24px; border-radius:22px; border:1px solid var(--line2); background:linear-gradient(180deg,var(--panel2),var(--panel)); font-size:28px; font-weight:800; cursor:pointer}
+.flash .face small{display:block; font-size:15px; color:var(--muted); font-weight:600; margin-top:8px}
+.parts{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px}
+.parts button{padding:12px 14px; border-radius:13px; border:1px dashed var(--line2); font-size:17px; font-weight:700; background:rgba(255,255,255,.04)}
+.parts button.wrong{border-color:var(--alert); border-style:solid} .parts button.right{border-color:var(--mint); border-style:solid}
+.match{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+.match .col{display:flex; flex-direction:column; gap:8px}
+.match button{padding:13px; border-radius:13px; border:1px solid var(--line2); font-weight:700; min-height:52px; background:rgba(255,255,255,.04)}
+.match button.sel{border-color:var(--amber); box-shadow:0 0 0 2px rgba(255,201,74,.4)}
+.match button.done{opacity:.35; border-color:var(--mint)} .match button.bad{border-color:var(--alert)}
+.result{text-align:center; padding:28px}
+.result .score{font-family:"Anton",sans-serif; font-size:72px; line-height:1}
+.ach{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px}
+.ach .a{padding:16px; border-radius:18px; border:1px solid var(--line); text-align:center; background:rgba(255,255,255,.03)}
+.ach .a .em{font-size:36px; display:block}
+.ach .a.no{opacity:.4; filter:grayscale(1)}
+.welcome{min-height:80vh; display:grid; place-items:center; text-align:center}
+.welcome .card{width:min(460px,100%); padding:30px}
+.welcome h1{font-size:44px; margin:10px 0}
+.avpick{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:16px 0}
+.avpick button{aspect-ratio:1; font-size:26px; border-radius:14px; border:1px solid var(--line)}
+.avpick button[aria-pressed="true"]{border-color:var(--mint); background:rgba(95,227,179,.15)}
+.confetti{font-size:42px; animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.3); opacity:0} to{transform:none; opacity:1}}
+@media (max-width:560px){ #main .grid.g3, .result .grid.g2{grid-template-columns:1fr 1fr} #main .stat b{font-size:24px} .hud .lv{display:none} .q{padding:18px} .avpick{grid-template-columns:repeat(5,1fr)} .match{gap:6px} .match button{font-size:14px; padding:10px} }
