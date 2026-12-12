@@ -17,11 +17,10 @@
 * **Missing Structured Practice Data:** уроки без структурованих слів/граматики в `study/data` (2, 3 ще не опубліковані;
   у revision-уроках практика бере слова й граматику з уроків, які вони повторюють). **Listening** — немає даних
   для жодного уроку (аудіо без завдань з відповідями) → у Practice Zone чесний стан «Practice materials are coming soon».
-* Lesson 37 «The Boring Saturday Challenge» опубліковано (Fully Compatible, engine). У базі сторінку вмикає
-  `supabase/sql-editor/14_lesson37_publish.sql` (згенеровано `node tools/build-lesson-sql.mjs 37`).
+* Lesson 37 «The Boring Saturday Challenge» опубліковано (Fully Compatible, engine).
 * Уроки **38–51** ще не опубліковані на сайті: вони вже є в Course Progress (галочки працюють), а кнопка
-  Start Lesson з'явиться, щойно сторінку додадуть у `LESSONS`. Для нового уроку: `tools/integrate-lessons.mjs`,
-  `tools/scan-lessons.mjs --write`, потім `node tools/build-lesson-sql.mjs NN` → виконати SQL у Supabase.
+  Start Lesson з'явиться, щойно урок завантажать і додадуть його картку в `LESSONS` (index.html).
+  SQL для нового уроку **не потрібен** — див. «Новий урок без SQL» у LESSON-INTEGRATION-STANDARD.md.
 
 Усі 34 уроки відкриваються напряму без нових JS-помилок (порівняння «з мостом / без мосту»).
 
