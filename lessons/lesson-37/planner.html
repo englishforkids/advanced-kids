@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saturday Planner · Lesson 37 — The Boring Saturday Challenge</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lesson-37.css">
+<script src="js/config.js"></script>
+</head>
+<body class="page">
+<!-- Окремий робочий простір для Zoom Breakout Rooms: без навігації уроку, відповідей і Teacher Notes.
+     План зберігається в цьому браузері; кнопка «Copy plan» дає текст для чату Zoom (вчитель імпортує його в уроці). -->
+<div class="bg" aria-hidden="true"><div class="ph on" style="background-image:url('img/scenes/planner.webp');--pos:50% 35%"></div><div class="tint" style="background:rgba(11,17,30,.78)"></div></div>
+<div class="wrap">
+  <div class="bar0">
+    <span class="brand"><span class="n">37</span><span class="lbl" style="max-width:none">Saturday Planner<small>Design the Ultimate Saturday · 100 coins</small></span></span>
+    <span class="grow"></span>
+    <label class="small">Team name <input type="text" id="tn" maxlength="32" placeholder="The Weekend Warriors"></label>
+    <span class="chip" style="font-size:1.1rem">⏱ <b id="tt">3:00</b></span>
+    <button class="btn sm" id="tGo">▶ Start</button><button class="btn sm" id="tPause">⏸</button><button class="btn sm" id="tRes">↺</button>
+  </div>
+  <div id="pl"></div>
+  <p class="tiny c">Choose one activity for the morning, the afternoon and the evening · spend no more than 100 coins · no long writing — just talk! When you’re ready, press <b>Copy plan</b> and paste it into the Zoom chat.</p>
+</div>
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/content.js"></script>
+<script src="js/planner.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.L37, P = window.AKPlanner, qs = new URLSearchParams(location.search);
+  var team = (qs.get('team') || '').slice(0, 32);
+  var KEY = 'lesson37-planner-' + (team || 'default');
+  var st; try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
+  st = st || { team: team || '', plan: {}, confirmed: false, ui: {}, timer: { left: 180, endAt: 0, running: false } };
+  if (team && !st.team) st.team = team;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* */ } }
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.getElementById('toasts').appendChild(d); setTimeout(function () { d.remove(); }, 2400); }
+  var tn = document.getElementById('tn'); tn.value = st.team || '';
+  tn.oninput = function () { st.team = tn.value.trim(); save(); draw(); };
+  function draw() {
+    var box = document.getElementById('pl');
+    box.innerHTML = P.render({ slots: L.c8.slots, budget: L.c8.budget, team: st.team || 'Our team', plan: st.plan, confirmed: st.confirmed, help: L.c8.help, example: L.c8.example,
+      vocab: L.vocab.map(function (v) { return { w: v.w, simple: v.simple }; }), ui: st.ui, copy: true });
+    box.querySelectorAll('[data-pa]').forEach(function (b) { b.onclick = function () { act(b.dataset.pa, b); }; });
+  }
+  function act(a, b) {
+    if (a === 'help' || a === 'voc' || a === 'ex') { st.ui[a] = !st.ui[a]; }
+    else if (a === 'pick') { st.plan = P.pick(st.plan, b.dataset.slot, b.dataset.act); st.confirmed = false; }
+    else if (a === 'reset') { if (!confirm('Reset your plan?')) return; st.plan = {}; st.confirmed = false; }
+    else if (a === 'confirm') { if (!P.calc(st.plan, L.c8.slots, L.c8.budget).canConfirm) return; st.confirmed = true; toast('✅ Saturday confirmed!'); }
+    else if (a === 'edit') { st.confirmed = false; }
+    else if (a === 'copy') { copy(P.text(st.team || 'Our team', st.plan, L.c8.slots, L.c8.budget)); return; }
+    save(); draw();
+  }
+  function copy(text) {
+    var done = function () { toast('Plan copied — paste it into the Zoom chat'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var m = document.getElementById('modal'); m.className = 'open'; m.style.display = 'flex'; m.innerHTML = '<div class="mbox"><b>Copy this text:</b><textarea rows="9" style="width:100%;margin-top:.5rem">' + text.replace(/</g, '&lt;') + '</textarea><button class="btn mt" id="mClose">Close</button></div>'; m.querySelector('textarea').select(); document.getElementById('mClose').onclick = function () { m.className = ''; m.style.display = ''; m.innerHTML = ''; }; }
+  }
+  /* таймер (правильний при перемиканні вкладок) */
+  var T = st.timer;
+  function left() { return T.running ? Math.max(0, Math.ceil((T.endAt - Date.now()) / 1000)) : T.left; }
+  function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  document.getElementById('tGo').onclick = function () { if (T.running) return; if (!T.left) T.left = 180; T.endAt = Date.now() + T.left * 1000; T.running = true; save(); };
+  document.getElementById('tPause').onclick = function () { if (!T.running) return; T.left = left(); T.running = false; save(); };
+  document.getElementById('tRes').onclick = function () { T.left = 180; T.running = false; save(); };
+  setInterval(function () { var l = left(); document.getElementById('tt').textContent = fmt(l); if (T.running && l === 0) { T.running = false; T.left = 0; save(); toast('⏰ Time’s up! Finish your plan and copy it.'); } }, 250);
+  draw();
+})();
+</script>
+</body>
+</html>

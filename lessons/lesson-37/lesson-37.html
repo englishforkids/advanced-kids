@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 37 — The Boring Saturday Challenge · Flow & Fun</title>
+<meta name="description" content="Advanced Kids 2.0 · Lesson 37 · Flow & Fun. Four friends, one Saturday and absolutely nothing to do — until Ethan has an idea. 10 expressions about focus, creativity and energy.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lesson-37.css">
+<!-- налаштування: Supabase, медіафайли, Kahoot, Alias -->
+<script src="js/config.js"></script>
+</head>
+<body>
+<a class="sr" href="#view">Skip to lesson content</a>
+<div id="bg" class="bg" aria-hidden="true"><div class="tint"></div></div>
+<div id="app">
+  <header id="top">
+    <a class="ib tch" href="../../" title="Back to the Advanced Kids platform" aria-label="Back to the platform">←</a>
+    <a class="brand" href="#" data-a="home" title="Lesson start"><span class="n">37</span><span class="lbl">The Boring Saturday Challenge<small>Flow & Fun · Advanced Kids 2.0</small></span></a>
+    <div id="hud" class="hud"></div>
+    <div class="tools">
+      <button class="ib tch" data-a="map" title="Story Map">🗺<span class="lbl"> Map</span></button>
+      <button class="ib tch" data-a="vocab" title="Today’s 10 expressions">📖<span class="lbl"> Words</span></button>
+      <button class="ib tch" data-a="wheel" title="Random Wheel">🎡</button>
+      <button class="ib tch" data-a="timer" title="Timer">⏱</button>
+      <button class="ib tch" data-a="zone" title="Game Zone">🎮</button>
+      <button class="ib tch" id="bLive" data-a="live" title="Live Student Mode (optional)">📡</button>
+      <button class="ib tch" id="bSound" data-a="sound" title="Sound effects" aria-label="Sound effects">🔊</button>
+      <button class="ib" id="bFocus" data-a="focus" title="Focus Mode for Zoom">📺<span class="lbl"> Focus</span></button>
+      <button class="ib tch" data-a="full" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+      <button class="ib" data-a="teacher" title="Teacher panel (T)" aria-label="Teacher panel">🧑‍🏫</button>
+    </div>
+  </header>
+  <main id="stage"><div id="view" tabindex="-1"></div></main>
+  <footer id="ctrl">
+    <button class="btn" id="prevBtn" data-a="prev" aria-label="Previous">◀<span class="tch"> Previous</span></button>
+    <button class="btn ghost tch" data-a="home" title="Lesson start" aria-label="Home">⌂</button>
+    <button class="btn ghost" data-a="replay" title="Replay this scene" aria-label="Replay">↺</button>
+    <div class="mid" id="ctrlMid"></div>
+    <button class="btn pri" id="nextBtn" data-a="next">Next ▶</button>
+  </footer>
+</div>
+<aside id="drawer" aria-label="Teacher panel"><div class="dtabs"></div><div class="dbody"></div></aside>
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="liveDock"></div>
+<noscript><p style="padding:2rem;color:#fff">This lesson needs JavaScript.</p></noscript>
+
+<!-- зміст уроку (окремо від інтерфейсу) -->
+<script src="js/content.js"></script>
+<script src="js/banks.js"></script>
+<script src="js/notes.js"></script>
+<!-- Smart Task Distribution 2.0 (рушій з уроків 35–36 + сюжетні гілки) -->
+<script src="js/task-engine.js"></script>
+<!-- інтерфейс -->
+<script src="js/app.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/media.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/breakout.js"></script>
+<script src="js/games.js"></script>
+<!-- Live Student Mode (необов’язково) -->
+<script src="js/live-common.js"></script>
+<script src="js/live-teacher.js"></script>
+<script>window.APP.boot();</script>
+</body>
+</html>
