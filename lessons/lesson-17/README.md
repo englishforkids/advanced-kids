@@ -1,126 +1,91 @@
-# Lesson 17 — Who’s Controlling the Scroll? (Vocabulary)
+# Lesson 17 — Who’s Controlling the Scroll? 📱
 
-Мія хотіла подивитися «ще одне відео» перед сном — і зникло 54 хвилини. Учні — **Control Team**:
-шукають п’ятьох «підозрюваних» у телефоні Мії (🔔 Notifications · ▶️ Autoplay · 📢 Ads · ❤️ Likes · 🌀 The Feed)
-і допомагають їй повернути контроль. Граматики немає.
+**Unit 2 · Digital Life · Vocabulary (без граматики)** · концепція **Advanced Kids 2.0 — Student-Led · Story-Driven · Practice-First**.
+Основний урок **≈ 30 хв (Compact, 5 учнів)** + окрема **Game Zone** 10–15 хв (Kahoot + Alias).
 
-Головна думка уроку: **The goal isn’t to stop scrolling. The goal is to decide when YOU want to scroll.**
+Мія каже «ще одне відео» об 11:47 — і зникає 54 хвилини. Учні допомагають їй з’ясувати, **хто насправді керує стрічкою**.
+П’ять стадій історії: **Trigger → Notification Attack → Scroll Trap → Social Pressure → Take Back Control**.
+Головна думка: **Control doesn’t mean never scrolling. It means choosing when to scroll.** (Урок не каже, що телефони — це погано.)
 
 ```
 lessons/lesson-17/
-├── lesson-17.html   увесь урок (один файл, vanilla JS, без збірки)
-├── img/mia.webp     Мія (те саме фото, що в уроках 15–16)
-├── img/leo.webp     Лео (те саме фото, що в уроках 15–16)
-├── img/sam.webp     Сем (фото з уроку 7)
-├── img/nora.webp    Нора (фото з уроку 16)
-├── img/mia-post.webp  фото Мії на скейті — допис із лайками (сцена 8)
-├── img/feed/feed-1…3.webp  три дописи стрічки (сцена 9) + rise-grind.webp — аватар @rise.grind
-└── img/cover.webp   обкладинка картки на платформі
+├── lesson-17.html      сторінка вчителя + window.LESSON_CONFIG (картинки, аудіо, Supabase, Kahoot)
+├── join.html           сторінка учня (код кімнати / посилання; НЕ містить змісту й відповідей)
+├── css/lesson-17.css   візуальна система: темний «смартфон / соцмережі / сповіщення»
+├── js/
+│   ├── content.js      сюжет, 15 виразів + 5 для повторення, Discovery, аудіоскрипт, місія, фінал, Game Zone
+│   ├── banks.js        банки завдань: Recall 15 · Vocab 1–3 по 20 · Listening 12 · Speaking 14
+│   ├── notes.js        Teacher Notes до кожного екрана (EN + UA)
+│   ├── task-engine.js  Smart Task Distribution 2.0 (рушій уроку 36, без змін)
+│   ├── app.js          стан, навігація, Focus Mode, Teacher Tools, словник із «замком», шкала Who’s in control?
+│   ├── screens.js      екрани 1–17 (Setup, Opening, Recall, епізоди, Discovery, Practice, Choice, Extra, Listening, Speaking)
+│   ├── mission.js      екрани 18–20 (Breakout, презентації, фінал, Quick Exit)
+│   ├── games.js        Game Zone: Kahoot (8 питань, CSV) · Alias (10 виразів, таймер, бали команд)
+│   ├── live-common.js  транспорт + криптографія
+│   ├── live-teacher.js режим пристроїв учнів — вчитель
+│   └── live-student.js режим пристроїв учнів — учень
+├── img/cover.webp  img/cast/ (mia, leo)  img/pics/mia-post.webp  img/feed/ (3 дописи + аватар @rise.grind)
+├── img/scenes/ (10 фонів)  img/PROMPTS.md
+└── audio/              покладіть сюди leo-experiment.mp3 (необов’язково)
 ```
 
-Усі «екрани» в уроці — телефон, сповіщення, відео з autoplay, допис із лайками, налаштування — намальовані кодом,
-тому окремих картинок для сцен не потрібно.
+Збірки немає: звичайні `<script>`, працює з GitHub Pages. Стара версія уроку (v1) лишилася в історії git.
 
-## Угорі сторінки (видно весь урок)
+## Як провести
 
-- **5 клітинок-«підозрюваних»**: відкриваються по ходу історії зі штампом *SUSPECT FOUND*.
-- **WHO’S IN CONTROL?** — шкала «Feed ↔ Mia». На початку стрічка виграє (92 %), у фіналі Мія — 100 %.
-  Фон теж змінюється: від хаосу сповіщень до спокійних ✨🌙.
+1. **Teacher Setup** (екран 1): скільки учнів присутні (типово 5, кнопки − / ＋), імена (необов’язково), пресет **COMPACT** (за замовчуванням) / BALANCED / INTENSIVE / CUSTOM, режим breakout (Teams за замовчуванням). Оцінка часу попереджає, якщо налаштування не вкладаються в 30 хв. **▶ START LESSON**.
+2. У Zoom показуйте **📺 Focus** (F): ховає меню, Teacher Notes і кнопки вчителя. Один екран — один фокус.
+3. **Next** (→ / пробіл) відкриває наступний крок; **Back** (←) нічого не стирає. Ліве меню (☰) — перехід до будь-якого екрана. Setup можна відкрити будь-коли (⚙ або клавіша **S**).
+4. Картка завдання: **💡 Hint · 👁 Reveal / Hide Answer · ✓ Correct / Done · ✓ Accept · ↷ Skip · ⟳ Other · ⏭ Later · Give to…** Варіанти відповіді: **Correct ✅ / Try again**.
+5. Клавіші: **H** hint · **A** answer · **D** done · **F** Focus · **T** Teacher Tools · **V** слова · **S** Setup · **G** Game Zone · **M** звук · **Esc**.
+6. **🧑‍🏫 Teacher**: Notes (+ ключ відповіді поточного завдання й прихований банк), Turns (хто що виконав, Leave / Return, пізній учень, Undo), Tools (пресети, таймер, «пропустити EXTRA», ручна корекція шкали, Skip screen), Words (усі вирази, 🔓 / 🔒), Session (експорт, нова сесія, повне скидання).
 
-## Маршрут (Core ≈ 38 хв · Full ≈ 42 хв)
+## Маршрут (≈ 30 хв для 5 учнів, Compact)
 
-| # | Сцена | що відбувається |
+| # | Екран | Що відбувається |
 |---|---|---|
-| 1 | One More Video… | 11:47 PM → **WATCH ONE MORE ▶** → час летить → Screen Time 54 min → опитування → МІСІЯ й герої |
-| 2 | Old Posts | один екран: чат із 6 виразами минулого розділу → зіставлення |
-| 3 | The Morning Feed | 7:15 AM, 5 сповіщень одне за одним → 🔔 suspect #1 |
-| 4 | Notification Attack | історія → **вгадати з контексту** → зіставити 4 вирази → Check → переклади → 1 питання |
-| 5 | Just Five Minutes | autoplay: 1 → 3 → 12 відео, «Still watching?» → ▶️ suspect #2 |
-| 6 | The Scroll Trap | 4 вирази в контексті + опитування «що буває з тобою» |
-| 7 | Mia Tries to Escape | **рішення класу** (3 варіанти) → історія реагує на переможця → усі гілки сходяться → 📢 suspect #3 |
-| 8 | Likes Are Getting Too Important | 17 ❤️ → refresh → 18 → 18 😐 → ❤️ suspect #4 → чат з Лео → Нора знімає обід → 3 вирази + 1 питання |
-| 9 | The Feed Starts Talking | 3 «токсичні» дописи → 🌀 suspect #5 (без лекції) |
-| 10 | Take Back Control | 3 вирази (switch off = switch it off + друге значення) → швидке завдання · **plug something** *(EXTRA)* |
-| 11 | Quick Check | 3 питання *(EXTRA — SKIP IF NEEDED)* |
-| 12 | The Experiment | прогноз → голосове Лео → task 1 (кілька відповідей) → task 2 |
-| 13 | Who’s Really in Control? | 4 питання по одному (+ 2 EXTRA) |
-| 14 | Scroll Survival Kit | breakout: проблема Мії, 5 правил, приклад, Useful Language, таймер 4/5/6 хв → презентації → голосування |
-| 15 | The Last Ping | налаштування Мії змінюються → 🔔 PING! → CHECK IT NOW / LEAVE IT FOR LATER → CONTROL RESTORED ✅ |
-| 16 | So… Who Controls Your Scroll? | фінальне опитування |
-| 17 | Mission Complete | 5 знайдених підозрюваних + YOU · теми · 14 фраз-чіпів зі словниковими картками |
+| 1 | Teacher Setup | кількість учнів, пресет, breakout |
+| 2 | One More Video | 11:47 PM → 12:03 → 12:18 → 12:41 · SCREEN TIME 54 хв · *What happened to Mia?* (один учень) · *Has this ever happened to you?* (1–2) · місія |
+| 3 | Quick Recall · Old Posts | кожен учень читає один «старий допис» і пояснює підсвічену фразу (check out · be into · live up to the hype · get over it · back off) |
+| 4–6 | Notification Attack | епізод → **Discovery 1** (go off · get pinged · pop up · stay plugged in) → Practice: обрати фразу + пояснити |
+| 7–10 | Scroll Trap | 1 → 4 → 12 відео → **Discovery 2** (zone out · get sucked in · binge-watch · scroll guilt) → Practice: пояснити ситуацію → голосування *Keep scrolling / Mute / Switch off* |
+| 11–13 | Social Pressure | 17 → 18 → 18 лайків, «все на контент» → **Discovery 3** (freak out over likes · get inside your head · turn it into content · tune it out) → *Who said it? Mia чи Leo?* |
+| 14 | EXTRA (можна пропустити) | switch off / switch it off · mute ads · (необов’язково) plug something |
+| 15–16 | The One-Day Experiment | прогноз → аудіо Лео → True / False + виправити → *What did Leo learn?* |
+| 17 | You vs the Feed | картка на учня + одне уточнювальне питання однокласнику |
+| 18 | Save Mia’s Afternoon | breakout 3 хв (Solo / Pairs / Teams), 4 рішення, ≥ 3 вирази → 30 с «Our plan for Mia is…» |
+| 19 | Who Won? | табло → PING! → CHECK NOW / LEAVE IT → CONTROL RESTORED ✅ |
+| 20 | Quick Exit | *Who controls your scroll?* → CORE LESSON COMPLETE ✅ → ENTER GAME ZONE |
 
-Найдовша частина — breakout (≈ 7 хв разом із презентаціями). Якщо часу мало: **🧭 Full / Core** угорі
-ховає всі EXTRA, а таймер можна поставити на 4 хв.
+## Лексика: спершу контекст, потім значення
 
-## Як працює нова лексика
+Нові вирази **ніколи** не подаються як «WORD = DEFINITION». Порядок: історія (вираз лише підсвічений жовтим пунктиром 🔒, без підказки) → **Discovery**: клас зіставляє речення 1–4 зі значеннями A–D → **✔ Check** (*Correct ✅ / Try again*) → **👁 Reveal Answer** (значення + переклад + CCQ; *Next* на Discovery теж робить Reveal) → одразу індивідуальна практика. Після Reveal підсвічені вирази в усьому уроці відкривають підказку зі значенням і перекладом. Фрази з EXTRA відкриваються на екрані аудіювання, якщо EXTRA пропущено.
 
-Завжди однаково: **Read → Guess → Match → Check**.
-1. Учні читають коротку історію; нові вирази підсвічені рожевим.
-2. Значень заздалегідь **немає** — клік по рожевому виразу показує «🔒 Guess first!».
-3. Зіставлення: клікніть вираз, потім значення (наступний вираз вибирається сам). **Check** перевіряє:
-   неправильні пари трусяться червоним. **Fill one pair** (💡) підказує одну пару, **Show answer** — усі.
-4. Після перевірки з’являються українські переклади, а кожен вираз (і в історії, і в списку) відкриває
-   **картку**: просте пояснення англійською, переклад, ще один приклад.
-5. Одне коротке контрольне питання — і далі історія.
+## Smart Task Distribution 2.0
 
-Вирази повторюються пізніше: в аудіо Лео, у питаннях для розмови, у breakout і на фінальних чіпах.
+- Завдань у кожному етапі = **N × R** (N — присутні учні, R — множник ×1…×4). У Setup словникові етапи — один рядок **Vocabulary** (діє на всі три Practice).
+- Пресети: **Compact** — усе ×1 · **Balanced** — Speaking ×2 · **Intensive** — Vocabulary ×2, Listening ×2, Speaking ×2 · ручна зміна → **Custom**. Множник не перевищує розмір банку (для 10 учнів Listening і Speaking — ×1).
+- Змінили кількість учнів посеред уроку → перерозподіляються **лише невиконані** завдання; виконане ніколи не стирається й не повторюється.
+- Перші завдання кожного етапу — головні приклади з брифу; далі баланс складності, часу й виразів.
 
-## Як провести урок
+## Шкала «Who’s in control?»
 
-1. Відкрийте урок із платформи й поділіться екраном у Zoom. **Під час аудіо ввімкніть «Share sound».**
-2. **Continue** (→ / пробіл) — наступний кадр історії або наступний екран. **Back** (←) — назад.
-3. **Help** (H) і **Show answer** (A) унизу. Нічого не відкривається саме.
-4. **⏭ Skip extra** з’являється біля завдань з позначкою *EXTRA — SKIP IF NEEDED*.
-5. **🧑‍🏫 Teacher** (T): що сказати, нотатки й відповіді, **🇺🇦 переклади тільки для вчителя**, годинник уроку
-   (план vs факт), кнопки *Reset this task*, *Mark scene done*, *Play listening*, *Breakout task*, *Start timer*,
-   *Live room*, перемикачі Core route / переклади на екрані / звуки, перехід до будь-якої сцени, **Reset lesson**.
-6. **🗺️ Scenes** (M) — меню всіх екранів.
-7. Голосування: клацайте варіанти, щоб рахувати руки, — або учні голосують з телефонів (Live).
-8. Сцена 14: **📋 Copy for Zoom chat** копіює всю місію для кімнат. Таймер працює й на інших екранах (⏱ угорі).
-9. Сцена 15: клацніть кнопку, яку обрав клас (або **Use class vote**). CHECK IT NOW → жартівливе
-   «Nice try…» і **Choose again**.
+Угорі — 5 стадій історії й шкала **FEED ↔ MIA**: виконані завдання, розкриті Discovery, рішення команд і фінальне *LEAVE IT* переводять контроль від стрічки до Мії. Ручна корекція — Teacher → Tools.
 
-Усе зберігається в браузері: оновлення сторінки повертає на той самий екран. Для нової групи — **Reset lesson**.
+## Аудіо
 
-## Аудіо (сцена 12)
+Покладіть запис Лео як `audio/leo-experiment.mp3` (≈ 35–40 с; текст — у `js/content.js`, `L.listening.paras`, з часовими мітками `at`). Поки файлу немає, текст читає голос браузера по реченнях; транскрипт відкривається кнопкою **📄 Show transcript**. Можна також **📂 Load audio file** просто під час уроку.
 
-Без файлу голосове Лео читає англійський чоловічий голос браузера (найкраще звучить у Edge і Chrome).
-Для справжнього запису покладіть файл у `audio/leo-experiment.mp3` і на початку `lesson-17.html` вкажіть
-`AUDIO_FILE : 'audio/leo-experiment.mp3'`. Кнопки: ▶ / пауза, ↺ спочатку, 🐢 Slow, 📄 Transcript (з підсвіткою абзацу).
+## Пристрої учнів (необов’язково)
 
-## Live Student Mode (необов’язково)
+Увесь урок працює через показ екрана. Якщо хочете, щоб учні голосували й відповідали зі своїх пристроїв: **📡** → **Start live room** → посилання / код у чат Zoom. Учні обирають своє ім’я — без акаунтів. Вони бачать лише своє завдання, свої голосування, свою групу в breakout і питання «чия черга». Відповіді до Reveal і Teacher Notes на пристрої не надсилаються.
+Налаштування Supabase — у `window.LESSON_CONFIG` у `lesson-17.html` **і** `join.html` (той самий проєкт, лише **publishable** ключ, потрібні тільки Realtime broadcast + presence). Service-role ключ сюди ніколи не вписуйте.
 
-**📡 Live → Start live room.** Учні заходять за QR-кодом, посиланням `…/lesson-17.html?room=1234&role=student`
-або через `…/lesson-17.html?join` + 4-значний код. Лише псевдонім, жодних акаунтів.
+## Game Zone
 
-На телефоні учень бачить поточну сцену й шкалу контролю та може:
-голосувати (опитування й рішення історії), **зіставляти** вирази (A/B/C/D), обирати кілька відповідей (listening),
-надсилати короткі відповіді (прогноз, speaking), писати **Survival Kit** команди у спільних полях (назва + 3 правила),
-реагувати 🛡️💡😂 на презентації.
+- **Kahoot**: 8 швидких питань (значення, контекст, обрати фразу, доповнити речення). Вбудована гра з таймером 20 с, або **⬇ CSV** для імпорту у ваш Kahoot; посилання на свій Kahoot — `KAHOOT_URL`.
+- **Alias**: 10 виразів, **🃏 NEXT WORD**, таймер 60 с, бали команд (1–4 команди). Пояснювати, не називаючи вираз і без перекладу. Слово видно лише вчителю: 👁 на екрані, 📋 копія для приватного повідомлення або 🪟 приватне вікно.
 
-Керує лише вчитель: учні не можуть перемкнути сцену, а правильні відповіді приходять на телефон тільки після
-перевірки на головному екрані. Панель 📡 унизу праворуч показує, хто приєднався, голоси, відсоток правильних
-пар у зіставленні (видно лише вчителю) і текстові відповіді (кнопка **Show** виводить відповідь на екран).
+## Картинки
 
-Бекенд — той самий Supabase Realtime (broadcast + presence), що в уроках 5, 13–16; ключі вже вписані в
-`window.LESSON_CONFIG`. Таблиці не потрібні. Без зв’язку з Supabase панель показує «this browser only».
-
-> Безкоштовний Supabase засинає після 7 днів без активності — перевірте кімнату напередодні уроку.
-
-### Зберігати відповіді (опційно)
-
-`SAVE_ANSWERS: true` пише відповіді в `lesson_answers` з `lesson = 'lesson17-scroll'`. Додайте це значення
-до політики доступу (так само, як для уроку 16 — див. `lessons/lesson-16/README.md`).
-
-## Де що редагувати
-
-Усі тексти — у розділі `4 · lesson content` файлу `lesson-17.html`:
-`STORY1…STORY4` (історії; `{v|показаний текст|ключ}` = новий вираз), `MATCH` (вирази й значення, правильні літери),
-`GLOSS` (картки слів: EN · UA · приклад), `OLD_CHAT`, `QUIZ`, `MICRO`, `LISTEN` (скрипт аудіо), `SPEAK` / `SPEAK_X`,
-`KIT` (місія breakout), `SETTINGS`, `FINAL_POLL`, `RECAP`. Фото героїв — заміна файлу в `img/` (квадрат 320×320).
-
-## Завантаження на GitHub
-
-1. Репозиторій `advanced-kids` → папка `lessons` → **Add file → Upload files** → перетягніть папку `lesson-17` → **Commit changes**.
-2. У корені замініть `index.html` (картка уроку 17 уже дописана в `LESSONS`) і `UPLOAD.md` → **Commit changes**.
-3. Через 1–2 хв відкрийте `https://englishforkids.github.io/advanced-kids/` з **Ctrl+Shift+R** — урок 17 буде першою карткою.
+Замінити будь-яку картинку — покласти свій файл із **тією самою назвою** (список у `LESSON_CONFIG.IMAGES`, промпти — `img/PROMPTS.md`). Телефон, сповіщення, стрічка, лайки й «Still watching?» намальовані кодом; фото дописів — `img/feed/`, допис Мії — `img/pics/mia-post.webp`.
