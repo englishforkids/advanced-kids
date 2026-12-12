@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ADVANCED KIDS 2.0 · СПІЛЬНИЙ ІНТЕРФЕЙС ПЛАТФОРМИ (Teacher Dashboard, Student Mode)
+   Ті самі кольори, шрифти й радіуси, що й на головній сторінці (index.html).
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --ink:#070B1C; --deep:#0C1330; --panel:#151E45; --panel2:#1D2757; --panel3:#252F66;
+  --line:rgba(167,139,250,.22); --line2:rgba(167,139,250,.42);
+  --blue:#4D7CFE; --lilac:#A78BFA; --amber:#FFC94A; --mint:#5FE3B3; --alert:#FF6B4A; --orange:#FF9F43;
+  --text:#E8EBFA; --muted:#98A3D4; --dim:#6B76A8;
+  --r:16px; --r-lg:24px; --r-sm:11px;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  --accent:var(--lilac);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ink); color:var(--text); min-height:100vh; font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(900px 520px at 12% -10%, rgba(77,124,254,.18), transparent 62%),
+             radial-gradient(760px 460px at 92% 4%, rgba(167,139,250,.13), transparent 60%)}
+h1,h2,h3,h4{margin:0; font-weight:800; letter-spacing:-.01em; line-height:1.2}
+p{margin:0 0 .6em}
+a{color:inherit}
+button,input,select,textarea{font-family:inherit; font-size:inherit; color:inherit}
+button{cursor:pointer; border:0; background:none}
+button:disabled{cursor:not-allowed; opacity:.5}
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:10px}
+.dsp{font-family:"Anton",Impact,sans-serif; font-weight:400; letter-spacing:.012em; line-height:.95; text-transform:uppercase}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+.muted{color:var(--muted)} .dim{color:var(--dim)} .small{font-size:13.5px} .tiny{font-size:12px}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+[hidden]{display:none!important}
+.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.row.end{justify-content:flex-end} .row.between{justify-content:space-between} .grow{flex:1 1 auto; min-width:0}
+.stack{display:flex; flex-direction:column; gap:12px}
+.grid{display:grid; gap:14px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.auto-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+/* ───────── кнопки ───────── */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:12px; font-weight:800; font-size:14.5px;
+  background:rgba(255,255,255,.07); border:1px solid var(--line2); color:var(--text); transition:.16s; text-decoration:none; white-space:nowrap; min-height:42px}
+.btn:not(.primary):not(.mint):not(.warn):hover:not(:disabled){background:rgba(255,255,255,.13)}
+.btn.mint:hover:not(:disabled),.btn.warn:hover:not(:disabled){filter:brightness(1.12)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#7C5CFF); border-color:transparent; color:#fff; box-shadow:0 10px 26px -14px rgba(77,124,254,.95)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.mint{background:var(--mint); color:#082018; border-color:var(--mint)}
+.btn.warn{background:rgba(255,107,74,.12); border-color:rgba(255,107,74,.5); color:#FFB3A3}
+.btn.ghost{background:transparent; border-color:transparent}
+.btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.07)}
+.btn.sm{padding:6px 11px; font-size:13px; border-radius:10px; min-height:34px}
+.btn.xs{padding:4px 9px; font-size:12px; border-radius:9px; min-height:28px}
+.btn.lg{padding:14px 22px; font-size:16px; border-radius:14px; min-height:52px}
+.btn.block{width:100%}
+.ib{display:inline-grid; place-items:center; width:36px; height:36px; border-radius:10px; border:1px solid transparent; color:var(--muted); transition:.16s}
+.ib:hover{background:rgba(255,255,255,.08); color:var(--text)}
+.ic{width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+
+/* ───────── картки / панелі ───────── */
+.card{background:linear-gradient(180deg,var(--panel),var(--deep)); border:1px solid var(--line); border-radius:var(--r-lg); padding:20px; position:relative}
+.card.flat{background:rgba(21,30,69,.6)}
+.card h3{font-size:18px}
+.card .kicker{font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+.stat{padding:16px 18px} .stat b{display:block; font-size:28px; font-weight:800; line-height:1.1} .stat span{color:var(--muted); font-size:13.5px}
+.ghost{border:1px dashed var(--line2); border-radius:var(--r-lg); padding:22px; background:rgba(167,139,250,.04); color:var(--muted)}
+.ghost h3{color:var(--text); font-size:17px; margin-bottom:6px}
+.divider{height:1px; background:var(--line); margin:14px 0}
+
+/* ───────── бейджі / статуси ───────── */
+.pill{display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.02em;
+  border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--muted); white-space:nowrap}
+.pill.ok,.st-completed{color:var(--mint); border-color:rgba(95,227,179,.45); background:rgba(95,227,179,.1)}
+.pill.warn,.st-in_progress{color:var(--amber); border-color:rgba(255,201,74,.45); background:rgba(255,201,74,.1)}
+.pill.bad{color:#FFB3A3; border-color:rgba(255,107,74,.45); background:rgba(255,107,74,.1)}
+.st-skipped{color:#C9CEE6; border-color:rgba(201,206,230,.35); background:rgba(201,206,230,.06)}
+.st-not_started{color:var(--dim)}
+.st-revision{color:var(--orange); border-color:rgba(255,159,67,.5); background:rgba(255,159,67,.1)}
+.st-next{color:#fff; border-color:var(--accent); background:color-mix(in srgb, var(--accent) 28%, transparent)}
+.dot{width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; background:var(--accent)}
+
+/* ───────── форми ───────── */
+label.f{display:flex; flex-direction:column; gap:6px; font-size:13.5px; font-weight:700; color:var(--muted)}
+.in,select.in,textarea.in{width:100%; padding:10px 12px; border-radius:11px; border:1px solid var(--line2); background:rgba(7,11,28,.55); color:var(--text); font-size:15px; font-weight:500; min-height:42px}
+textarea.in{min-height:96px; resize:vertical; line-height:1.45}
+.in:focus{border-color:var(--lilac); outline:none; box-shadow:0 0 0 3px rgba(167,139,250,.25)}
+.chk{display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-weight:600; user-select:none}
+.chk input{width:20px; height:20px; accent-color:var(--mint); cursor:pointer; flex:none}
+.seg{display:inline-flex; border:1px solid var(--line2); border-radius:12px; padding:3px; background:rgba(7,11,28,.4); gap:2px; flex-wrap:wrap}
+.seg button{padding:7px 13px; border-radius:9px; font-weight:800; font-size:13.5px; color:var(--muted)}
+.seg button[aria-pressed="true"],.seg button.on{background:var(--panel3); color:var(--text); box-shadow:inset 0 0 0 1px var(--line2)}
+.err{color:#FFB3A3; font-size:13.5px}
+.help{font-size:12.5px; color:var(--dim)}
+
+/* ───────── прогрес ───────── */
+.bar{height:9px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden}
+.bar > i{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--accent),var(--mint)); transition:width .4s}
+
+/* ───────── таблиці ───────── */
+.tbl-wrap{overflow:auto; border:1px solid var(--line); border-radius:var(--r); max-width:100%}
+table.tbl{border-collapse:separate; border-spacing:0; width:100%; font-size:14px}
+.tbl th,.tbl td{padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle}
+.tbl th{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--deep); position:sticky; top:0; z-index:2}
+.tbl tr:hover td{background:rgba(167,139,250,.04)}
+.tbl .num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* ───────── діалоги / тости ───────── */
+dialog.dlg{border:1px solid var(--line2); border-radius:var(--r-lg); background:linear-gradient(180deg,var(--panel),var(--deep)); color:var(--text);
+  padding:0; width:min(640px, calc(100vw - 24px)); max-height:calc(100vh - 32px); box-shadow:var(--shadow)}
+dialog.dlg.wide{width:min(940px, calc(100vw - 24px))}
+dialog.dlg::backdrop{background:rgba(4,6,16,.72); backdrop-filter:blur(3px)}
+.dlg-h{display:flex; align-items:center; gap:10px; padding:18px 20px 12px; border-bottom:1px solid var(--line)}
+.dlg-h h2{font-size:19px; flex:1}
+.dlg-b{padding:18px 20px; overflow:auto; max-height:calc(100vh - 190px)}
+.dlg-f{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; padding:12px 20px 18px; border-top:1px solid var(--line)}
+#toasts{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:300; display:flex; flex-direction:column; gap:8px; align-items:flex-end; pointer-events:none}
+.toast{pointer-events:auto; display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:13px; background:var(--panel3); border:1px solid var(--line2);
+  box-shadow:var(--shadow); font-size:14px; font-weight:600; max-width:min(420px, calc(100vw - 32px)); animation:tin .25s ease-out}
+.toast.ok{border-color:rgba(95,227,179,.55)} .toast.bad{border-color:rgba(255,107,74,.6)}
+@keyframes tin{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+/* ───────── індикатор збереження ───────── */
+.savechip{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--muted); padding:5px 10px; border-radius:99px; border:1px solid var(--line); white-space:nowrap}
+.savechip::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--dim)}
+.savechip[data-s="saved"]::before{background:var(--mint)} .savechip[data-s="saving"]::before,.savechip[data-s="syncing"]::before{background:var(--amber); animation:pulse 1s infinite}
+.savechip[data-s="offline"]::before{background:var(--orange)} .savechip[data-s="error"]::before{background:var(--alert)}
+@keyframes pulse{50%{opacity:.3}}
+
+/* ───────── спінер / скелет ───────── */
+.spin{width:22px; height:22px; border-radius:50%; border:3px solid rgba(255,255,255,.15); border-top-color:var(--lilac); animation:rot .8s linear infinite; display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loading{display:flex; align-items:center; gap:12px; color:var(--muted); padding:30px 4px}
+
+/* ───────── Presentation Mode ───────── */
+body.present .private, body.present [data-private]{display:none!important}
+.present-flag{display:none}
+body.present .present-flag{display:inline-flex}
+
+@media (max-width:900px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .g2,.g3,.g4{grid-template-columns:1fr} .card{padding:16px; border-radius:18px} .btn{min-height:44px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
