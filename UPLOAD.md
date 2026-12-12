@@ -49,6 +49,9 @@ advanced-kids/
     └── lesson-36/lesson-36.html   The Game That Became Real  (+ join.html — сторінка учня, css/, js/, audio/)
 ```
 
+**Advanced Kids 2.0** додає `teacher/` (Teacher Dashboard), `student/` (кабінет учня), `core/` (спільний код),
+`supabase/migrations/` (SQL), `docs/` і `tools/`. Налаштування й інструкції — `docs/PLATFORM-SETUP.md`.
+
 Головне правило: **файл уроку ніколи не називається `index.html`**. Так його
 неможливо випадково залити в корінь і затерти платформу.
 
@@ -66,6 +69,10 @@ advanced-kids/
    і допишіть блок після останнього уроку. Шаблон лежить там же в коментарі.
    Кома перед `{` обов'язкова.
 4. **Commit changes** → через 1–2 хвилини **Ctrl+Shift+R** на сайті.
+5. **Advanced Kids 2.0:** локально `node tools/integrate-lessons.mjs` (додає в урок рядок
+   `<script src="../../core/ak-bridge.js">`) і `node tools/scan-lessons.mjs --write` (оновлює
+   `core/lesson-registry.js`) — залийте змінений урок і `core/lesson-registry.js`. Після нових слів чи
+   уроків 52+ — `node tools/build-seed.mjs` і виконати `supabase/migrations/…_500_course_content_seed.sql`.
 
 Урок з найбільшим номером платформа показує в головній кнопці й позначає
 міткою **Latest**. Юніти та міні-арки на головній будуються самі з

@@ -631,6 +631,8 @@ code{font-family:"Space Mono",monospace; font-size:.92em; background:rgba(255,25
 .chip:hover{color:var(--text)}
 .chip.on{color:#0B1224; background:var(--mint); border-color:var(--mint)}
 .tab .lbl-s{display:none}
+.plink{padding:7px 12px; border-radius:11px; font-size:13px; font-weight:800; color:var(--muted); text-decoration:none; border:1px solid var(--line); white-space:nowrap}
+.plink:hover{color:var(--text); border-color:var(--line2)}
 
 footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:13.5px}
 footer .in{display:flex; gap:14px; flex-wrap:wrap; align-items:center; max-width:1060px; margin:0 auto; padding:0 20px}
@@ -638,6 +640,7 @@ footer .in{display:flex; gap:14px; flex-wrap:wrap; align-items:center; max-width
 @media (max-width:760px){
   #top .in{gap:10px} .mark span{display:none}
   .tab .lbl-l{display:none} .tab .lbl-s{display:inline}
+  .plink{display:none}
   #hero{padding:38px 0 8px}
   .ep{grid-template-columns:1fr}
   .ep .cov{min-height:150px}
@@ -668,6 +671,9 @@ footer .in{display:flex; gap:14px; flex-wrap:wrap; align-items:center; max-width
       <button class="tab" data-view="words"><span class="lbl-l">Vocabulary</span><span class="lbl-s">Words</span></button>
       <button class="tab" data-view="grammar">Grammar</button>
     </nav>
+    <!-- Advanced Kids 2.0: кабінети (teacher/ і student/) -->
+    <a class="plink" href="student/" title="Student: my lessons, words and practice">Student</a>
+    <a class="plink" href="teacher/" title="Teacher Dashboard: groups, progress, attendance">Teacher</a>
   </div>
 </header>
 
@@ -725,6 +731,8 @@ footer .in{display:flex; gap:14px; flex-wrap:wrap; align-items:center; max-width
   <img class="wm" alt="" hidden onerror="this.remove()">
   <div class="in">
     <span>Advanced Kids · English lessons</span>
+    <a href="student/" style="text-decoration:none">Student</a>
+    <a href="teacher/" style="text-decoration:none">Teacher</a>
     <span style="margin-left:auto" id="doneLine"></span>
   </div>
 </footer>
