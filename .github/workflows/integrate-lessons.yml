@@ -1,0 +1,28 @@
+# Advanced Kids 2.0 · автоматична інтеграція нових уроків.
+# Після завантаження уроку в lessons/ GitHub сам додає рядок ak-bridge.js у <head> і оновлює core/lesson-registry.js.
+# (Сторінки й слова в Supabase синхронізує Teacher Dashboard після входу викладача — SQL не потрібен.)
+name: Integrate lessons
+on:
+  push:
+    branches: [main]
+    paths: ['lessons/**', 'index.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/integrate-lessons.mjs && node tools/scan-lessons.mjs --write
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git add -A lessons core/lesson-registry.js
+            git commit -m "Integrate lessons: ak-bridge + lesson registry"
+            git push
+          fi
