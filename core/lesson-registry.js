@@ -80,5 +80,7 @@ window.AK_LESSON_REGISTRY = {
  "36": {  "key": "lesson36-v1",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "listening",  "grammar",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "listening": "listening",  "grammar": "grammar",  "speaking": "speaking"  }
  },
  "37": {  "key": "lesson37-v1",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "listening",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "listening": "listening",  "speaking": "speaking"  }
+ },
+ "38": {  "key": "lesson38-v1",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "reading",  "grammar",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "reading": "reading",  "grammar": "grammar",  "speaking": "speaking"  }
  }
 };
