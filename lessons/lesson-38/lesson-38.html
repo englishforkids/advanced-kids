@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../core/ak-bridge.js"></script><!-- Advanced Kids Core: groups, attendance, autosave -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 38 — The Photo Challenge · One Picture, Many Stories</title>
+<meta name="description" content="Advanced Kids 2.0 · Lesson 38 · Reduced Relative Clauses (-ing / V3) + revision of Lesson 37. Strange photos, crazy stories: Mia and Leo enter The Photo Challenge.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lesson-38.css">
+<!-- налаштування: медіафайли, фокусні точки, Kahoot, Alias -->
+<script src="js/config.js"></script>
+</head>
+<body>
+<a class="sr" href="#view">Skip to lesson content</a>
+<div id="app">
+  <header id="top">
+    <a class="ib tch" href="../../" title="Back to the Advanced Kids course" aria-label="Back to the course dashboard">◀</a>
+    <a class="brand" href="#" data-a="goto" data-s="s1" title="Lesson start"><span class="n">38</span><span class="lbl">The Photo Challenge<small>Reduced Relative Clauses · Advanced Kids 2.0</small></span></a>
+    <nav id="film" class="film tch" aria-label="Lesson stages"></nav>
+    <div class="tools">
+      <span id="syncTag" class="tch"></span>
+      <button class="chipbtn" id="timerChip" data-a="timerChip" hidden aria-label="Timer"></button>
+      <button class="ib tch" data-a="grammarHelp" title="Grammar Help: -ING or V3?" aria-label="Grammar help"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span class="lbl">Grammar</span></button>
+      <button class="ib tch" data-a="words" title="Lesson 37 expressions" aria-label="Lesson 37 expressions"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/></svg><span class="lbl">Words</span></button>
+      <button class="ib tch" data-a="timerChip" title="Timer" aria-label="Timer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></button>
+      <button class="ib" id="attBtn" data-a="attendance" title="Edit attendance" aria-label="Edit attendance"></button>
+      <button class="ib tch" id="sndBtn" data-a="sound" title="Sound effects" aria-label="Sound effects"></button>
+      <button class="ib" data-a="focus" title="Focus Mode (F)" aria-label="Focus Mode"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Focus</span></button>
+      <button class="ib tch" data-a="full" title="Fullscreen" aria-label="Fullscreen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+      <button class="ib tch" data-a="drawer" title="Teacher panel: notes, tasks, session" aria-label="Teacher panel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg></button>
+    </div>
+  </header>
+  <main id="stage"><div id="view" tabindex="-1"></div></main>
+  <footer id="ctrl">
+    <button class="btn ghost" id="prevBtn" data-a="prev" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Previous</span></button>
+    <div class="mid" id="dots"></div>
+    <button class="btn ghost sm fx" data-a="focus" title="Exit Focus Mode">Exit focus</button>
+    <button class="btn pri" id="nextBtn" data-a="next">Next</button>
+  </footer>
+</div>
+<aside id="drawer" aria-label="Teacher panel" aria-hidden="true"><div class="dtabs"></div><div class="dbody"></div></aside>
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:2rem;color:#fff">This lesson needs JavaScript.</p></noscript>
+
+<!-- зміст уроку (окремо від інтерфейсу) -->
+<script src="js/mission-data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/banks.js"></script>
+<script src="js/notes.js"></script>
+<!-- Smart Task Distribution 2.0 (AK2TaskEngine · Lesson 38 edition) -->
+<script src="js/task-engine.js"></script>
+<!-- інтерфейс -->
+<script src="js/app.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/breakout.js"></script>
+<script src="js/games.js"></script>
+<script>window.APP.boot();</script>
+</body>
+</html>
