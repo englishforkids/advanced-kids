@@ -342,6 +342,7 @@ function pxApply(st, anim) {
   if (st.showMarkers && st.markers) h += st.markers.map((p, i) => `<span class="mk" style="left:${tx + p[0] * dw}px;top:${ty + p[1] * dh}px">${i + 1}</span>`).join('');
   layer.innerHTML = h;
 }
+function flash(el) { if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 700); }
 function pxZoom(st, d) { st.z = Math.max(1, Math.min(6, st.z * (d > 0 ? 1.35 : 1 / 1.35))); pxApply(st, true); }
 function pxAct(a, btn) {
   const box = btn.closest('.px'); const st = box && PXS.get(box.dataset.px); if (!st) { if (a === 'pxFull' && box) fullscreen(box); return; }
@@ -356,7 +357,7 @@ function pxAct(a, btn) {
 function pxSetStage(st, n) {
   if (!st.stages) return false;
   n = Math.max(0, Math.min(st.stages.length - 1, n)); if (n === st.stage) return false;
-  st.stage = n; const s = st.stages[n]; Object.assign(st, { z: s.z, x: s.x, y: s.y }); pxApply(st, true); sfx('shutter');
+  st.stage = n; const s = st.stages[n]; Object.assign(st, { z: s.z, x: s.x, y: s.y }); pxApply(st, true); sfx('shutter'); flash(st.box);
   if (st.onStage) st.onStage(n); return true;
 }
 window.addEventListener('resize', () => { PXS.forEach(st => { if (st.box.isConnected) pxApply(st); }); });
@@ -619,11 +620,11 @@ window.APP = {
   cur: () => { const c = curScreen(); return { id: c.id, title: c.title, stage: c.stage || c.id }; },
   step: () => Math.max(0, stepIndex()),
   SCR: new Proxy({}, { get: (o, id) => VIEWS[id] ? { steps: () => Math.max(0, stepsOf(id).length - 1) } : undefined }),
-  saveNow, draw: () => draw(), boot
+  saveNow, draw: () => draw(), boot, drawCtrl: () => drawCtrl()
 };
 window.L38K = { L, B, M, CFG, S: () => S, eng, STAGES, PRESETS, VIEWS, UI, T, $, $$, esc, fmt, plain, icon, img, imgSrc, fallbackHTML, explorer, bindExplorers, PXS, pxSetStage, pxApply,
-  videoBlock, stopMedia, sfx, toast, modal, closeModal, confirmBox, save, saveNow, go, setStep, next, prev, stepKey, stepsOf, draw, uaBtn, uaBlock, uaOn, bubble, dialogue,
-  timerSet, timerStart, timerStop, timerClear, timerPanel, drawTimer, estimate, stageOf, MEDIA, MEDIA_OK, probe, preload, hash, attendance, bridgeOn, fullscreen, SCREENS, curScreen, mmss, splitText };
+  videoBlock, stopMedia, sfx, flash, toast, modal, closeModal, confirmBox, save, saveNow, go, setStep, next, prev, stepKey, stepsOf, draw, uaBtn, uaBlock, uaOn, bubble, dialogue,
+  drawCtrl: () => drawCtrl(), timerSet, timerStart, timerStop, timerClear, timerPanel, drawTimer, estimate, stageOf, MEDIA, MEDIA_OK, probe, preload, hash, attendance, bridgeOn, fullscreen, SCREENS, curScreen, mmss, splitText };
 
 function boot() {
   if (!S.startedAt && S.started) S.startedAt = Date.now();

@@ -562,3 +562,27 @@ body.bridged .sugo{padding-left:min(700px,50vw)}
 .rsplit.withd .rmedia{grid-column:1;grid-row:1;min-height:180px}.rsplit.withd .rdlg{grid-column:1;grid-row:2;max-height:44vh}.rsplit.withd .rstory{grid-column:2;grid-row:1 / 3}
 .rdlg .dlg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rdlg .bub.me{align-self:auto}
 @media (max-width:900px){.rsplit.withd .rmedia,.rsplit.withd .rdlg,.rsplit.withd .rstory{grid-column:1;grid-row:auto}.rdlg .dlg{grid-template-columns:1fr}}
+
+/* ── анімації (тихі; вимикаються при prefers-reduced-motion) ── */
+.px.flash::after,.vpic.flash::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;z-index:4;animation:shut .55s ease-out forwards}
+@keyframes shut{0%{opacity:.8}100%{opacity:0}}
+.px.flash .pxbrackets i{animation:snap .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes snap{0%{transform:scale(1.35);opacity:0}100%{transform:none;opacity:.85}}
+.px.flash .pxstage{animation:inn .45s ease both}
+.bgimg.kb{animation:kb 26s ease-in-out infinite alternate;transform-origin:70% 40%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.duo{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:0}
+.duo > div{position:relative;overflow:hidden}.duo .bgimg{filter:brightness(.38) saturate(.9)}
+.duo span{position:absolute;bottom:18px;font:900 clamp(40px,5vw,90px) Outfit,sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.12)}
+.duo > div:first-child span{left:24px}.duo > div:last-child span{right:24px}
+.duo > div:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgba(13,15,20,.7))}
+.duo > div:last-child::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 70%,rgba(13,15,20,.7))}
+.typing{align-self:flex-start;display:flex;gap:5px;align-items:center;background:var(--card);border:1px solid var(--line2);border-radius:18px 18px 18px 6px;padding:10px 14px;animation:pop .25s ease both}
+.typing.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:#262040}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--t2);animation:dot 1s ease-in-out infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.typing span{margin-left:6px;font-size:13px;color:var(--t2);font-weight:700}
+@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-5px);opacity:1}}
+.vc.win{animation:winpop .6s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes winpop{0%{transform:scale(.85)}100%{transform:none}}
+.gcard .gi{transition:transform .25s}.gcard:hover .gi{transform:rotate(-6deg) scale(1.08)}
+.mk{animation:pop .3s ease both}

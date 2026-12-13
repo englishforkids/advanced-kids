@@ -19,7 +19,7 @@ window.L38_CONFIG = {
   MEDIA: {
     images: {
       'mia-room':          { src: 'img/photos/mia-room.webp',          alt: 'Mia painting at her desk in her cosy bedroom', scene: 'Mia’s creative bedroom: Mia is painting at her desk, paints and brushes everywhere.' },
-      'leo-phone':         { src: 'img/photos/leo-phone.webp',         alt: 'Leo typing on his phone', scene: 'Leo in his room, grinning and typing a message on his phone.' },
+      'leo-phone':         { src: 'img/photos/leo-phone.webp',         alt: 'Leo on his bed, smiling and typing a message on his phone', scene: 'Leo in his room, grinning and typing a message on his phone.' },
       'photo-challenge':   { src: 'img/photos/photo-challenge.webp',   alt: 'The Photo Challenge — four mystery photos', scene: 'A competition banner with four blurred mystery photos and focus brackets.' },
       'supermarket':       { src: 'img/photos/supermarket.webp',       alt: 'A teenage boy playing guitar in a supermarket while an elderly worker dances and a girl films', scene: 'A 16-year-old boy plays an acoustic guitar in a supermarket. An elderly worker dances by the fruit. A girl records on her phone. Customers smile.' },
       'cat-model':         { src: 'img/photos/cat-model.webp',         alt: 'A teenage girl painting a portrait of a ginger cat wearing a red bow tie', scene: 'A teenage girl paints a portrait of a serious ginger cat wearing a small red bow tie.' },
@@ -73,7 +73,7 @@ window.L38_CONFIG = {
 
   /* Позначки людей для гри Guess My Person (x, y від 0 до 1) */
   MARKERS: {
-    'guess-who': [],
+    'guess-who': [[0.11, 0.165], [0.206, 0.128], [0.293, 0.18], [0.38, 0.135], [0.484, 0.095], [0.565, 0.155], [0.685, 0.12], [0.742, 0.19], [0.634, 0.255], [0.837, 0.212], [0.921, 0.17], [0.514, 0.34], [0.359, 0.31], [0.108, 0.468]],
     supermarket: [[0.18, 0.25], [0.53, 0.28], [0.93, 0.32], [0.69, 0.40], [0.75, 0.33], [0.83, 0.36], [0.05, 0.40], [0.47, 0.40]],
     'wedding-dinosaur': [[0.17, 0.40], [0.25, 0.34], [0.72, 0.30], [0.03, 0.56], [0.07, 0.55], [0.42, 0.58], [0.45, 0.55], [0.51, 0.58], [0.85, 0.55], [0.91, 0.50]],
     'pool-party': [[0.09, 0.37], [0.23, 0.33], [0.44, 0.30], [0.75, 0.40], [0.55, 0.72]]

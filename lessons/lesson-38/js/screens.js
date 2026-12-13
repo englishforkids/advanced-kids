@@ -138,7 +138,7 @@ VIEWS.s1 = {
   steps: () => ['title', 'video', 'chat', 'site'],
   nextLabel: k => k === 'title' ? 'Start episode' : k === 'chat' && (S.chat.s1 || 1) < L.chat1.length ? 'Next message' : k === 'site' ? 'Enter the challenge' : null,
   render(k) {
-    if (k === 'title') return `<div class="cine">${img('mia-room', { cls: 'bgimg', eager: true })}<div class="cinefx"></div>
+    if (k === 'title') return `<div class="cine">${img('mia-room', { cls: 'bgimg kb', eager: true })}<div class="cinefx"></div>
       <div class="cinetxt"><span class="eplabel">${icon('film')}ADVANCED KIDS 2.0 · EPISODE</span><div class="lno">LESSON 38</div>
       <h1 class="mega">THE PHOTO<br>CHALLENGE</h1><p class="subt">One Picture, Many Stories</p>
       <p class="tagline">${esc(L.meta.tagline)} ${uaBtn('tag')}</p>${uaBlock('tag', L.meta.taglineUa)}
@@ -147,9 +147,10 @@ VIEWS.s1 = {
     if (k === 'video') return `<div class="vstage">${videoBlock('01-mia-message', { skip: true })}<div class="notif">${img('cast-leo', { cls: 'avi', eager: true })}<div><b>Leo</b><span>Mia? Are you alive? 😂</span></div></div></div>`;
     if (k === 'chat') {
       const n = S.chat.s1 || 1, msgs = L.chat1.slice(0, n);
-      return `<div class="chatscene">${img('mia-room', { cls: 'bgimg dim', eager: true })}
+      const nxt = UI.typing ? L.chat1[n] : null;
+      return `<div class="chatscene"><div class="duo" aria-hidden="true"><div>${img('leo-phone', { cls: 'bgimg', eager: true })}<span>LEO</span></div><div>${img('mia-room', { cls: 'bgimg', eager: true })}<span>MIA</span></div></div>
         <div class="phone uascope"><div class="phead">${img('cast-leo', { cls: 'avi', eager: true })}<div><b>Leo</b><span>online</span></div></div>
-          <div class="pbody" id="pbody">${msgs.map((m, i) => m.link ? `<div class="lnk"><div class="lthumb">${img('photo-challenge', { eager: true })}</div><div><b>THE PHOTO CHALLENGE</b><span>One Picture. Many Stories.</span><button class="btn pri sm" data-a="openLink">${icon('link')}OPEN LINK</button></div></div>` : bubble(m, i, { me: 'mia', readers: S.readers, k: 'c' })).join('')}</div></div>
+          <div class="pbody" id="pbody">${msgs.map((m, i) => m.link ? `<div class="lnk"><div class="lthumb">${img('photo-challenge', { eager: true })}</div><div><b>THE PHOTO CHALLENGE</b><span>One Picture. Many Stories.</span><button class="btn pri sm" data-a="openLink">${icon('link')}OPEN LINK</button></div></div>` : bubble(m, i, { me: 'mia', readers: S.readers, k: 'c' })).join('')}${nxt ? `<div class="typing ${nxt.who === 'mia' ? 'me' : ''}" aria-label="${esc(L.cast[nxt.who].name)} is typing"><i></i><i></i><i></i><span>${esc(L.cast[nxt.who].name)} is typing…</span></div>` : ''}</div></div>
         <aside class="chatside tch"><h3>${icon('msg')}Read the chat</h3><p>Two students read Mia and Leo aloud.</p>
           ${S.readers ? `<p class="rdrs"><b>Mia</b> — ${esc(eng.nameOf(S.readers.mia))}<br><b>Leo</b> — ${esc(eng.nameOf(S.readers.leo))}</p>` : ''}
           <div class="col"><button class="btn pri" data-a="msgNext" ${n >= L.chat1.length ? 'disabled' : ''}>${icon('next')}Next message</button><button class="btn ghost" data-a="msgAll">Show all</button>
@@ -180,7 +181,11 @@ VIEWS.s1 = {
   prev(k) { if (k === 'chat' && (S.chat.s1 || 1) > 1) { S.chat.s1--; save(); K.draw(); return true; } return false; },
   act: {
     s1start: () => { UI.autoplay = true; sfx('ping'); setStep('video'); },
-    msgNext: () => { S.chat.s1 = Math.min(L.chat1.length, (S.chat.s1 || 1) + 1); sfx('ping'); save(); K.draw(); },
+    msgNext: () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const show = () => { clearTimeout(UI.typeT); UI.typing = false; S.chat.s1 = Math.min(L.chat1.length, (S.chat.s1 || 1) + 1); sfx('ping'); save(); if (S.scr === 's1' && stepKey() === 'chat') K.draw(); };
+      if (UI.typing || reduce) return show();
+      UI.typing = true; K.draw(); UI.typeT = setTimeout(show, 650); },
     msgAll: () => { S.chat.s1 = L.chat1.length; save(); K.draw(); },
     msgReplay: () => { S.chat.s1 = 1; save(); K.draw(); let n = 1; clearInterval(UI.replayT); UI.replayT = setInterval(() => { if (S.scr !== 's1' || stepKey() !== 'chat' || n >= L.chat1.length) { clearInterval(UI.replayT); return; } n++; S.chat.s1 = n; sfx('ping'); save(); K.draw(); }, 1300); },
     readers: () => { const act = eng.active(); if (!act.length) return; const off = (S.readersN || 0) % act.length; S.readersN = (S.readersN || 0) + 2;
@@ -213,7 +218,7 @@ VIEWS.s2 = {
     return `<div class="endscene">${img('supermarket', { cls: 'bgimg dim' })}<div class="endbox">${dialogue(L.s2end, 'e2')}${nextBtn('NEXT CHALLENGE')}</div></div>`;
   },
   after(k, root) {
-    if (k === 'reveal') bindExplorers(root, { sup: { stages: SUP_STAGES, stage: S.reveal.sup || 0, details: L.supermarketDetails, onStage: n => { S.reveal.sup = n; save(); K.draw(); } } });
+    if (k === 'reveal') bindExplorers(root, { sup: { stages: SUP_STAGES, stage: S.reveal.sup || 0, details: L.supermarketDetails, onStage: n => { S.reveal.sup = n; save(); const h = $('.photoscene .shead h1', root); if (h) h.textContent = n === 3 ? 'THE UNEXPECTED CONCERT' : 'WHAT AM I LOOKING AT?'; K.drawCtrl(); } } });
     if (k === 'theory') { bindExplorers(root, { sup2: { details: L.supermarketDetails } }); eng.markShown('warmup'); const i = $('#thIn', root); if (i) i.addEventListener('keydown', e => { if (e.key === 'Enter') VIEWS.s2.act.thSave(); }); }
   },
   next(k) {
@@ -455,7 +460,7 @@ VIEWS.s6 = {
     cutUndo: () => { const c = eng.current('grammar'); const a = c && UI.extra['g' + c.tid]; if (a && a.sel.length) { a.sel.pop(); a.msg = ''; a.bad = null; K.draw(); } },
     cutCheck: () => { const c = eng.current('grammar'); if (!c) return; const t = c.t, a = UI.extra['g' + c.tid] = UI.extra['g' + c.tid] || { sel: [] };
       const ok = a.sel.length === t.rm.length && t.rm.every(i => a.sel.includes(i));
-      if (ok) { a.done = true; a.ok = true; a.msg = 'Perfect caption! Now say the short sentence.'; sfx('shutter'); setTimeout(() => sfx('ok'), 150); }
+      if (ok) { a.done = true; a.ok = true; a.msg = 'Perfect caption! Now say the short sentence.'; sfx('shutter'); setTimeout(() => sfx('ok'), 150); setTimeout(() => K.flash($('.gram .vpic')), 0); }
       else { a.ok = false; a.bad = a.sel.filter(i => !t.rm.includes(i)); a.msg = !a.sel.length ? 'Click the words we can remove.' : a.bad.length ? 'Those words carry meaning — keep them. Remove only who / which / that + be.' : 'Almost! Find one more word.'; sfx('no'); }
       K.draw(); },
     errTok: b => { const c = eng.current('grammar'); if (!c) return; const t = c.t, a = UI.extra['g' + c.tid] = UI.extra['g' + c.tid] || { sel: [] }; if (a.done) return;
@@ -510,7 +515,7 @@ VIEWS.s7 = {
   videoOpts: () => ({ onEnd: (vid, failed) => { if (vid !== '03-wedding-dinosaur') return; if (failed) { UI.extra.dinoNoVideo = true; K.draw(); } else { sfx('shutter'); toast('Freeze frame — WAIT… WHAT?!'); } } }),
   after(k, root) {
     const st = S.reveal.wed || 0;
-    bindExplorers(root, { wt: { stages: [Object.assign({ q: '' }, FOC.weddingTeaser)] }, wv: { stages: WED_STAGES, stage: st, onStage: n => { S.reveal.wed = n; save(); K.draw(); } } });
+    bindExplorers(root, { wt: { stages: [Object.assign({ q: '' }, FOC.weddingTeaser)] }, wv: { stages: WED_STAGES, stage: st, onStage: n => { S.reveal.wed = n; save(); K.drawCtrl(); } } });
     if (k === 'video' && UI.autoplay) { UI.autoplay = false; const v = $('video', root); if (v) v.play().catch(() => {}); }
     if (k === 'turns') eng.markShown('speaking');
   },
