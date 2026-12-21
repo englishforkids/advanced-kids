@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLOW Magazine — The 60-Second Article · Mission</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23152923'/><text x='50' y='72' font-size='64' font-family='Georgia' font-weight='900' text-anchor='middle' fill='%23a3e635'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lesson-39.css">
+<style>
+  body{overflow:auto}
+  .mp{max-width:1180px; margin:0 auto; padding:22px clamp(14px,3vw,34px) 50px}
+  .mp-top{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--line2); padding-bottom:12px; margin-bottom:18px}
+  .mp-top .mast{margin:0; line-height:.85} .mp-top .mast span{font-size:64px} .mp-top .mast small{font-size:13px; letter-spacing:.5em; margin-top:4px}
+  .mp-team{font-family:var(--serif); font-size:clamp(30px,4vw,48px); font-weight:800; color:var(--lime); line-height:1}
+  .mp-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:22px; align-items:start}
+  .mp-ph{margin:0; border-radius:var(--r); overflow:hidden; box-shadow:var(--sh); position:relative}
+  .mp-ph img, .mp-ph .fb{width:100%; aspect-ratio:4/3; object-fit:cover; display:block}
+  .mp-ph figcaption{position:absolute; left:12px; bottom:12px; padding:6px 12px; background:var(--cream); color:var(--ink); border-radius:6px; font-weight:900; letter-spacing:.08em; font-size:14px}
+  .mp-sit{font-family:var(--serif); font-size:clamp(22px,2.2vw,30px); font-weight:600; margin:14px 0}
+  .mp-side{display:flex; flex-direction:column; gap:16px}
+  .mp .tabbody{min-height:0}
+  @media (max-width:860px){ .mp-grid{grid-template-columns:1fr} }
+</style>
+<script src="js/config.js"></script>
+<script src="js/mission-data.js"></script>
+</head>
+<body>
+<main class="mp" id="mp" aria-live="polite"></main>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript.</p></noscript>
+<script src="js/mission.js"></script>
+</body>
+</html>
