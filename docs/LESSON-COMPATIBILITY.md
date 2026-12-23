@@ -20,7 +20,7 @@
 * Lesson 37 «The Boring Saturday Challenge» опубліковано (Fully Compatible, engine).
 * Lesson 38 «The Photo Challenge» опубліковано (Fully Compatible, engine; власна редакція AK2TaskEngine, пресети уроку
   Compact/Balanced/Intensive підставляються замість однойменних пресетів групи).
-* Уроки **39–51** ще не опубліковані на сайті: вони вже є в Course Progress (галочки працюють), а кнопка
+* Уроки **41–51** ще не опубліковані на сайті: вони вже є в Course Progress (галочки працюють), а кнопка
   Start Lesson з'явиться, щойно урок завантажать і додадуть його картку в `LESSONS` (index.html).
   SQL для нового уроку **не потрібен** — див. «Новий урок без SQL» у LESSON-INTEGRATION-STANDARD.md.
 
@@ -66,8 +66,8 @@
 | 36 | The Game That Became Real | **Fully Compatible** | ✓ | ✓ warmup, vocab, listening, grammar, speaking | ✓ lesson36-v1 | vocab + grammar; listening — missing |
 | 37 | The Boring Saturday Challenge | **Fully Compatible** | ✓ | ✓ warmup, vocab, listening, speaking | ✓ lesson37-v1 | vocab; listening — missing |
 | 38 | The Photo Challenge | **Fully Compatible** | ✓ | ✓ warmup, vocab, reading, grammar, speaking | ✓ lesson38-v1 | vocab (revision of 37) + grammar (reduced-relatives) |
-| 39 | Revision | page not published yet | — | — | — | vocab + grammar |
-| 40 | Unit 4 Revision | page not published yet | — | — | — | vocab + grammar |
+| 39 | The Flow Magazine | **Fully Compatible** | ✓ | ✓ warmup, vocab, grammar, listening, speaking | ✓ lesson39-v1 | vocab + grammar (revision of 37–38) |
+| 40 | The Ultimate Teen Hangout | **Fully Compatible** | ✓ | ✓ warmup, vocab, reading, grammar (×3), speaking | ✓ lesson40-v1 | vocab + grammar (revision of 31–39) |
 | 41 | What’s the Plan? / Finding Your Path | page not published yet | — | — | — | vocab |
 | 42 | Participle Clauses | page not published yet | — | — | — | grammar |
 | 43 | Revision | page not published yet | — | — | — | vocab + grammar |
