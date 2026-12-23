@@ -1,0 +1,59 @@
+/* ═══════════════════════════════════════════════════════════════
+   LESSON 40 · ФОНИ Й АНІМАЦІЇ
+   Фон кожного етапу — заздалегідь розмите фото (img/bg/*.webp): нерухомий
+   під час завдань. Усе вимикається перемикачем Animations у Teacher Setup
+   (body.still) і системним «зменшити рух»; фони при цьому лишаються.
+   ═══════════════════════════════════════════════════════════════ */
+#bg{grid-area:stage;position:relative;overflow:hidden;z-index:0;min-width:0}
+#stage{position:relative;z-index:1}
+#bg .bgl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease}#bg .bgl.on{opacity:1}
+#bg .bgl.move{animation:bgmove 7s cubic-bezier(.2,.6,.3,1) both}@keyframes bgmove{from{transform:scale(1.09)}to{transform:none}}
+#bg::after{content:"";position:absolute;inset:0;background:rgba(11,18,24,.38)}
+body[data-part=setup] #bg::after{background:rgba(11,18,24,.62)}
+.tk,.rc,.cond,.dcard,.bill,.tcol,.gcard,.card,.talk,.tbig,.exbox,.fz,.wv div,.cm p{box-shadow:0 20px 44px -26px #000}
+.tk,.talk,.cond{background:rgba(35,48,61,.94)}.zc{background:rgba(22,33,43,.93)}.phr span{background:rgba(22,33,43,.9)}.rv{background:rgba(16,24,32,.55)}.btn.ghost{background:rgba(16,24,32,.5)}.scr h1,.scr>h2,.mile h2{text-shadow:0 2px 18px rgba(5,9,13,.7)}
+body.focus #ctrl{background:#0b1218}
+.mpage::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(11,18,24,.4),rgba(11,18,24,.4)),url(../img/bg/teams.webp) center/cover}
+
+/* порошинки у світлі — лише на сюжетних екранах, не під час завдань */
+#dust{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s}.dusty #dust{opacity:1}
+#dust i{position:absolute;border-radius:50%;background:#ffe2a0;opacity:0}.dusty #dust i{animation:dust var(--t) var(--d) linear infinite}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate(var(--x),-46vh);opacity:0}}
+.still #dust{display:none}
+
+/* двері лофта між етапами */
+#doors{grid-area:stage;position:relative;z-index:4;overflow:hidden;pointer-events:none}
+#doors i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 18% 82%,rgba(0,0,0,.35)),linear-gradient(#1b2935,#111b24);animation:dl .62s .8s cubic-bezier(.7,0,.25,1) forwards}
+#doors i::before{content:"";position:absolute;inset:26px;border:2px solid #33475a;border-radius:4px;background:linear-gradient(transparent calc(50% - 1px),#33475a 0 calc(50% + 1px),transparent 0)}
+#doors i::after{content:"";position:absolute;top:60%;width:10px;height:12%;border-radius:5px;background:#5b7186}
+#doors .l{left:0;border-right:2px solid #0b1218}#doors .l::after{right:48px}#doors .r{right:0;animation-name:dr;border-left:2px solid #0b1218}#doors .r::after{left:48px}
+@keyframes dl{to{transform:translateX(-101%)}}@keyframes dr{to{transform:translateX(101%)}}
+#doors p{position:absolute;inset:0 0 14%;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;z-index:2;animation:dt .95s both}#doors span{font-weight:600;color:var(--gold)}#doors b{font:900 clamp(38px,5.6vw,92px)/.95 var(--hd);padding:0 6vw;text-shadow:0 3px 0 #0b1218}
+@keyframes dt{0%{opacity:0;transform:scale(.94)}18%,78%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.05)}}
+
+/* нове завдання */
+.newtask .tk-name{animation:nm .42s cubic-bezier(.2,1.3,.4,1) both}@keyframes nm{from{transform:translateX(-34px);opacity:0}}
+.newtask .situ,.newtask .docs-s,.newtask .case>div:last-child,.newtask .talk-q p{animation:ri .4s .07s ease both}@keyframes ri{from{transform:translateY(16px);opacity:0}}
+/* відповідь «складається» з літер */
+.w{display:inline-block;white-space:nowrap}.lt{display:inline-block;animation:lt .34s calc(var(--i)*34ms) cubic-bezier(.2,1.5,.4,1) both}@keyframes lt{from{transform:translateY(.5em) rotateX(80deg);opacity:0}}
+.newtask .icard,.view:not(.same) .icard{animation:ri .35s calc(var(--n,0)*45ms) ease both}.icard:hover .ic{animation:wob .5s}
+.icard.on .ic{animation:wob .5s}@keyframes wob{25%{transform:rotate(-13deg) scale(1.12)}60%{transform:rotate(9deg) scale(1.08)}}
+
+/* ситуації House Rules: іконка «грає» свою історію один раз */
+.newtask .case-i .ic{animation:wob .7s .2s}.newtask .i-flame .ic{animation:flame .32s 6 alternate}.newtask .i-robot .ic{animation:glitch .28s 5 steps(2)}.newtask .i-dice .ic{animation:roll .8s cubic-bezier(.3,1.4,.5,1)}.newtask .i-guitar .ic{animation:strum .14s 8 alternate}
+@keyframes flame{to{transform:scale(1.12,1.2) translateY(-4%);color:#fb923c}}@keyframes glitch{0%{transform:translate(-6px,2px) skewX(12deg);color:#fb7185}50%{transform:translate(6px,-3px);color:#2dd4bf}100%{transform:none}}@keyframes roll{from{transform:translateX(-60px) rotate(-420deg);opacity:0}}@keyframes strum{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* модель лофта: з’являється саме те, що клас щойно зробив */
+.lg,.wk,.bay{transform-box:fill-box;transform-origin:50% 100%}
+.mile.anim .fig{animation:nm .55s .1s cubic-bezier(.2,1.1,.4,1) both}.mile.anim .say{animation:say .45s .35s cubic-bezier(.2,1.3,.4,1) both;transform-origin:0 70%}@keyframes say{from{transform:scale(.86);opacity:0}}
+.anim[data-new=building] .lg-win{animation:flick 1.3s .5s both}@keyframes flick{0%,12%,20%,34%{opacity:.18}14%,24%,38%{opacity:1}100%{opacity:1}}
+.anim[data-new=proposal] :is(.lg-survey,.lg-proposal),.anim[data-new=rules] .lg-rules{animation:hang .7s .7s cubic-bezier(.2,1.6,.4,1) both}.anim[data-new=proposal] .lg-proposal{animation-delay:1.05s}@keyframes hang{from{transform:translateY(-70px) scale(1.5);opacity:0}}
+.anim[data-new=visitors] .lg-visitors .wk,.anim[data-new=community] .lg-team .wk{animation:walk 1.1s calc(.5s + var(--i)*.13s) ease-out both}@keyframes walk{0%{transform:translate(-90px,52px);opacity:0}25%{opacity:1}40%{transform:translate(-54px,28px)}55%{transform:translate(-36px,23px)}75%{transform:translate(-14px,5px)}}
+.drop .bay,.final.anim .bay{animation:drop .7s calc(.15s + var(--i,0)*.32s) cubic-bezier(.2,1.2,.4,1) both}.final.anim .lg-visitors .wk{animation:walk 1.1s calc(1.2s + var(--i)*.1s) ease-out both}.final.anim .f-h h1{animation:nm .6s both}.final.anim .fz{animation:ri .5s calc(1s + var(--n,0)*.16s) both}.final.anim .f-c li{animation:ri .35s calc(1.5s + var(--n,0)*.13s) both}
+
+/* Hangout Builder */
+.fly{position:fixed;z-index:80;pointer-events:none;font:900 34px/1 var(--hd);color:var(--ink);background:var(--gold);border-radius:8px;padding:5px 12px;box-shadow:0 10px 26px -8px #000}
+.bg-n b.up{color:#4ade80}.bg-bar i{transition:width .3s}.zc.on .zc-ok{animation:pop .3s cubic-bezier(.2,1.8,.4,1)}
+.spark{position:fixed;z-index:80;pointer-events:none;width:9px;height:9px;border-radius:2px}
+@media (max-width:620px){#doors i::before{inset:14px}}
+@media (prefers-reduced-motion:reduce){#dust{display:none}}

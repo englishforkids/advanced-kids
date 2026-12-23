@@ -184,11 +184,12 @@ function model(o) {
   g.box(-.25, -.25, 0, .25, D + .25, H, br, { l: shade(br, .45), t: '#241a17' }); g.box(0, -.25, 0, W + .25, .25, H, br, { r: shade(br, .45), t: '#241a17' });
   g.wx(0, D, 0, H, shade(br, .74)); g.wy(0, W, 0, H, br);
   for (let z = .24; z < H; z += .24) { g.line([g.p(0, 0, z), g.p(W, 0, z)], '#000', .7, 'opacity=".16"'); g.line([g.p(0, 0, z), g.p(0, D, z)], '#000', .7, 'opacity=".16"'); }
-  [1.2, 4.3, 7.8, 10.9, 14.4, 17.5].forEach(x => windowY(g, x, 2, warm));
+  g.raw('<g class="lg-win">'); [1.2, 4.3, 7.8, 10.9, 14.4, 17.5].forEach(x => windowY(g, x, 2, warm));
   if (warm) [1.2, 4.3, 7.8, 10.9, 14.4, 17.5].forEach(x => g.poly([g.p(x, .1), g.p(x + 2, .1), g.p(Math.min(W - .2, x + 4.6), 5.2), g.p(Math.min(W - 1.2, x + 2.6), 5.2)], '#ffd58a', 'opacity=".13"'));
+  g.raw('</g>');
   /* стіна ліворуч: опитування і проєкт */
-  if (o.survey) { g.wx(5.6, 8.3, 1.0, 2.7, '#2c1a10'); g.wx(5.72, 8.18, 1.1, 2.6, '#c99a63'); [[5.9, 1.9, '#fbbf24'], [6.6, 2.05, '#2dd4bf'], [7.35, 1.85, '#f472b6'], [6.1, 1.3, '#a78bfa'], [6.85, 1.35, '#f1f5f9'], [7.5, 1.25, '#84cc16']].forEach(q => g.wx(q[0], q[0] + .5, q[1], q[1] + .45, q[2])); }
-  if (o.proposal) { g.wx(1.6, 4.8, 1.0, 2.7, '#e2e8f0'); g.wx(1.72, 4.68, 1.1, 2.6, '#123a63'); g.wx(2.0, 3.0, 1.4, 2.3, '#7dd3fc', 0, 'opacity=".45"'); g.wx(3.1, 4.4, 1.9, 2.3, '#7dd3fc', 0, 'opacity=".45"'); g.wx(3.1, 3.7, 1.4, 1.8, '#7dd3fc', 0, 'opacity=".45"'); const q = g.p(0, 4.2, 1.5); g.raw(`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(.32 * g.U)}" fill="none" stroke="#fbbf24" stroke-width="3"/>`); }
+  if (o.survey) { g.raw('<g class="lg lg-survey">'); g.wx(5.6, 8.3, 1.0, 2.7, '#2c1a10'); g.wx(5.72, 8.18, 1.1, 2.6, '#c99a63'); [[5.9, 1.9, '#fbbf24'], [6.6, 2.05, '#2dd4bf'], [7.35, 1.85, '#f472b6'], [6.1, 1.3, '#a78bfa'], [6.85, 1.35, '#f1f5f9'], [7.5, 1.25, '#84cc16']].forEach(q => g.wx(q[0], q[0] + .5, q[1], q[1] + .45, q[2])); g.raw('</g>'); }
+  if (o.proposal) { g.raw('<g class="lg lg-proposal">'); g.wx(1.6, 4.8, 1.0, 2.7, '#e2e8f0'); g.wx(1.72, 4.68, 1.1, 2.6, '#123a63'); g.wx(2.0, 3.0, 1.4, 2.3, '#7dd3fc', 0, 'opacity=".45"'); g.wx(3.1, 4.4, 1.9, 2.3, '#7dd3fc', 0, 'opacity=".45"'); g.wx(3.1, 3.7, 1.4, 1.8, '#7dd3fc', 0, 'opacity=".45"'); const q = g.p(0, 4.2, 1.5); g.raw(`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(.32 * g.U)}" fill="none" stroke="#fbbf24" stroke-width="3"/>`); g.raw('</g>'); }
   const pick = o.zones || [];
   BAY.forEach((b, i) => {
     const id = pick[i], z = Z[id]; g.at(b[0], b[1]);
@@ -196,7 +197,7 @@ function model(o) {
       g.floor(0, 0, 6, 6, z.floor); z.rug(g);
       g.wy(0, 6, 0, 2.75, z.wall, 0); z.wallY(g);
       if (i) { g.wx(0, 6, 0, 1.3, '#cfe8ee', 0, 'opacity=".16"'); g.line([g.p(0, 0, 1.3), g.p(0, 6, 1.3), g.p(0, 6, 0)], '#0c1218', 2.4); }
-      g.raw('<g class="bay">'); z.items(g); g.raw('</g>');
+      g.raw(`<g class="bay" style="--i:${i}">`); z.items(g); g.raw('</g>');
     } else {
       const a = [g.p(.2, .4), g.p(5.8, .4), g.p(5.8, 5.8), g.p(.2, 5.8)]; g.poly(a, warm ? '#fbbf24' : '#94a3b8', `fill-opacity=".05" stroke="${warm ? '#fbbf24' : '#94a3b8'}" stroke-width="1.6" stroke-dasharray="7 6"`);
       if (o.labels) { const q = g.p(3, 3.1); g.raw(`<text x="${f1(q[0])}" y="${f1(q[1] + 12)}" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="40" fill="${warm ? '#fbbf24' : '#94a3b8'}" opacity=".75">${i + 1}</text>`); }
@@ -204,9 +205,9 @@ function model(o) {
     g.at(0, 0);
   });
   if (o.open) { const pt = []; for (let i = 0; i <= 24; i++) { const x = W * i / 24; pt.push(g.p(x, 0, 3.95 - .5 * Math.abs(Math.sin(i / 24 * Math.PI * 4)))); } g.line(pt, '#1a1410', 1.4); pt.forEach((q, i) => i % 1 === 0 && g.raw(`<circle class="bulb" style="--i:${i}" cx="${f1(q[0])}" cy="${f1(q[1] + 3)}" r="3.2" fill="#ffe2a0"/>`)); }
-  if (o.rules) { g.shadow(1.9, 8.2, .5); g.line([g.p(1.5, 8.2), g.p(1.5, 8.2, 1)], '#cbd5e1', 3); g.line([g.p(2.7, 8.2), g.p(2.7, 8.2, 1)], '#cbd5e1', 3); g.wy(1.2, 3.0, .75, 2.05, '#0c1218', 8.2); g.wy(1.3, 2.9, .85, 1.95, '#2dd4bf', 8.2); [1.65, 1.4, 1.15].forEach((z, i) => g.wy(1.45, 2.7 - i * .2, z, z + .1, '#06302b', 8.2)); }
-  if (o.visitors) [[5.2, 7.7, '#fbbf24', '#2b1b12'], [6.2, 8.3, '#f472b6', '#8a5a35', 1], [9.0, 7.6, '#60a5fa', '#111', 0, '#9a6242'], [12.2, 8.2, '#f1f5f9', '#7a3b1d', 1], [13.1, 7.7, '#4ade80', '#2b1b12'], [17.2, 8.0, '#a78bfa', '#111', 0, '#9a6242'], [18.3, 7.5, '#fb923c', '#5b3a22', 1]].forEach(q => g.person(q[0], q[1], q[2], { hair: q[3], bun: q[4], skin: q[5] }));
-  if (o.team) { g.person(9.4, 8.3, '#22272e', { hair: '#4a2f1f', leg: '#2a2622' }); g.person(10.4, 8.1, '#cdb9c4', { hair: '#2b1b16', bun: 1, leg: '#15181d' }); }
+  if (o.rules) { g.raw('<g class="lg lg-rules">'); g.shadow(1.9, 8.2, .5); g.line([g.p(1.5, 8.2), g.p(1.5, 8.2, 1)], '#cbd5e1', 3); g.line([g.p(2.7, 8.2), g.p(2.7, 8.2, 1)], '#cbd5e1', 3); g.wy(1.2, 3.0, .75, 2.05, '#0c1218', 8.2); g.wy(1.3, 2.9, .85, 1.95, '#2dd4bf', 8.2); [1.65, 1.4, 1.15].forEach((z, i) => g.wy(1.45, 2.7 - i * .2, z, z + .1, '#06302b', 8.2)); g.raw('</g>'); }
+  if (o.visitors) { g.raw('<g class="lg-visitors">'); [[5.2, 7.7, '#fbbf24', '#2b1b12'], [6.2, 8.3, '#f472b6', '#8a5a35', 1], [9.0, 7.6, '#60a5fa', '#111', 0, '#9a6242'], [12.2, 8.2, '#f1f5f9', '#7a3b1d', 1], [13.1, 7.7, '#4ade80', '#2b1b12'], [17.2, 8.0, '#a78bfa', '#111', 0, '#9a6242'], [18.3, 7.5, '#fb923c', '#5b3a22', 1]].forEach((q, i) => { g.raw(`<g class="wk" style="--i:${i}">`); g.person(q[0], q[1], q[2], { hair: q[3], bun: q[4], skin: q[5] }); g.raw('</g>'); }); g.raw('</g>'); }
+  if (o.team) { g.raw('<g class="lg-team"><g class="wk" style="--i:0">'); g.person(9.4, 8.3, '#22272e', { hair: '#4a2f1f', leg: '#2a2622' }); g.raw('</g><g class="wk" style="--i:2">'); g.person(10.4, 8.1, '#cdb9c4', { hair: '#2b1b16', bun: 1, leg: '#15181d' }); g.raw('</g></g>'); }
   return g.svg('iso loft', o.label, 6);
 }
 /* креслення для «Official Proposal» — та сама модель лінями */

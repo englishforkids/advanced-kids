@@ -58,6 +58,11 @@ window.L40_CONFIG = {
       'cut-mia-listen':  { src: 'img/cast/mia-listen.webp',  alt: 'Mia' },
       'cut-high-five':   { src: 'img/cast/high-five.webp',   alt: 'Leo and Mia give each other a high five' }
     },
+    /* розмиті фони етапів (img/bg/*.webp): готові, вже приглушені для читабельності */
+    backgrounds: {
+      building: 'img/bg/building.webp', community: 'img/bg/community.webp', survey: 'img/bg/survey.webp', proposal: 'img/bg/proposal.webp', rules: 'img/bg/rules.webp',
+      visitors: 'img/bg/visitors.webp', builder: 'img/bg/builder.webp', teams: 'img/bg/teams.webp', opening: 'img/bg/opening.webp', games: 'img/bg/games.webp'
+    },
     videos: {
       'intro':  { src: 'videos/hangout-intro.mp4',  poster: 'loft-entrance',    who: 'leo', desc: 'Leo and Mia open the doors of an empty industrial loft.',
         subs: [{ a: 5.4, b: 8.2, t: 'Leo: Imagine what we could do with this place!' }] },

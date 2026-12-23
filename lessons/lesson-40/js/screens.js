@@ -270,7 +270,7 @@ VIEWS['s5-flash'] = {
 };
 VIEWS['s5-cases'] = {
   render: () => `<section class="scr cases"><h1>Read the situation and suggest a solution.</h1>${taskShell('conditional', t => { const k = 'conditional:' + t.id;
-    return `<div class="case"><div class="case-i">${icon(t.icon)}</div><div><h2>${esc(t.t)}</h2><p class="lead">${esc(t.sit)}</p><p class="prompt"><span>${esc(t.k)}</span>${esc(t.prompt)}</p></div></div>
+    return `<div class="case"><div class="case-i i-${t.icon}">${icon(t.icon)}</div><div><h2>${esc(t.t)}</h2><p class="lead">${esc(t.sit)}</p><p class="prompt"><span>${esc(t.k)}</span>${esc(t.prompt)}</p></div></div>
       <div class="row wrap">${revealBtn(k + ':h', 'Hint', 'help', { hot: 'h' })}${revealBtn(k + ':a', 'Model answer', 'eye', { hot: 'a' })}</div>${revealBox(k + ':h', `<p>${esc(t.hint)}</p>`, 'hint')}${revealBox(k + ':a', `<p class="big">${esc(t.a)}</p><p class="muted sm">One possible answer. Your idea can be different.</p>`, 'ans')}`; },
     { doneLabel: 'Next', done: () => milestone('Our House Rules', 'rules', 'b-rules', '', `<div class="board"><ol>${L.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></div>`) })}</section>`
 };
