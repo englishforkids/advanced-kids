@@ -3,7 +3,7 @@ from harness import *
 log = []; R = []
 ids = json.load(open(os.path.join(SHOTS, 'ids.json')))
 def ok(c, m): R.append(('PASS' if c else 'FAIL', m)); print(('PASS ' if c else 'FAIL ') + m)
-LESSONS = [1, 11, 14, 16, 23, 29, 31, 33, 35, 17, 13, 20, 34, 38, 39, 40]
+LESSONS = [1, 11, 14, 16, 23, 29, 31, 33, 35, 17, 13, 20, 34, 38, 39, 40, 41]
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     ctx, p = new_page(b, log, storage=STATE)
