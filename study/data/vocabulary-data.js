@@ -123,6 +123,11 @@ window.AK_VOCAB = [
   { word: 'switch it off', type: 'phrasal', translation: 'вимкнути', meaning: 'to turn a device off', example: 'If you can’t focus, just switch it off.' }
 ]},
 
+{ unit: 2, lesson: 19, title: 'Two Timelines: One Saturday', practisedIn: [19], revisedIn: [20], words: [
+  { word: 'plug', type: 'word', translation: 'рекламувати, «піарити»', meaning: 'to talk about a product so that people buy it', example: 'The YouTuber plugged a new pair of headphones in every video.' },
+  { word: 'switch off', type: 'phrasal', translation: 'відпочити, «перезавантажитися»', meaning: 'to stop thinking about work or screens and relax', example: 'After a busy week, I need to switch off for a while.', related: ['switch it off'] }
+]},
+
 /* ─────────────── UNIT 3 · Relationships, Belonging & Conflict ─────────────── */
 { unit: 3, lesson: 21, title: 'Real Ones Only', practisedIn: [22], revisedIn: [23, 30], words: [
   { word: 'ride or die', type: 'slang', translation: 'вірний друг, який завжди поруч', meaning: 'a friend who stays loyal and supports you in difficult times', example: 'Mia thought Sophie was her ride or die.' },
