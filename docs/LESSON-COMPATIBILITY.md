@@ -10,7 +10,7 @@
 * **Requires Small Adapter — адаптер зроблено, 16 уроків:** 1, 11, 12, 23–33 (через `LESSON_CONFIG.STUDENTS` / `ROUNDS`),
   14 і 16 (через збережений стан `S.students`). Імена присутніх підставляються, відсутні виключаються;
   зміна складу під час уроку — перезавантаження сторінки зі збереженим станом.
-* **Requires Manual Integration — 14 уроків:** 5, 6, 7, 8, 9, 10, 13, 15, 18, 19, 20, 21, 22, 34.
+* **Requires Manual Integration — 13 уроків:** 5, 6, 7, 8, 9, 10, 13, 15, 18, 20, 21, 22, 34. (Урок 19 з грудня 2026 — engine, Advanced Kids 2.0.)
   У цих уроках немає списку учнів (або, як у 34, гравці мають особливі поля). Працює **безпечний сумісний режим**:
   вибір групи, відвідуваність, оцінювання, автозбереження/Resume (крім 7 і 33 — урок 7 не має ключа стану,
   урок 33 зберігає кілька власних сесій), Finish Lesson, оновлення прогресу. Розподіл завдань — власний механізм уроку.
@@ -46,7 +46,7 @@
 | 16 | The Hype Detector: Before You Hit Send | **Requires Small Adapter — done (seed)** | ✓ | — | ✓ lesson16-v2-state | vocab + grammar; listening — missing |
 | 17 | Who’s Controlling the Scroll? | **Fully Compatible** | ✓ | ✓ vocab, listening, speaking | ✓ lesson17-v2 | vocab; listening — missing |
 | 18 | Who Actually Said That? | **Requires Manual Integration (compatible mode works)** | — (lesson has no student list) | — | ✓ lesson18-rumour-v1 | grammar; listening — missing |
-| 19 | Two Timelines: One Saturday | **Requires Manual Integration (compatible mode works)** | — (lesson has no student list) | — | ✓ lesson19-timelines-v1 | vocab + grammar; listening — missing |
+| 19 | Two Timelines: One Saturday | **Full (engine, Advanced Kids 2.0)** | ✓ AK2TaskEngine | ✓ warmup · vocab · listening · grammar · speaking | ✓ lesson19-v2 | audio diaries A/B (Kokoro TTS) |
 | 20 | Escape the Algorithm | **Requires Manual Integration (compatible mode works)** | — (lesson has no student list) | — | ✓ lesson20-escape-v1 | vocab + grammar; listening — missing |
 | 21 | Real Ones Only | **Requires Manual Integration (compatible mode works)** | — (lesson has no student list) | — | ✓ lesson21-squad-v1 | vocab; listening — missing |
 | 22 | The Confidence Show | **Requires Manual Integration (compatible mode works)** | — (lesson has no student list) | — | ✓ lesson22-state-v1 | grammar; listening — missing |
