@@ -1,62 +1,71 @@
-# Lesson 19 — Two Timelines: One Saturday (Revision 17–18)
+# Lesson 19 · Two Timelines: One Saturday (Advanced Kids 2.0)
 
-Субота, 9:00. Лео планує домашку, парк з Мією о 12:00 і серіал увечері — але приходить сповіщення «NEW VIDEO».
-Застосунок-симулятор **Saturday Replay** показує дві можливі суботи: **Timeline A — The Scrolling Spiral** і
-**Timeline B — The Balanced Day**. Учні — **Timeline Editors**: досліджують обидві, слухають голосові щоденники,
-«ремонтують» пам’ять симуляції через reported speech і в breakout rooms створюють **Timeline C**.
-У фіналі Лео повертається в 9:00 і робить вибір за порадою, яку обрав клас.
+Повторення уроків 17–18: 16 виразів про екранний час + reported speech. Одне сповіщення — і застосунок Saturday Replay показує Лео дві можливі суботи. Учні досліджують обидві, слухають голосові щоденники Лео та Мії, переказують почуте, обирають сторону в дилемах і в breakout rooms рятують суботу — Timeline C. 9 сцен ≈ 26 хв (Compact, 5 учнів) + Game Zone 20–25 хв.
 
-```
-lessons/lesson-19/
-├── lesson-19.html      увесь урок (один файл, vanilla JS, без збірки)
-├── img/leo.webp        Лео  (те саме фото, що в уроках 15–18)
-├── img/mia.webp        Мія
-└── img/cover.webp      обкладинка картки на платформі
-```
+Відкривається: `lessons/lesson-19/lesson-19.html` (картка «Lesson 19» на головній) або Teacher Dashboard → Start Lesson.
+Модель інтеграції **engine**, ключ стану `lesson19-v2`. SQL і зміни бази не потрібні.
+Попередня версія без змін: `lesson-19-v1.html` (з телефонною live-кімнатою; її стан зберігався під `lesson19-timelines-v1`).
 
-Фони сцен — 4 картинки в `img/` (кімната вранці, «темна» кімната лінії A, кімната ввечері, парк). Фото героїв, годинник,
-сповіщення й анімації накладаються поверх. Якщо картинку не завантажено, на її місці показується намальована SVG-версія.
+## Як провести
 
-## 9 сцен (Core = 35 хв, як у брифі · Full ≈ 42 хв з бонусами)
+1. Teacher Setup: група, присутні, пресет → **Start Lesson**. У Zoom — Share screen + **Share sound**, клавіша **F** (Focus Mode).
+2. **Next** або → . Репліки, повідомлення й таймлайни відкриваються по одному.
+3. Індивідуальні завдання: ім'я учня на картці, **Done** — наступний. Після останнього урок сам іде далі. Change student · Later · Other task · Skip task — на картці.
+4. Голосування (прогноз, «What should Leo do first?», «Would this solution work?») — натискайте варіант за кожну руку.
+5. Scene 7: скопіюйте картки в чат Zoom **до** відкриття кімнат. Кімнати відкриваєте ви — урок не керує Zoom.
+6. Останній екран → **Finish Lesson**.
 
-| # | Сцена | Що відбувається | хв |
+Клавіші: → / ← · F Focus · H Hint · A Answer · Esc. Час уроку — кнопка з годинником угорі (минуло, лишилося, поради, як зекономити час).
+
+## Сцени
+
+| # | Сцена | хв | Практика |
 |---|---|---|---|
-| 1 | ☀️ A Strange Saturday | титул → історія рядок за рядком + чат з Мією + NEW VIDEO → 2 warm-up питання → глітч | 3 |
-| 2 | 🔔 Notification Chaos | 16 карток лексики → 3 питання з балом і Reset → UNKNOWN APP DETECTED | 3 |
-| 3 | ⏳ Choose Your Timeline | голосування, яку лінію першою → обидві лінії по 4 точках часу → «Which timeline looks better?» → TWO VOICE DIARIES FOUND | 3 |
-| 4 | 🎧 Messages from the Future | 2 записи (точний текст брифу; Play / Pause / Replay / Stop; транскрипт — тільки кнопкою) → 4 питання → RESTORE THE MESSAGES | 5 |
-| 5 | 🛠️ Rebuild the Timeline | Part A: що таке reported speech + таблиця + 3 питання-відкриття → Part B: 4 повідомлення (x/4 repaired) → Part C: said / admitted / warned (+ claimed, confessed, insisted, denied — optional) → MEMORIES RESTORED | 6 |
-| 6 | 🎤 What Would You Choose? | 3 картки (переклад і зразок — за кнопкою, 3-тя optional) + голосування A / B / My own version → Мія: NEW MISSION UNLOCKED | 3 |
-| 7 | 🧩 Save Leo’s Saturday | Mission 07 + приклад «Need an example?» + банк ідей → форма Timeline C для кожної команди, чекліст, таймер 5:00, Save / Copy / Submit / Reset → YOUR TIMELINES ARE READY! | 7 |
-| 8 | 📽️ Timeline Presentations | Showcase: вибір команди, Next team, Show all, таймер 45/30 с (Hide), 3 питання після виступу, без рейтингу → Лео й Мія | 4 |
-| 9 | ✅ The Final Decision | 9:00 → WHAT SHOULD LEO DO FIRST? (A/B/C, різна реакція Лео + його Timeline C) → 12:00 у парку → MISSION COMPLETE, TODAY YOU…, Replay story | 1 |
+| 1 | Just Five Minutes | 2 | Warm-up (12 питань) + прогноз |
+| 2 | Digital Habits | 3 | 25 карток: Complete · Guess · Choose · Explain · Give Advice · Find the Mistake |
+| 3 | The Timeline Split | 2 | дві лінії, 12:00 закрито |
+| 4 | Two Future Diaries | 4 | 2 аудіо + 24 питання, Timeline Reveal |
+| 5 | What Did They Say? | 5 | Discovery + CCQ, Report It! (25), Reporting Verbs (необов'язково), Bonus Bank |
+| 6 | Your Screen, Your Rules | 3 | Choose Your Side (24 дилеми) |
+| 7 | Save the Saturday! | 4 | 8 карток місій, Solo / Pairs / Teams 2–4 |
+| 8 | Share Your Timeline | 2 | презентації + голосування без рейтингу |
+| 9 | Back to Saturday | 1 | перемотування, вибір Лео, перевірка прогнозу, досягнення |
+| — | Game Zone | 20–25 | Kahoot-банк (15), Alias (32 слова), Telephone (12) |
 
-Бонуси (optional, показуються лише в Full): **Quote Detective** (сцена 5), **What would you change?** і **Create a new ending** (сцена 6).
+## Пресети (завдань на учня)
 
-## Як провести урок
+| | Warm-up | Vocabulary | Listening | Grammar | Speaking |
+|---|---|---|---|---|---|
+| Compact (типово) | 1 | 1 | 1 | 1 | 1 |
+| Balanced | 1 | 1 | 1 | 2 | 1 |
+| Intensive | 1 | 2 | 2 | 2 | 2 |
 
-1. Відкрийте урок із платформи, поділіться екраном у Zoom **з увімкненим Share sound** (для аудіо).
-2. **Continue** (→ / пробіл) — далі, **Back** (←) — назад. Нічого не перемикається саме — темп лише ваш.
-3. **Check answer** (A) — показати / сховати відповідь. **Hint** (H) — підказка або стартери речень.
-4. **🗺️ Scenes** (M) — меню всіх 9 сцен; можна перейти будь-куди без виконання попередніх завдань.
-5. **🧑‍🏫 Teacher** (T) — нотатки: хвилини, мета, що сказати, пояснення українською, відповіді, допоміжні питання,
-   типові помилки, як скоротити, перехід. Там же: Reset activity, Breakout mission, Team projects, Final ending,
-   вимкнути анімації, звуки, таймер, Reset lesson.
-6. **📺** (P) — режим презентації: повний екран, нотатки сховані.
-7. Аудіо: голоси браузера (окремий голос для Лео і Мії). Свої записи можна додати — шляхи в `LESSON_CONFIG.AUDIO`
-   на початку файлу, наприклад `{ A:'audio/recording-a.mp3', B:'audio/recording-b.mp3' }`.
-8. Фінал: Лео посилається на Timeline C команди, яку ви позначили «⭐ Leo’s plan» у Showcase (або на першу заповнену; якщо форм немає — на приклад).
-9. Без телефонів учні пишуть план у чат Zoom, а ви вписуєте його у форму команди на екрані Create Timeline C.
+Custom — ×0–3, 1–12 учнів. ×0 прибирає лише практику — сюжетний перехід лишається. Бракує унікальних завдань → урок пропонує зменшити множник, дозволити повтори або додати власні завдання; мовчки нічого не повторюється. Пресет групи з Dashboard замінюється однойменним пресетом уроку.
 
-## Live-режим для телефонів (необовʼязковий)
+## Файли
 
-**📡 Live → Start live room** — код, посилання і QR. Учні входять лише з ніком.
-На телефонах: голосування (warm-up, вибір лінії, яка краща, вибір для Лео, перший крок Лео), лексика, аудіювання, граматика,
-поточна місія, спільна форма Timeline C своєї команди (Save draft / Submit), реакції під час виступів.
-Команди: учні обирають самі, або ви призначаєте їх у Roster на екрані Create Timeline C — тоді учень може редагувати лише свою команду.
-Правильні відповіді приходять на телефони лише після того, як ви відкрили їх на головному екрані.
-Телефон не може керувати головним екраном, а повідомлення «від учителя» приймає лише від того вчителя,
-від якого вперше отримав стан кімнати. Команди призначаєте ви — сайт не бачить кімнат Zoom.
+| Файл | Що всередині |
+|---|---|
+| `lesson-19.html` | урок для вчителя |
+| `mission.html` | сторінка команди для Breakout Rooms (без імен і зразків) |
+| `js/config.js` | маніфест медіа, групи, Kahoot, Alias |
+| `js/content.js` | історія, 16 виразів, таймлайни, щоденники, граматика, місії, ігри |
+| `js/banks.js` | 12 + 25 + 24 + 25 (+6 bonus) + 24 завдання зі сталими id |
+| `js/notes.js` | Teacher Notes (EN + UA) |
+| `js/task-engine.js` | AK2TaskEngine, редакція уроку 41 (без змін) |
+| `js/app.js`, `screens.js`, `breakout.js`, `games.js`, `fx.js`, `mission.js` | інтерфейс (на основі уроку 41) |
 
-Supabase — той самий проєкт, що в уроках 5, 13–18 (публічний ключ на початку файлу, лише Realtime).
-Без Supabase урок повністю працює через демонстрацію екрана.
+## Медіа
+
+* Фото — ті самі, що й у версії 1 (`img/*.webp`, назви не змінено). `img/bg/` — розмиті фони, зроблені з цих фото.
+* `audio/lesson19-diary-a.mp3`, `lesson19-diary-b.mp3` — по ≈ 21 с, синтезовані голоси (Kokoro: Leo — am_puck, Mia — af_bella) за точними текстами брифу. Свій запис: та сама назва; секунди речень — `cues` у `js/config.js`. Немає файлу → Teacher Read-Aloud (текст для читання вголос), фальшивого плеєра немає.
+* `videos/` — два необов'язкові слоти (див. `videos/README.md`). Немає файлу → сцена відео пропускається, урок показує фото.
+* Перевірка: Teacher → Session → Media check.
+
+## Live Student Mode
+
+У версії 2 не підключено — урок працює в Teacher-Led режимі (демонстрація екрана, голоси вводить учитель). Версія 1 мала live-кімнату на Supabase Broadcast без серверної перевірки ролей. Для безпечного підключення потрібні: серверна перевірка ролей, таблиці сесії / голосів з RLS (один голос на учня), RPC `join / vote` за кодом сесії, приватні Realtime-канали. Готові модулі для перенесення: `lessons/lesson-18/js/live-*.js`.
+
+## Тест
+
+`CHROME=/шлях/до/chrome python3 tests/e2e/test_lesson_19.py` — 134 перевірки.
