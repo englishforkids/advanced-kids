@@ -12,10 +12,18 @@
      'unit-revision'  — повторення всього юніту
      'course-review'  — фінальне повторення курсу
 
-   Урок 52+ — просто допишіть рядок у потрібний юніт (або новий юніт).
+   КІЛЬКІСТЬ УРОКІВ КУРСУ — ОДНЕ число totalLessons нижче. Від нього рахуються
+   всі лічильники й відсотки: головна, Teacher Dashboard, база (через синхронізацію).
+
+   Урок без рядка в units показується як «Coming Soon» (без теми й без юніту).
+   Щоб додати тему — допишіть рядок у потрібний юніт (або новий юніт):
+   урок стане «In Development». Щойно в index.html з'явиться його картка
+   в LESSONS, урок стане доступним. Статус можна задати й вручну:
+   { n: 60, kind: 'vocab', title: '…', status: 'soon' }  // або 'dev'
    ═══════════════════════════════════════════════════════════════ */
 
 window.AK_COURSE = {
+  totalLessons: 110,          // ← загальна кількість уроків курсу (єдине місце)
   units: [
     { n: 1, title: 'Identity & Self-Expression', lessons: [
       { n: 1,  kind: 'vocab',         title: 'Wearing a Mask?' },
@@ -80,3 +88,21 @@ window.AK_COURSE = {
     ]}
   ]
 };
+
+/* ───────── похідні дані (не редагувати): повний список 1…totalLessons і статуси ───────── */
+(function (C) {
+  const map = new Map();
+  C.units.forEach(u => u.lessons.forEach(l => map.set(l.n, Object.assign({}, l, { unit: u.n }))));
+  C.PLACEHOLDER = 'Coming Soon';                                   // назва уроку, теми якого ще немає
+  C.STATUS = { available: 'Available', dev: 'In Development', soon: 'Coming Soon' };
+  C.total = Math.max(C.totalLessons || 0, ...map.keys());
+  /* усі уроки курсу по порядку; без теми → unit: null, title: 'Coming Soon' */
+  C.list = Array.from({ length: C.total }, (_, i) => map.get(i + 1) ||
+    { n: i + 1, kind: 'other', title: C.PLACEHOLDER, unit: null });
+  /* 'available' — є сторінка; 'dev' — є тема, сторінки ще немає; 'soon' — теми ще немає */
+  C.statusOf = (n, hasPage) => {
+    if (hasPage) return 'available';
+    const l = map.get(+n);
+    return l ? (l.status === 'soon' ? 'soon' : 'dev') : 'soon';
+  };
+})(window.AK_COURSE);
