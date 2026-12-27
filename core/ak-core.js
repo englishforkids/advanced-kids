@@ -127,8 +127,9 @@
     return {
       p_course_code: CFG.COURSE_CODE,
       p_units: C.units.map(u => ({ number: u.n, title: u.title })),
-      p_lessons: C.units.flatMap(u => u.lessons.map(l => { const pg = pages.get(l.n);
-        return { number: l.n, unit: u.n, title: pg ? pg.title : l.title, type: l.kind, page_url: pg ? pg.dir + pg.home : null, reviews: l.reviews || null }; }))
+      /* усі уроки 1…totalLessons; без теми → unit null і назва «Coming Soon» */
+      p_lessons: C.list.map(l => { const pg = pages.get(l.n);
+        return { number: l.n, unit: l.unit, title: pg ? pg.title : l.title, type: l.kind, page_url: pg ? pg.dir + pg.home : null, reviews: l.reviews || null }; })
     };
   };
 
