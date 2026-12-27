@@ -43,7 +43,7 @@ window.AK_LESSON_REGISTRY = {
  },
  "18": {  "key": "lesson18-v2",  "model": "engine",  "v": 1,  "stages": [  "vocab",  "grammar",  "speaking"  ],  "stageMap": {  "vocab": "vocab",  "grammar": "grammar",  "verbs": "grammar",  "speaking": "speaking"  }
  },
- "19": {  "key": "lesson19-v2",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "listening",  "grammar",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "listening": "listening",  "grammar": "grammar",  "speaking": "speaking"  }
+ "19": {  "key": "lesson19-timelines-v1",  "model": "compatible"
  },
  "20": {  "key": "lesson20-escape-v1",  "model": "compatible"
  },
@@ -88,5 +88,7 @@ window.AK_LESSON_REGISTRY = {
  "40": {  "key": "lesson40-v1",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "reading",  "grammar",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "reading": "reading",  "nominal": "grammar",  "conditional": "grammar",  "relative": "grammar",  "speaking": "speaking"  }
  },
  "41": {  "key": "lesson41-v1",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "listening",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "listening": "listening",  "speaking": "speaking"  }
+ },
+ "42": {  "key": "lesson42-v1",  "model": "engine",  "v": 1,  "stages": [  "warmup",  "vocab",  "grammar",  "reading",  "speaking"  ],  "stageMap": {  "warmup": "warmup",  "vocab": "vocab",  "discovery": "grammar",  "reading": "reading",  "grammar": "grammar",  "speaking": "speaking"  }
  }
 };
