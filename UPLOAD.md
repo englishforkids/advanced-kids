@@ -10,7 +10,7 @@ advanced-kids/
 ├── study/                           розділи Vocabulary і Grammar
 │   ├── study.css  study-core.js  vocabulary.js  grammar.js
 │   └── data/
-│       ├── course.js                юніти й уроки 1–51 (далі 52+)
+│       ├── course.js                кількість уроків курсу (totalLessons: 110), юніти й уроки
 │       ├── vocabulary-data.js       слова
 │       └── grammar-data.js          граматичні теми
 └── lessons/
@@ -72,7 +72,7 @@ advanced-kids/
 5. **Advanced Kids 2.0:** локально `node tools/integrate-lessons.mjs` (додає в урок рядок
    `<script src="../../core/ak-bridge.js">`) і `node tools/scan-lessons.mjs --write` (оновлює
    `core/lesson-registry.js`) — залийте змінений урок і `core/lesson-registry.js`. Після нових слів чи
-   уроків 52+ — `node tools/build-seed.mjs` і виконати `supabase/migrations/…_500_course_content_seed.sql`.
+   уроків — `node tools/build-seed.mjs` і виконати `supabase/migrations/…_500_course_content_seed.sql`.
 
 Урок з найбільшим номером платформа показує в головній кнопці й позначає
 міткою **Latest**. Юніти та міні-арки на головній будуються самі з
@@ -117,7 +117,12 @@ advanced-kids/
 тему й змініть поля. Перші 5 питань у `practice` — це Mini Practice у темі,
 усі разом — вкладка Practice.
 
-**Урок 52+** → допишіть рядок у `study/data/course.js` (номер, тип, назва).
+**Тема уроку 52–110** → допишіть рядок у `study/data/course.js` (номер, тип, назва) у потрібний юніт
+або новий юніт. До цього урок показується як **Coming Soon**, після — як **In Development**, а щойно його
+картка з'явиться в `LESSONS` — як звичайний доступний урок.
+
+**Кількість уроків курсу** → одне число `totalLessons` у `study/data/course.js` (зараз **110**).
+Більше ніде її міняти не треба: головна, Teacher Dashboard і база беруть її звідти.
 
 Прогрес учнів (вивчені слова, обране, теми) зберігається в `localStorage`
 браузера — окремо на кожному пристрої, без сервера.
