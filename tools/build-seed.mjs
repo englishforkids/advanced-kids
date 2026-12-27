@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // Генерує supabase/migrations/20261212000500_course_content_seed.sql
 // з реальних даних платформи:
-//   study/data/course.js           → курс, юніти, уроки 1–51 (+ 52+)
+//   study/data/course.js           → курс, юніти, усі уроки 1…totalLessons (без теми — «Coming Soon»)
 //   index.html (const LESSONS)     → фактичні назви та шляхи сторінок уроків
 //   study/data/vocabulary-data.js  → vocabulary_items
 //   study/data/grammar-data.js     → grammar_items
@@ -46,13 +46,13 @@ on conflict (course_id, number) do update set title = excluded.title;\n`;
 
 sql += `\n-- уроки (стабільний код L01…; статус is_published не перезаписується)\n`;
 let lessonCount = 0;
-for (const u of COURSE.units) for (const l of u.lessons) {
+for (const l of COURSE.list) {
   const page = pageOf.get(l.n);
   const title = page ? page.title : l.title;
   sql += `insert into public.ak_lessons(course_id, unit_id, number, code, title, lesson_type, page_url, sections, meta)
 select c.id, u.id, ${l.n}, 'L${String(l.n).padStart(2, '0')}', ${q(title)}, ${q(l.kind)}, ${q(page ? page.url : null)}, ${arr(SECTIONS[l.kind] || [])},
        jsonb_build_object('reviews', ${l.reviews ? `jsonb_build_array(${l.reviews.join(',')})` : 'null'}, 'map_title', ${q(l.title)})
-  from public.ak_courses c join public.ak_units u on u.course_id = c.id and u.number = ${u.n} where c.code = 'advanced-kids-2'
+  from public.ak_courses c left join public.ak_units u on u.course_id = c.id and u.number = ${l.unit == null ? 'null' : l.unit} where c.code = 'advanced-kids-2'
 on conflict (course_id, number) do update set title = excluded.title, unit_id = excluded.unit_id, lesson_type = excluded.lesson_type,
   page_url = excluded.page_url, sections = excluded.sections, meta = public.ak_lessons.meta || excluded.meta;\n`;
   lessonCount++;
