@@ -113,6 +113,20 @@
   };
   TA.group = async (gid) => (await TA.dash()).groups.find(g => g.id === gid);
 
+  /* ───────── уроки без сторінки / без юніту (статуси — study/data/course.js) ───────── */
+  const COURSE = window.AK_COURSE;
+  TA.lessonStatus = (l) => COURSE.STATUS[COURSE.statusOf(l.number, !!l.page_url)];
+  TA.isPlaceholder = (l) => !l.page_url && l.title === COURSE.PLACEHOLDER;
+  /* підпис під назвою: тип уроку + статус, якщо сторінки ще немає */
+  TA.lessonNote = (l) => [(l.lesson_type || l.type) === 'other' ? '' : (l.lesson_type || l.type),
+    l.page_url || TA.isPlaceholder(l) ? '' : TA.lessonStatus(l)].filter(Boolean).join(' · ');
+  /* «Unit 2 · Назва», а для уроків, які ще не розподілені по юнітах, — «Lessons 52–110 · Coming Soon» */
+  TA.unitLabel = (u, title, lessons) => {
+    if (u != null) return `Unit ${u} · ${title || ''}`;
+    const ns = lessons.map(l => l.number), a = Math.min(...ns), b = Math.max(...ns);
+    return (a === b ? `Lesson ${a}` : `Lessons ${a}–${b}`) + (lessons.every(TA.isPlaceholder) ? ' · ' + COURSE.PLACEHOLDER : '');
+  };
+
   /* ───────── карта курсу з сайту → база (додає нові уроки автоматично) ───────── */
   TA.syncCourse = async () => {
     try {
@@ -124,7 +138,10 @@
     const sig = JSON.stringify(payload).length + ':' + payload.p_lessons.length + ':' + (window.AK_LESSON_PAGES || []).length;
     if (sessionStorage.getItem('ak_course_sync') === sig) return;
     try { const r = await DB.rpc('teacher_sync_course', payload); sessionStorage.setItem('ak_course_sync', sig);
-      if (r && r.added) TA.toast(`Course map: ${r.added} new lesson(s) added to all groups`, 'ok'); }
+      if (r && r.added) {                       // нові уроки → свіжі лічильники одразу, без перезавантаження
+        TA.toast(`Course map updated: ${r.added} lesson(s) added, ${payload.p_lessons.length} in the course`, 'ok');
+        TA.invalidate(); TA.cache.lessons = null; if (!document.querySelector('dialog[open]')) TA.rerender();
+      } }
     catch (e) { console.warn('course sync', e); }
   };
 

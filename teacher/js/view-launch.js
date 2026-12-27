@@ -100,7 +100,7 @@
           <button type="button" data-new style="--gc:var(--mint)"><b>+</b><span class="small">Create New Group</span></button>
           <button type="button" data-quick class="${st.quick ? 'on' : ''}" style="--gc:var(--amber)" aria-pressed="${st.quick}"><b>⚡</b><span class="small">Quick Session — без прив'язки до групи</span></button></div></section>
         <section class="card" style="margin-top:14px"><h3>Lesson</h3>
-          <select class="in" id="lsel" style="margin-top:10px">${lessons.map(l => `<option value="${l.number}" ${l.number === st.lessonNo ? 'selected' : ''} ${l.page_url ? '' : 'disabled'}>${l.number}. ${esc(l.title)}${l.page_url ? '' : ' (page not published yet)'}</option>`).join('')}</select>
+          <select class="in" id="lsel" style="margin-top:10px">${lessons.map(l => `<option value="${l.number}" ${l.number === st.lessonNo ? 'selected' : ''} ${l.page_url ? '' : 'disabled'}>${l.number}. ${esc(l.title)}${l.page_url || TA.isPlaceholder(l) ? '' : ` (${TA.lessonStatus(l)})`}</option>`).join('')}</select>
           <p class="help" style="margin-top:6px" id="lint"></p></section>
         <div class="row end" style="margin-top:16px"><button class="btn primary lg" type="button" id="next1">Next: participants →</button></div>`;
       const lintUpd = () => { const n = +$('#lsel').value; $('#lint').textContent = `Integration: ${TA.integration(n)}` + ({ engine: ' — імена, присутність і множники передаються в урок напряму.', config: ' — імена присутніх і множники підставляються автоматично.', seed: ' — імена присутніх підставляються автоматично.', compatible: ' — урок не має списку учнів; працюють відвідуваність, автозбереження, оцінювання і Finish Lesson.' }[(REG[n] || {}).model] || ''); };

@@ -53,11 +53,11 @@
         if (!ls.length) return '';
         const all = s.lessons.filter(l => l.unit === u), done = all.filter(l => l.status === 'completed').length;
         const isOpen = q || f !== 'all' || (open[g.id + ':' + u] ?? all.some(l => l.is_next || l.status === 'in_progress'));
-        return `<div class="unit-block"><button class="unit-h" type="button" data-u="${u}" aria-expanded="${!!isOpen}">${TA.icon('chev', 'chev')}<b>Unit ${u} · ${esc(ut || '')}</b><span class="pill">${done}/${all.length}</span></button>
+        return `<div class="unit-block"><button class="unit-h" type="button" data-u="${u}" aria-expanded="${!!isOpen}">${TA.icon('chev', 'chev')}<b>${esc(TA.unitLabel(u, ut, all))}</b><span class="pill">${done}/${all.length}</span></button>
           <div ${isOpen ? '' : 'hidden'}>${ls.map(l => `<div class="lrow ${l.is_next ? 'is-next' : ''}" id="lr-${l.id}">
             <input type="checkbox" data-chk="${l.id}" ${l.status === 'completed' ? 'checked' : ''} aria-label="Lesson ${l.number} completed">
             <span class="no">L${String(l.number).padStart(2, '0')}</span>
-            <div class="ti"><b>${esc(l.title)}</b><span>${esc(l.type)}${l.completed_on ? ' · ' + TA.date(l.completed_on) : l.status === 'completed' ? ' · date unknown' : ''}${l.source === 'bulk_import' ? ' · imported' : ''}</span></div>
+            <div class="ti"><b>${esc(l.title)}</b><span>${esc(TA.lessonNote(l))}${l.completed_on ? ' · ' + TA.date(l.completed_on) : l.status === 'completed' ? ' · date unknown' : ''}${l.source === 'bulk_import' ? ' · imported' : ''}</span></div>
             <span class="row" style="gap:4px">${TA.statusPill(l.status)}${l.needs_revision ? '<span class="pill st-revision">↻ Needs revision</span>' : ''}${l.is_next ? '<span class="pill st-next">→ Next</span>' : ''}</span>
             <span class="hide-sm">${accessPill(l.access)}</span>
             <span class="row" style="gap:2px; flex-wrap:nowrap">${l.page_url ? `<a class="ib hide-sm" href="../${esc(l.page_url)}" target="_blank" rel="noopener" title="Open lesson" aria-label="Open lesson ${l.number}">${TA.icon('play')}</a>` : ''}
@@ -136,7 +136,7 @@
     const selHtml = () => {
       const opt = l => `<option value="${l.number}">${l.number}. ${esc(l.title)}</option>`;
       if (mode === 'upto') return `<label class="f">Mark all lessons up to<select class="in" id="qto">${s.lessons.map(opt).join('')}</select></label>`;
-      if (mode === 'unit') return `<label class="f">Unit<select class="in" id="qunit">${units.map(([u, t]) => `<option value="${u}">Unit ${u} · ${esc(t || '')}</option>`).join('')}</select></label>`;
+      if (mode === 'unit') return `<label class="f">Unit<select class="in" id="qunit">${units.map(([u, t]) => `<option value="${u}">${esc(TA.unitLabel(u, t, s.lessons.filter(l => l.unit === u)))}</option>`).join('')}</select></label>`;
       if (mode === 'range') return `<div class="grid g2"><label class="f">From<select class="in" id="qfrom">${s.lessons.map(opt).join('')}</select></label><label class="f">To<select class="in" id="qto">${s.lessons.map(opt).join('')}</select></label></div>`;
       return `<div class="row"><button class="btn xs" type="button" id="qall">Select All</button><button class="btn xs" type="button" id="qclr">Clear Selection</button><span class="small muted" id="qcnt">${picked.size} selected</span></div>
         <div class="tbl-wrap" style="max-height:240px; margin-top:8px; padding:6px 10px">${s.lessons.map(l => `<label class="chk" style="display:flex; padding:3px 0"><input type="checkbox" data-pk="${l.id}" ${picked.has(l.id) ? 'checked' : ''}> L${l.number} ${esc(l.title)} <span class="tiny dim">${TA.STATUS[l.status]}</span></label>`).join('')}</div>`;
@@ -144,7 +144,7 @@
     const targets = root => {
       const n = id => +root.querySelector(id).value;
       if (mode === 'upto') { const to = n('#qto'), inc = root.querySelector('#qinc').checked; return s.lessons.filter(l => inc ? l.number <= to : l.number < to); }
-      if (mode === 'unit') return s.lessons.filter(l => l.unit === n('#qunit'));
+      if (mode === 'unit') return s.lessons.filter(l => String(l.unit) === root.querySelector('#qunit').value);
       if (mode === 'range') { const a = n('#qfrom'), b = n('#qto'); return s.lessons.filter(l => l.number >= Math.min(a, b) && l.number <= Math.max(a, b)); }
       return s.lessons.filter(l => picked.has(l.id));
     };
@@ -203,7 +203,7 @@
     const st = TA.cache.cmp = TA.cache.cmp || { q: '', unit: '', groups: [], show: 'all', dates: false, closed: {} };
     el.innerHTML = `<div class="row" style="margin-bottom:12px">
       <input class="in" type="search" id="cq" placeholder="Search lessons…" aria-label="Search lessons" style="max-width:220px" value="${esc(st.q)}">
-      <select class="in" id="cu" aria-label="Filter by unit" style="width:auto"><option value="">All units</option>${units.map(([u, t]) => `<option value="${u}" ${String(st.unit) === String(u) ? 'selected' : ''}>Unit ${u}</option>`).join('')}</select>
+      <select class="in" id="cu" aria-label="Filter by unit" style="width:auto"><option value="">All units</option>${units.map(([u, t]) => `<option value="${u}" ${String(st.unit) === String(u) ? 'selected' : ''}>${u == null ? esc(TA.unitLabel(u, t, lessons.filter(l => l.unit === u))) : 'Unit ' + u}</option>`).join('')}</select>
       <select class="in" id="cg" aria-label="Filter by group" style="width:auto"><option value="">All groups</option>${groups.map(g => `<option value="${g.id}" ${st.groups[0] === g.id ? 'selected' : ''}>Group ${esc(g.number)}</option>`).join('')}</select>
       <div class="seg" role="group" aria-label="Show">${[['all', 'All'], ['done', 'Completed only'], ['todo', 'Incomplete only']].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${st.show === k}">${l}</button>`).join('')}</div>
       <label class="chk small"><input type="checkbox" id="cd" ${st.dates ? 'checked' : ''}> Show completion dates</label>
@@ -220,7 +220,7 @@
       units.forEach(([u, t]) => {
         const ls = visible.filter(l => l.unit === u && rowOk(l)); if (!ls.length) return;
         const closed = st.closed[u];
-        html += `<tr class="unit"><td class="lesson" data-cu="${u}" colspan="${gs.length + 1}" tabindex="0" role="button" aria-expanded="${!closed}">${closed ? '▸' : '▾'} Unit ${u} · ${esc(t || '')}</td></tr>`;
+        html += `<tr class="unit"><td class="lesson" data-cu="${u}" colspan="${gs.length + 1}" tabindex="0" role="button" aria-expanded="${!closed}">${closed ? '▸' : '▾'} ${esc(TA.unitLabel(u, t, lessons.filter(l => l.unit === u)))}</td></tr>`;
         if (closed) return;
         ls.forEach(l => {
           const anyNext = gs.some(g => stateOf(g, l).is_next);

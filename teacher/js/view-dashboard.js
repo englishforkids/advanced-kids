@@ -102,13 +102,14 @@
     const draw = (q) => {
       const ql = (q || '').toLowerCase();
       const list = lessons.filter(l => !ql || (l.number + ' ' + l.title + ' ' + l.lesson_type).toLowerCase().includes(ql));
-      $('#libList').innerHTML = units.map(u => {
+      /* останній блок (id: null) — уроки, які ще не розподілені по юнітах */
+      $('#libList').innerHTML = [...units, { id: null, number: null }].map(u => {
         const ls = list.filter(l => l.unit_id === u.id); if (!ls.length) return '';
-        return `<div class="unit-block"><div class="unit-h"><b>Unit ${u.number} · ${esc(u.title)}</b><span class="pill">${ls.length} lessons</span></div>
+        return `<div class="unit-block"><div class="unit-h"><b>${esc(TA.unitLabel(u.number, u.title, lessons.filter(l => l.unit_id === u.id)))}</b><span class="pill">${ls.length} lessons</span></div>
           ${ls.map(l => `<div class="lrow" style="grid-template-columns:52px minmax(0,1fr) auto auto">
             <span class="no">L${String(l.number).padStart(2, '0')}</span>
-            <div class="ti"><b>${esc(l.title)}</b><span>${esc(l.lesson_type)} · ${l.page_url ? TA.integration(l.number) : 'page not published yet'}</span></div>
-            ${l.page_url ? `<a class="btn sm ghost hide-sm" href="../${esc(l.page_url)}" target="_blank" rel="noopener">Open</a>` : '<span class="pill hide-sm">No page</span>'}
+            <div class="ti"><b>${esc(l.title)}</b><span>${l.page_url ? esc(l.lesson_type) + ' · ' + TA.integration(l.number) : esc(TA.lessonNote(l))}</span></div>
+            ${l.page_url ? `<a class="btn sm ghost hide-sm" href="../${esc(l.page_url)}" target="_blank" rel="noopener">Open</a>` : `<span class="pill hide-sm">${TA.lessonStatus(l)}</span>`}
             ${l.page_url && groups.length ? `<a class="btn sm" href="#/launch?lesson=${l.number}">${TA.icon('play')} Start</a>` : '<span></span>'}</div>`).join('')}</div>`;
       }).join('') || '<div class="ghost"><h3>No lessons found</h3></div>';
     };
