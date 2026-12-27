@@ -7,6 +7,7 @@
 const { Client } = require('pg');
 const assert = require('assert/strict');
 const crypto = require('crypto');
+const loadCourse = () => { const ctx = { window: {} }; require('vm').runInNewContext(require('fs').readFileSync(require('path').join(__dirname, '../../study/data/course.js'), 'utf8'), ctx); return ctx.window.AK_COURSE; };
 
 const db = new Client({ connectionString: process.env.PGURL });
 const results = [];
@@ -45,6 +46,27 @@ const one = async (pr) => { const r = await pr; return r.rows[0] ? Object.values
   await db.query(`select ak_private.grant_teacher($1, 'Taras')`, [A.email]);
   await db.query(`select ak_private.grant_teacher($1, 'Other')`, [B.email]);
   const ta = T(A), tb = T(B), tx = T(X);
+
+  /* ═══════ TEST 0 — КАРТА КУРСУ: totalLessons із study/data/course.js → база ═══════ */
+  test('TEST 0 — Course map');
+  const C = loadCourse();
+  const payload = pages => [JSON.stringify(C.units.map(u => ({ number: u.n, title: u.title }))),
+    JSON.stringify(C.list.map(l => ({ number: l.n, unit: l.unit, title: l.title, type: l.kind, page_url: null, reviews: l.reviews || null, ...(pages && pages[l.n]) })))];
+  const sync = pages => one(ta(`select ak_teacher_sync_course('advanced-kids-2', $1::jsonb, $2::jsonb)`, payload(pages)));
+  const keep = `select md5(string_agg(id::text || number || code, ',' order by number)) from ak_lessons where number <= 51`;
+  const before51 = await one(ta(keep));
+  const s1 = await sync();
+  eq(s1.added, C.total - 51, `Синхронізація додає відсутні уроки до ${C.total}`);
+  eq(await one(ta(keep)), before51, 'ID і коди наявних уроків 1–51 не змінились');
+  eq((await sync()).added + (await sync()).updated, 0, 'Повторна синхронізація нічого не змінює');
+  eq((await ta(`select code from ak_lessons where number in (9, 99, 100, 109, 110) order by number`)).rows.map(r => r.code), ['L09', 'L99', 'L100', 'L109', 'L110'], 'Коди L99 → L100 → L110 без обрізання');
+  const ph = (await ta(`select count(*)::int n, count(unit_id)::int u, count(page_url)::int p, count(*) filter (where title = 'Coming Soon')::int t from ak_lessons where number > 51`)).rows[0];
+  eq(ph, { n: C.total - 51, u: 0, p: 0, t: C.total - 51 }, 'Майбутні уроки: без юніту, сторінки й вигаданих назв');
+  const upd = await sync({ 54: { title: 'Test revision', type: 'revision', unit: 5, page_url: 'lessons/lesson-54/lesson-54.html', reviews: [52, 53] } });
+  eq(upd, { added: 0, updated: 1 }, 'Готовий урок замінює «Coming Soon» у тому самому записі');
+  eq((await ta(`select code, title, page_url, meta -> 'reviews' r from ak_lessons where number = 54`)).rows[0],
+    { code: 'L54', title: 'Test revision', page_url: 'lessons/lesson-54/lesson-54.html', r: [52, 53] }, 'Назва, сторінка й reviews оновлено');
+  await db.query(`update ak_lessons set title = 'Coming Soon', lesson_type = 'other', unit_id = null, page_url = null, meta = '{"reviews":null}' where number = 54`);
 
   /* ═══════ TEST 1 — GROUP CREATION ═══════ */
   test('TEST 1 — Group creation');
@@ -97,8 +119,8 @@ const one = async (pr) => { const r = await pr; return r.rows[0] ? Object.values
   let s633 = await one(ta(`select ak_teacher_course_summary($1)`, [g633]));
   let s645 = await one(ta(`select ak_teacher_course_summary($1)`, [g645]));
   eq([s633.completed, s645.completed], [36, 17], 'Прогрес різний: 36 і 17');
-  eq(s633.total, 51, 'Усього опублікованих уроків курсу — 51');
-  eq(+s633.percent, 70.6, '36 / 51 × 100 = 70.6%');
+  eq(s633.total, C.total, `Усього уроків курсу — ${C.total}`);
+  eq(+s633.percent, Math.round(36 / C.total * 1000) / 10, `36 / ${C.total} × 100 = ${Math.round(36 / C.total * 1000) / 10}%`);
   eq(s633.next.number, 37, 'Наступний урок 633 — 37');
   eq(s645.next.number, 18, 'Наступний урок 645 — 18');
   ok(s633.lessons.filter(l => l.status === 'completed').every(l => l.completed_on === null), 'Bulk import не ставить сьогоднішню дату');

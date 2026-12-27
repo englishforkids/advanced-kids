@@ -1,5 +1,6 @@
 import sys, json; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import *
+TOTAL = int(re.search(r'totalLessons\s*:\s*(\d+)', open(os.path.join(ROOT, 'study/data/course.js'), encoding='utf8').read()).group(1))   # єдине налаштування
 log = []; R = []
 def ok(c, m): R.append(('PASS' if c else 'FAIL', m)); print(('PASS ' if c else 'FAIL ') + m)
 with sync_playwright() as pw:
@@ -49,26 +50,26 @@ with sync_playwright() as pw:
     t = quick(g633, 36); ok('36 lessons will be changed' in t, 'Preview shows 36 lessons for 633: ' + t.split('\n')[0])
     quick(g645, 17)
     p.goto(BASE + f'/teacher/#/group/{g633}/progress'); p.wait_for_selector('.prog-head')
-    ok('36 of 51' in p.inner_text('.prog-head'), '633: 36 of 51 completed')
+    ok(f'36 of {TOTAL}' in p.inner_text('.prog-head'), f'633: 36 of {TOTAL} completed')
     p.screenshot(path=SHOTS + '/progress-633.png', full_page=False)
-    p.reload(); p.wait_for_selector('.prog-head'); ok('36 of 51' in p.inner_text('.prog-head'), 'Progress persists after reload')
+    p.reload(); p.wait_for_selector('.prog-head'); ok(f'36 of {TOTAL}' in p.inner_text('.prog-head'), 'Progress persists after reload')
     # untick lesson 30 in 633
     p.click('#expAll'); l30 = p.locator('.lrow:has(.no:text-is("L30")) input[type=checkbox]'); l30.uncheck(); p.wait_for_timeout(1200)
-    ok('35 of 51' in p.inner_text('.prog-head'), 'Unticking L30 → 35 of 51')
+    ok(f'35 of {TOTAL}' in p.inner_text('.prog-head'), f'Unticking L30 → 35 of {TOTAL}')
     ok(p.locator('.gap-warn').count() == 1 and 'Lesson 30' in p.inner_text('.gap-warn'), 'Gap warning shows Lesson 30')
     p.goto(BASE + f'/teacher/#/group/{g645}/progress'); p.wait_for_selector('.prog-head')
-    ok('17 of 51' in p.inner_text('.prog-head'), '645 unchanged: 17 of 51')
+    ok(f'17 of {TOTAL}' in p.inner_text('.prog-head'), f'645 unchanged: 17 of {TOTAL}')
     # compare view
     p.goto(BASE + '/teacher/#/progress?mode=compare'); p.wait_for_selector('#ct input')
     p.screenshot(path=SHOTS + '/compare.png')
     c = p.locator(f'#ct input[data-g="{g645}"]').nth(17); c.check(); p.wait_for_timeout(1200)
     p.goto(BASE + f'/teacher/#/group/{g645}/progress'); p.wait_for_selector('.prog-head')
-    ok('18 of 51' in p.inner_text('.prog-head'), 'Compare table checkbox updated 645 → 18')
+    ok(f'18 of {TOTAL}' in p.inner_text('.prog-head'), 'Compare table checkbox updated 645 → 18')
     # TEST 4 — bulk + undo on TEST-1
     gt = p.evaluate("TA.cache.dash.groups.find(g=>g.number==='TEST-1').id")
     quick(gt, 36)
-    p.goto(BASE + f'/teacher/#/group/{gt}/progress'); p.wait_for_selector('#undoLast'); ok('36 of 51' in p.inner_text('.prog-head'), 'TEST-1 bulk applied 36')
-    p.click('#undoLast'); p.wait_for_timeout(1200); ok('0 of 51' in p.inner_text('.prog-head'), 'Undo restored previous state (0 of 51)')
+    p.goto(BASE + f'/teacher/#/group/{gt}/progress'); p.wait_for_selector('#undoLast'); ok(f'36 of {TOTAL}' in p.inner_text('.prog-head'), 'TEST-1 bulk applied 36')
+    p.click('#undoLast'); p.wait_for_timeout(1200); ok(f'0 of {TOTAL}' in p.inner_text('.prog-head'), f'Undo restored previous state (0 of {TOTAL})')
     ctx.storage_state(path=STATE)
     json.dump({'g633': g633, 'g645': g645, 'gt': gt}, open(os.path.join(SHOTS, 'ids.json'), 'w'))
     b.close()

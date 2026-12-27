@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     ok('Link not valid' in x.inner_text('.welcome h1'), 'Used link does not activate again'); xctx.close()
     # My Lessons
     s.goto(BASE + '/student/#/lessons'); s.wait_for_selector('.lesson')
-    open_l = s.locator('.lesson:not(.locked)').count(); ok(open_l == 1 and s.locator('.lesson.locked').count() == 50, f'Only completed L36 is open (open={open_l})')
+    open_l = s.locator('.lesson:not(.locked)').count(); ok(open_l == 1 and s.locator('.lesson.locked:not(#soonLessons)').count() == 50, f'Only completed L36 is open (open={open_l})')
     s.screenshot(path=SHOTS + '/student-lessons.png')
     # TEST 11 — practice
     s.click('.lesson:not(.locked) a:has-text("Practise")'); s.wait_for_selector('[data-ex]')
