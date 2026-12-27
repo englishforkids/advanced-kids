@@ -36,7 +36,8 @@
     const st = { cat: r.q.get('kind') === 'grammar' ? 'grammar' : 'vocabulary', ex: 'mixed', len: 10, custom: 15, timer: false,
       scope: L ? 'lesson' : 'all', unit: L ? L.unit : (lessons[0] && lessons[0].unit) };
     if (L && !L.words && L.grammar) st.cat = 'grammar';
-    const units = [...new Set(lessons.map(l => l.unit))];
+    const units = [...new Set(lessons.map(l => l.unit))].filter(u => u != null);   // урок ще без юніту — лише «This lesson» / «All»
+    if (st.unit == null) st.unit = units[0];
     const draw = () => {
       const types = st.cat === 'vocabulary' ? VOCAB_TYPES : GRAMMAR_TYPES;
       main.innerHTML = `<h1>Practice Zone</h1><p class="sub">${L ? `Lesson ${L.number} — ${esc(L.title)}` : 'Train on your own — words, grammar and your mistakes'}</p>

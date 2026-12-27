@@ -172,15 +172,19 @@
   SA.views.lessons = async (main) => {
     const ls = await Core.student.getAvailableLessons();
     if (!ls.length) { main.innerHTML = '<h1>My Lessons</h1><div class="ghost" style="margin-top:14px"><h3>No lessons yet</h3><p>Your teacher will add you to a group soon.</p></div>'; return; }
-    const units = [...new Map(ls.map(l => [l.unit, l.unit_title])).entries()];
+    /* уроки, теми яких ще немає, — одним рядком, а не десятками порожніх карток */
+    const soon = ls.filter(l => l.unit == null && l.title === window.AK_COURSE.PLACEHOLDER);
+    const units = [...new Map(ls.filter(l => !soon.includes(l)).map(l => [l.unit, l.unit_title])).entries()];
     main.innerHTML = `<h1>My Lessons</h1><p class="sub" style="margin-bottom:14px">${ls.filter(l => l.access !== 'locked' && l.access !== 'teacher').length} open for practice</p>` +
-      units.map(([u, t]) => `<h3 style="margin:20px 0 10px">Unit ${u} · ${esc(t || '')}</h3>` + ls.filter(l => l.unit === u).map(l => {
+      units.map(([u, t]) => `<h3 style="margin:20px 0 10px">${u == null ? 'More lessons' : `Unit ${u} · ${esc(t || '')}`}</h3>` + ls.filter(l => l.unit === u && !soon.includes(l)).map(l => {
         const open = l.access === 'practice' || l.access === 'full';
         const has = open && (l.words || l.grammar);
         return `<div class="lesson ${open ? '' : 'locked'}"><span class="no">${l.number}</span>
           <div><b>${esc(l.title)}</b><span class="small muted">${open ? `${l.words ? l.words + ' words' : ''}${l.words && l.grammar ? ' · ' : ''}${l.grammar_topic ? esc(l.grammar_topic) : ''}${!has ? 'Practice materials are coming soon.' : ''}${l.my && l.my.best != null ? ' · best ' + Math.round(l.my.best) + '%' : ''}` : '🔒 Locked'}</span></div>
           <div class="row" style="justify-content:flex-end">${has ? `<a class="btn sm primary" href="#/practice?lesson=${l.id}">Practise</a>` : ''}
-            ${l.access === 'full' && l.words ? `<a class="btn sm ghost" href="../#words?lesson=${l.number}" title="Words of this lesson">Words</a>` : ''}</div></div>`; }).join('')).join('');
+            ${l.access === 'full' && l.words ? `<a class="btn sm ghost" href="../#words?lesson=${l.number}" title="Words of this lesson">Words</a>` : ''}</div></div>`; }).join('')).join('') +
+      (soon.length ? `<h3 style="margin:20px 0 10px">Lessons ${soon[0].number}–${soon[soon.length - 1].number}</h3>
+        <div class="lesson locked" id="soonLessons"><span class="no">…</span><div><b>${esc(window.AK_COURSE.PLACEHOLDER)}</b><span class="small muted">${soon.length} more lessons are on the way.</span></div><div></div></div>` : '');
   };
 
   /* ═════════ VOCABULARY ═════════ */
@@ -188,7 +192,7 @@
     const words = await Core.student.getVocabularyProgress();
     const f = r.q.get('f') || 'all';
     const FILTERS = [['all', 'All Words'], ['new', 'New'], ['learning', 'Learning'], ['difficult', 'Difficult'], ['mastered', 'Mastered'], ['due', 'Due Today']];
-    const lessons = [...new Set(words.map(w => w.lesson))], units = [...new Set(words.map(w => w.unit))];
+    const lessons = [...new Set(words.map(w => w.lesson))], units = [...new Set(words.map(w => w.unit))].filter(u => u != null);
     const lf = r.q.get('lesson'), uf = r.q.get('unit');
     const list = words.filter(w => (f === 'all' || (f === 'due' ? w.due : f === 'learning' ? (w.status === 'learning' || w.status === 'needs_practice') : w.status === f))
       && (!lf || String(w.lesson) === lf) && (!uf || String(w.unit) === uf));
