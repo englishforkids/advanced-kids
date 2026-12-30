@@ -17,7 +17,7 @@
    LESSONS — список уроків. Новий урок = папка + один новий блок {...}.
 
    Словник і граматика живуть в окремих файлах у папці study/data/:
-     study/data/course.js           ← кількість уроків курсу (totalLessons), юніти й уроки
+     study/data/course.js           ← юніти й уроки курсу (1–51, далі 52+)
      study/data/vocabulary-data.js  ← слова (розділ Vocabulary)
      study/data/grammar-data.js     ← граматичні теми (розділ Grammar)
 
@@ -212,10 +212,10 @@ const LESSONS = [
     home    : 'lesson-19.html',
     title   : 'Two Timelines: One Saturday',
     grammar : 'Revision 17–18 · Screen-time words & reported speech',
-    blurb   : 'Одне сповіщення — і застосунок Saturday Replay показує Лео дві можливі суботи. Учні досліджують обидві, слухають справжні голосові щоденники Лео та Мії, переказують почуте через reported speech, обирають сторону в дилемах про екранний час і в breakout rooms рятують суботу — Timeline C. Advanced Kids 2.0: N × R завдань на 1–12 учнів, пресети Compact / Balanced / Intensive, Focus Mode, Game Zone — Kahoot-банк, Alias, Telephone.',
-    minutes : '≈ 27 + Game Zone',
+    blurb   : 'Одне сповіщення — і застосунок Saturday Replay показує Лео дві можливі суботи. Учні-Timeline Editors досліджують обидві, слухають голосові щоденники Лео та Мії, відновлюють повідомлення через reported speech і в breakout rooms створюють Timeline C, на яку Лео спирається у фіналі.',
+    minutes : '35–42 / 60 min',
     cover   : 'img/cover.webp',
-    tags    : ['Adaptive practice', 'Revision', 'Story quest', 'Listening', 'Breakout', 'Game Zone']
+    tags    : ['Live room', 'Revision', 'Story quest']
   },
   {
     n       : 20,
@@ -480,12 +480,24 @@ const LESSONS = [
     tags    : ['Videos', 'Listening', 'Story choices', 'Adaptive practice', 'Breakout', 'Game Zone']
   }
 
-  /* Наступний урок — папка lessons/lesson-42/ і скопійований блок.
-     Кома перед { відділяє його від попереднього уроку:
   ,{
     n       : 42,
     dir     : 'lessons/lesson-42/',
     home    : 'lesson-42.html',
+    title   : 'A Day in My Future',
+    grammar : 'Participle Clauses (Past and Present): V-ing (same time / reason, not + V-ing) · V3 (passive meaning or state) · Having + V3 (earlier completed action) · subject matching + revision of 11 expressions from Lesson 41',
+    blurb   : 'Лео, Мія та Софі отримують запрошення провести один день у професії: робототехніка, дизайн і екологія. Учні читають їхні повідомлення й самі відкривають три види participle clauses, голосують, що робити після першої невдачі, редагують фінальні звіти, радять друзям наступний крок і в breakout-кімнатах складають історію одного дня для шести професій. Час на годиннику й світло змінюються разом з історією — від 08:00 до наступного ранку. Advanced Kids 2.0: два відео, Smart Task Distribution 2.0 (Compact / Balanced / Intensive / Custom ×0–3, 1–12 учнів), Focus Mode, сторінка команди для Breakout Rooms, Grammar Cheat Sheet, Game Zone — Kahoot (файл для імпорту), Alias, Quick Quiz.',
+    minutes : '30 + 15 min',
+    cover   : 'img/cover.webp',
+    tags    : ['Videos', 'Grammar discovery', 'Reading', 'Adaptive practice', 'Breakout', 'Game Zone']
+  }
+
+  /* Наступний урок — папка lessons/lesson-43/ і скопійований блок.
+     Кома перед { відділяє його від попереднього уроку:
+  ,{
+    n       : 43,
+    dir     : 'lessons/lesson-43/',
+    home    : 'lesson-43.html',
     title   : 'Назва історії',
     grammar : 'Граматична тема',
     blurb   : 'Один-два речення про епізод.',
@@ -673,17 +685,6 @@ footer .wm:hover{opacity:.85}
 #toTop:hover{background:var(--panel2)}
 #toTop svg{width:20px; height:20px; fill:none; stroke:var(--text); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 
-/* ---------- уроки, яких ще немає на сайті: In Development / Coming Soon ---------- */
-.soonrow{
-  display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; padding:13px 20px;
-  border:1px dashed var(--line2); border-radius:var(--r); background:rgba(167,139,250,.04); color:var(--muted);
-}
-.soonrow .sn{font-family:"Space Mono",monospace; font-size:12.5px; color:var(--lilac)}
-.soonrow b{flex:1 1 180px; font-size:15.5px; font-weight:800}
-.soons{display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:10px}
-.soons .soonrow{flex-direction:column; align-items:flex-start; gap:3px; padding:11px 14px}
-.soons .soonrow b{flex:none; font-size:13.5px; font-weight:700}
-
 /* ---------- ghost / empty ---------- */
 .ghost{
   border:1px dashed var(--line2); border-radius:var(--r-lg); padding:24px;
@@ -868,12 +869,6 @@ const byN    = new Map(avail.map(L => [+L.n, L]));
 const latest = sorted[0];                       // найбільший номер, а не останній змінений файл
 const pad    = n => String(n).padStart(2,'0');
 const range  = (a,b) => a === b ? 'Lesson ' + a : 'Lessons ' + a + '–' + b;
-/* кількість уроків курсу — одне налаштування totalLessons у study/data/course.js */
-const COURSE = window.AK_COURSE;
-const TOTAL  = COURSE && COURSE.total || (latest ? +latest.n : 0);
-/* урок, якого ще немає на сайті: рядок зі статусом замість картки */
-const stubs  = new Map(((COURSE && COURSE.list) || []).filter(l => !byN.has(l.n))
-  .map(l => [l.n, { n: l.n, title: l.title, soon: COURSE.STATUS[COURSE.statusOf(l.n, false)] }]));
 
 const logo = $('.wm');
 if(logo){
@@ -898,13 +893,12 @@ const CATALOG = (() => {
   const units = [], placed = new Set();
   const finish = (u, groups) => {
     groups.forEach(g => {
-      g.items = g.nums.map(n => byN.get(n)).filter(Boolean);                 // доступні
-      g.all   = g.nums.map(n => byN.get(n) || stubs.get(n)).filter(Boolean);   // разом із майбутніми
-      g.all.forEach(L => placed.add(L));
+      g.items = g.nums.map(n => byN.get(n)).filter(Boolean);
+      g.items.forEach(L => placed.add(L));
       g.from = Math.min(...g.nums); g.to = Math.max(...g.nums);
     });
-    const items = groups.flatMap(g => g.items), all = groups.flatMap(g => g.all);
-    if(all.length) units.push({ ...u, groups: groups.filter(g => g.all.length), items, all });
+    const items = groups.flatMap(g => g.items);
+    if(items.length) units.push({ ...u, groups: groups.filter(g => g.items.length), items });
   };
   courseUnits().forEach(u => {
     const ls = [...(u.lessons || [])].sort((a,b) => a.n - b.n);
@@ -912,7 +906,7 @@ const CATALOG = (() => {
     const groups = []; let arc = null, no = 0;
     ls.forEach(l => {
       if(l.kind === 'unit-revision' || l.kind === 'course-review'){
-        groups.push({ lab: l.kind === 'course-review' ? (l.n === TOTAL ? 'Course finale' : 'Course review') : 'Unit finale', nums:[l.n], title: l.title || '' });
+        groups.push({ lab: l.kind === 'course-review' ? 'Course finale' : 'Unit finale', nums:[l.n], title: l.title || '' });
         arc = null; return;
       }
       if(!arc){
@@ -930,11 +924,11 @@ const CATALOG = (() => {
     });
     finish({ key: 'u' + u.n, n: u.n, title: u.title || '', from: ls[0].n, to: ls[ls.length-1].n }, groups);
   });
-  /* уроки, яких ще немає в юнітах course.js, — не ховаємо, показуємо окремим блоком */
-  const rest = [...avail, ...stubs.values()].filter(L => !placed.has(L)).map(L => +L.n).sort((a,b) => a - b);
-  if(rest.length) finish({ key: 'more', n: 0, title: range(rest[0], rest[rest.length-1]), from: rest[0], to: rest[rest.length-1] },
+  /* уроки, яких ще немає в course.js (52+) — не ховаємо, показуємо окремим блоком */
+  const rest = avail.filter(L => !placed.has(L)).map(L => +L.n).sort((a,b) => a - b);
+  if(rest.length) finish({ key: 'more', n: 0, title: 'More lessons', from: rest[0], to: rest[rest.length-1] },
                          [{ lab: '', title: '', nums: rest }]);
-  return units.sort((a,b) => a.from - b.from);   // Unit 01 зверху
+  return units.sort((a,b) => Math.min(...a.items.map(L => L.n)) - Math.min(...b.items.map(L => L.n)));   // Unit 01 зверху
 })();
 
 /* ---------- пошук: номер, назва, тема, слова й граматика уроку ---------- */
@@ -987,24 +981,12 @@ const card = L => `
       </div>
     </article>`;
 
-/* рядок уроку, якого ще немає на сайті */
-const soonRow = L => `
-    <article class="soonrow" data-n="${L.n}">
-      <span class="sn">Lesson ${esc(pad(L.n))}</span>
-      <b>${esc(L.title)}</b>
-      ${L.title === L.soon ? '' : `<span class="tag">${esc(L.soon)}</span>`}
-    </article>`;
-/* картки й рядки по порядку; уроки без теми — компактною сіткою */
-const lessonsHtml = all => {
-  const bare = all.filter(L => L.soon && L.title === L.soon), rows = all.filter(L => !bare.includes(L));
-  return (rows.length ? `<div class="lessons">${rows.map(L => L.soon ? soonRow(L) : card(L)).join('')}</div>` : '') +
-         (bare.length ? `<div class="soons"${rows.length ? ' style="margin-top:16px"' : ''}>${bare.map(soonRow).join('')}</div>` : '');
-};
-
 function renderLessons(){
-  const n = sorted.length, pct = TOTAL ? Math.round(doneSet.size / TOTAL * 100) : 0;
-  $('#lessonCount').textContent = TOTAL ? `Доступно уроків: ${n} / ${TOTAL} · пройдено: ${doneSet.size} / ${TOTAL} (${pct}%)` : '';
-  $('#doneLine').textContent = doneSet.size ? `${doneSet.size} of ${TOTAL} lessons marked as done` : '';
+  const n = sorted.length, m10 = n % 10, m100 = n % 100;
+  const word = (m10 === 1 && m100 !== 11) ? ' епізод'
+             : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? ' епізоди' : ' епізодів';
+  $('#lessonCount').textContent = n ? n + word + ' · ' + doneSet.size + ' пройдено' : '';
+  $('#doneLine').textContent = doneSet.size ? doneSet.size + ' lessons marked as done' : '';
 
   $('#lessonList').innerHTML = CATALOG.map(u => {
     const done = u.items.filter(L => doneSet.has(L.n)).length;
@@ -1012,22 +994,21 @@ function renderLessons(){
   <section class="unit" id="unit-${u.key}" data-unit="${u.key}">
     <button type="button" class="uhead" data-utog="${u.key}" aria-controls="ub-${u.key}" aria-expanded="false">
       <span class="utxt">
-        <span class="uno">${u.n ? 'Unit ' + pad(u.n) : 'Next'}</span>
+        <span class="uno">${u.n ? 'Unit ' + pad(u.n) : 'Extra'}</span>
         <span class="utitle">${esc(u.title || 'Unit ' + u.n)}</span>
-        <span class="umeta">${u.items.length || u.n ? `${u.n ? range(u.from, u.to) + ' · ' : ''}${u.items.length}/${u.all.length} available · ${done ? `<b>${done}/${u.all.length} done</b>` : `0/${u.all.length} done`}`
-          : `${u.all.length} lessons · Coming Soon`}</span>
+        <span class="umeta">${range(u.from, u.to)} · ${u.items.length} available · ${done ? `<b>${done}/${u.items.length} done</b>` : `0/${u.items.length} done`}</span>
       </span>
       <svg class="uchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </button>
     <div class="ubody" id="ub-${u.key}">${u.groups.map(g => `
       <div class="arc">
-        <div class="arc-h"${u.n ? '' : ' hidden'}>
+        <div class="arc-h">
           <span class="lab">${esc(g.lab ? g.lab + ' · ' + range(g.from, g.to) : range(g.from, g.to))}</span>
           ${g.title ? `<b>${esc(g.title)}</b>` : ''}
           <i></i>
           <span class="cnt">${g.items.length}/${g.nums.length} available</span>
         </div>
-        ${lessonsHtml(g.all)}
+        <div class="lessons">${g.items.map(card).join('')}</div>
       </div>`).join('')}
     </div>
   </section>`;
@@ -1062,8 +1043,8 @@ function applyCatalog(){
     let unitHit = false;
     $$('.arc', sec).forEach(a => {
       let arcHit = false;
-      $$('.ep, .soonrow', a).forEach(c => {
-        const ok = hit(byN.get(+c.dataset.n) || stubs.get(+c.dataset.n), q);
+      $$('.ep', a).forEach(c => {
+        const ok = hit(byN.get(+c.dataset.n), q);
         c.hidden = !ok; if(ok) arcHit = true;
       });
       a.hidden = !arcHit; if(arcHit) unitHit = true;
@@ -1083,7 +1064,7 @@ function applyCatalog(){
 $('#unitChips').innerHTML = CATALOG.length < 2 ? '' :
   `<button type="button" class="chip sm" data-uf="all">All Units</button>` +
   [...CATALOG].sort((a,b) => (a.n || 999) - (b.n || 999)).map(u =>
-    `<button type="button" class="chip sm" data-uf="${u.key}">${u.n ? 'Unit ' + u.n : u.from + '–' + u.to} <em>${u.items.length || u.all.length}</em></button>`).join('');
+    `<button type="button" class="chip sm" data-uf="${u.key}">${u.n ? 'Unit ' + u.n : 'More'} <em>${u.items.length}</em></button>`).join('');
 const clearSearch = () => {
   if(!ui.q) return;
   $('#lessonSearch').value = ''; ui.q = '';
@@ -1103,7 +1084,7 @@ $('#lessonSearch').addEventListener('input', e => {
   if(!ui.q) ui.snap = { open: new Set(ui.open), filter: ui.filter };   // запам'ятати, що було відкрито
   ui.q = raw;
   const q = normQ(raw);
-  ui.open = new Set(CATALOG.filter(u => u.all.some(L => hit(L, q))).map(u => u.key));
+  ui.open = new Set(CATALOG.filter(u => u.items.some(L => hit(L, q))).map(u => u.key));
   applyCatalog();
 });
 $('#lessonSearch').addEventListener('keydown', e => { if(e.key === 'Escape'){ e.target.value = ''; e.target.dispatchEvent(new Event('input')); } });
